@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tournament Simulation Results</title>
+	<link rel="stylesheet" href="styles.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div class="container">
+		<div class="header">
+			<h1>Tournament Simulation</h1>
+			<p class="subtitle">Based on 500,000 Monte Carlo simulations</p>
+		</div>
+
+		<div class="stats-grid">
+			<div class="stat-card">
+				<div class="stat-value">19</div>
+				<div class="stat-label">Matches Played</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-value">13</div>
+				<div class="stat-label">Matches Remaining</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-value">8.78</div>
+				<div class="stat-label">Avg Goals/Match</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-value">500,000</div>
+				<div class="stat-label">Simulations Run</div>
+			</div>
+		</div>
+
+		<!-- Upcoming Matches -->
+		<div class="section">
+			<h2>🔮 Upcoming Match Predictions</h2>
+			
+				<h3 style="font-size: 1.25rem; font-weight: 700; margin: 1.5rem 0 1rem; color: var(--gray-900);">Week 3</h3>
+				<div class="matches-grid">
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">12A</span>
+								<span class="vs">VS</span>
+								<span class="team">11G</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">46.8%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">50.2%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">12V</span>
+								<span class="vs">VS</span>
+								<span class="team">12G</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">13.8%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">83.2%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">12B</span>
+								<span class="vs">VS</span>
+								<span class="team">12E</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">58.9%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">38.1%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">11V</span>
+								<span class="vs">VS</span>
+								<span class="team">8ALL</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">40.1%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">56.9%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">10D</span>
+								<span class="vs">VS</span>
+								<span class="team">9BGE</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">72.1%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">24.9%</div>
+								</div>
+							</div>
+						</div>
+					
+				</div>
+			
+				<h3 style="font-size: 1.25rem; font-weight: 700; margin: 1.5rem 0 1rem; color: var(--gray-900);">Week 4</h3>
+				<div class="matches-grid">
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">10B</span>
+								<span class="vs">VS</span>
+								<span class="team">9BGE</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">69.0%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">28.0%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">10D</span>
+								<span class="vs">VS</span>
+								<span class="team">10A</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">52.7%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">44.3%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">11V</span>
+								<span class="vs">VS</span>
+								<span class="team">11B</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">53.9%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">43.1%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">9AVD</span>
+								<span class="vs">VS</span>
+								<span class="team">8ALL</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">23.2%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">73.8%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">12G</span>
+								<span class="vs">VS</span>
+								<span class="team">12D</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">32.6%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">64.4%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">12B</span>
+								<span class="vs">VS</span>
+								<span class="team">12V</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">86.0%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">11.0%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">11G</span>
+								<span class="vs">VS</span>
+								<span class="team">12E</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">46.2%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">50.8%</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="match-card">
+							<div class="match-teams">
+								<span class="team">12A</span>
+								<span class="vs">VS</span>
+								<span class="team">11A</span>
+							</div>
+							<div class="match-probs">
+								<div class="prob-box win">
+									<div class="label">1</div>
+									<div class="value">43.1%</div>
+								</div>
+								<div class="prob-box draw">
+									<div class="label">X</div>
+									<div class="value">3.0%</div>
+								</div>
+								<div class="prob-box loss">
+									<div class="label">2</div>
+									<div class="value">53.9%</div>
+								</div>
+							</div>
+						</div>
+					
+				</div>
+			
+		</div>
+
+		<!-- Current Standings -->
+		<div class="section">
+			<h2>📊 Current Standings</h2>
+			<div class="table-container">
+				<table>
+					<thead>
+						<tr>
+							<th>Pos</th>
+							<th>Team</th>
+							<th class="text-center">P</th>
+							<th class="text-center">W</th>
+							<th class="text-center">D</th>
+							<th class="text-center">L</th>
+							<th class="text-center">GF</th>
+							<th class="text-center">GA</th>
+							<th class="text-center">GD</th>
+							<th class="text-center">Pts</th>
+							<th class="text-center">Rating</th>
+							<th class="text-center">Δ Rating</th>
+						</tr>
+					</thead>
+					<tbody>
+						
+						<tr class="pos-1">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#14532d;color:#4ade80;">1</span></td>
+								<td><strong>12D</strong></td>
+								<td class="text-center">3</td>
+								<td class="text-center">3</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">18</td>
+								<td class="text-center">7</td>
+								<td class="text-center">+11</td>
+								<td class="text-center"><strong>9</strong></td>
+								<td class="text-center">1721</td>
+								<td class="text-center rating-up">
+									+121
+								</td>
+							</tr>
+							
+						<tr class="pos-2">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#14532d;color:#4ade80;">2</span></td>
+								<td><strong>12G</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">2</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">15</td>
+								<td class="text-center">6</td>
+								<td class="text-center">+9</td>
+								<td class="text-center"><strong>6</strong></td>
+								<td class="text-center">1603</td>
+								<td class="text-center rating-up">
+									+103
+								</td>
+							</tr>
+							
+						<tr class="pos-3">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#14532d;color:#4ade80;">3</span></td>
+								<td><strong>12E</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">2</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">10</td>
+								<td class="text-center">2</td>
+								<td class="text-center">+8</td>
+								<td class="text-center"><strong>6</strong></td>
+								<td class="text-center">1572</td>
+								<td class="text-center rating-up">
+									+72
+								</td>
+							</tr>
+							
+						<tr class="pos-4 row-sep-qual">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#14532d;color:#4ade80;">4</span></td>
+								<td><strong>12B</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">2</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">16</td>
+								<td class="text-center">9</td>
+								<td class="text-center">+7</td>
+								<td class="text-center"><strong>6</strong></td>
+								<td class="text-center">1647</td>
+								<td class="text-center rating-up">
+									+47
+								</td>
+							</tr>
+							
+						<tr class="pos-5-12">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#1e293b;color:#94a3b8;">5</span></td>
+								<td><strong>11A</strong></td>
+								<td class="text-center">3</td>
+								<td class="text-center">2</td>
+								<td class="text-center">0</td>
+								<td class="text-center">1</td>
+								<td class="text-center">11</td>
+								<td class="text-center">9</td>
+								<td class="text-center">+2</td>
+								<td class="text-center"><strong>6</strong></td>
+								<td class="text-center">1582</td>
+								<td class="text-center rating-down">
+									-18
+								</td>
+							</tr>
+							
+						<tr class="pos-5-12">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#1e293b;color:#94a3b8;">6</span></td>
+								<td><strong>10B</strong></td>
+								<td class="text-center">3</td>
+								<td class="text-center">2</td>
+								<td class="text-center">0</td>
+								<td class="text-center">1</td>
+								<td class="text-center">9</td>
+								<td class="text-center">7</td>
+								<td class="text-center">+2</td>
+								<td class="text-center"><strong>6</strong></td>
+								<td class="text-center">1418</td>
+								<td class="text-center rating-up">
+									+118
+								</td>
+							</tr>
+							
+						<tr class="pos-5-12">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#1e293b;color:#94a3b8;">7</span></td>
+								<td><strong>11G</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">2</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">5</td>
+								<td class="text-center">3</td>
+								<td class="text-center">+2</td>
+								<td class="text-center"><strong>6</strong></td>
+								<td class="text-center">1556</td>
+								<td class="text-center rating-up">
+									+56
+								</td>
+							</tr>
+							
+						<tr class="pos-5-12">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#1e293b;color:#94a3b8;">8</span></td>
+								<td><strong>10A</strong></td>
+								<td class="text-center">3</td>
+								<td class="text-center">1</td>
+								<td class="text-center">0</td>
+								<td class="text-center">2</td>
+								<td class="text-center">22</td>
+								<td class="text-center">14</td>
+								<td class="text-center">+8</td>
+								<td class="text-center"><strong>3</strong></td>
+								<td class="text-center">1416</td>
+								<td class="text-center rating-up">
+									+16
+								</td>
+							</tr>
+							
+						<tr class="pos-5-12">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#1e293b;color:#94a3b8;">9</span></td>
+								<td><strong>10D</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">1</td>
+								<td class="text-center">0</td>
+								<td class="text-center">1</td>
+								<td class="text-center">11</td>
+								<td class="text-center">6</td>
+								<td class="text-center">+5</td>
+								<td class="text-center"><strong>3</strong></td>
+								<td class="text-center">1446</td>
+								<td class="text-center rating-up">
+									+46
+								</td>
+							</tr>
+							
+						<tr class="pos-5-12">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#1e293b;color:#94a3b8;">10</span></td>
+								<td><strong>8ALL</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">1</td>
+								<td class="text-center">0</td>
+								<td class="text-center">1</td>
+								<td class="text-center">12</td>
+								<td class="text-center">9</td>
+								<td class="text-center">+3</td>
+								<td class="text-center"><strong>3</strong></td>
+								<td class="text-center">1376</td>
+								<td class="text-center rating-up">
+									+76
+								</td>
+							</tr>
+							
+						<tr class="pos-5-12">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#1e293b;color:#94a3b8;">11</span></td>
+								<td><strong>12A</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">1</td>
+								<td class="text-center">0</td>
+								<td class="text-center">1</td>
+								<td class="text-center">5</td>
+								<td class="text-center">4</td>
+								<td class="text-center">+1</td>
+								<td class="text-center"><strong>3</strong></td>
+								<td class="text-center">1544</td>
+								<td class="text-center rating-down">
+									-56
+								</td>
+							</tr>
+							
+						<tr class="pos-5-12 row-sep-elim">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#1e293b;color:#94a3b8;">12</span></td>
+								<td><strong>9BGE</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">2</td>
+								<td class="text-center">4</td>
+								<td class="text-center">8</td>
+								<td class="text-center">-4</td>
+								<td class="text-center"><strong>0</strong></td>
+								<td class="text-center">1261</td>
+								<td class="text-center rating-down">
+									-39
+								</td>
+							</tr>
+							
+						<tr class="pos-eliminated">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#7f1d1d;color:#fca5a5;">13</span></td>
+								<td><strong>11V</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">2</td>
+								<td class="text-center">4</td>
+								<td class="text-center">10</td>
+								<td class="text-center">-6</td>
+								<td class="text-center"><strong>0</strong></td>
+								<td class="text-center">1316</td>
+								<td class="text-center rating-down">
+									-84
+								</td>
+							</tr>
+							
+						<tr class="pos-eliminated">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#7f1d1d;color:#fca5a5;">14</span></td>
+								<td><strong>11B</strong></td>
+								<td class="text-center">3</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">3</td>
+								<td class="text-center">9</td>
+								<td class="text-center">17</td>
+								<td class="text-center">-8</td>
+								<td class="text-center"><strong>0</strong></td>
+								<td class="text-center">1277</td>
+								<td class="text-center rating-down">
+									-123
+								</td>
+							</tr>
+							
+						<tr class="pos-eliminated">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#7f1d1d;color:#fca5a5;">15</span></td>
+								<td><strong>12V</strong></td>
+								<td class="text-center">2</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">2</td>
+								<td class="text-center">4</td>
+								<td class="text-center">18</td>
+								<td class="text-center">-14</td>
+								<td class="text-center"><strong>0</strong></td>
+								<td class="text-center">1290</td>
+								<td class="text-center rating-down">
+									-210
+								</td>
+							</tr>
+							
+						<tr class="pos-eliminated">
+							<td><span style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;font-weight:700;font-size:0.8rem;background:#7f1d1d;color:#fca5a5;">16</span></td>
+								<td><strong>9AVD</strong></td>
+								<td class="text-center">3</td>
+								<td class="text-center">0</td>
+								<td class="text-center">0</td>
+								<td class="text-center">3</td>
+								<td class="text-center">3</td>
+								<td class="text-center">29</td>
+								<td class="text-center">-26</td>
+								<td class="text-center"><strong>0</strong></td>
+								<td class="text-center">1176</td>
+								<td class="text-center rating-down">
+									-124
+								</td>
+							</tr>
+							
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- Qualification Probabilities -->
+		<div class="section">
+			<h2>🎯 Qualification Probabilities</h2>
+			<div class="table-container">
+				<table>
+					<thead>
+						<tr>
+							<th>Team</th>
+							<th class="text-center">Rating</th>
+							<th class="text-center">Direct Qual</th>
+							<th class="text-center">Playoffs</th>
+							<th class="text-center">Eliminated</th>
+							<th class="text-center">Avg Pos</th>
+							<th class="text-center">Avg Pts</th>
+							<th class="text-center">Mode Pts</th>
+							<th class="text-center">Mode Pos</th>
+						</tr>
+					</thead>
+					<tbody>
+						
+						<tr>
+							<td><strong>12D</strong></td>
+							<td class="text-center">1721</td>
+							<td class="text-center prob-high">91.9%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">8.1%</td>
+							<td class="text-center" style="color:#22c55e;font-weight:600;">0.0%</td>
+							<td class="text-center">2.2</td>
+							<td class="text-center">11.2</td>
+							<td class="text-center">12</td>
+							<td class="text-center">2</td>
+						</tr>
+						
+						<tr>
+							<td><strong>12B</strong></td>
+							<td class="text-center">1647</td>
+							<td class="text-center prob-high">92.3%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">7.7%</td>
+							<td class="text-center" style="color:#22c55e;font-weight:600;">0.0%</td>
+							<td class="text-center">2.1</td>
+							<td class="text-center">10.9</td>
+							<td class="text-center">12</td>
+							<td class="text-center">1</td>
+						</tr>
+						
+						<tr>
+							<td><strong>12G</strong></td>
+							<td class="text-center">1603</td>
+							<td class="text-center prob-high">80.0%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">20.0%</td>
+							<td class="text-center" style="color:#22c55e;font-weight:600;">0.0%</td>
+							<td class="text-center">3.4</td>
+							<td class="text-center">9.6</td>
+							<td class="text-center">9</td>
+							<td class="text-center">3</td>
+						</tr>
+						
+						<tr>
+							<td><strong>11G</strong></td>
+							<td class="text-center">1556</td>
+							<td class="text-center prob-medium">30.6%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">69.4%</td>
+							<td class="text-center" style="color:#22c55e;font-weight:600;">0.0%</td>
+							<td class="text-center">6.4</td>
+							<td class="text-center">8.8</td>
+							<td class="text-center">9</td>
+							<td class="text-center">3</td>
+						</tr>
+						
+						<tr>
+							<td><strong>12E</strong></td>
+							<td class="text-center">1572</td>
+							<td class="text-center prob-medium">35.2%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">64.8%</td>
+							<td class="text-center" style="color:#22c55e;font-weight:600;">0.0%</td>
+							<td class="text-center">5.7</td>
+							<td class="text-center">8.5</td>
+							<td class="text-center">9</td>
+							<td class="text-center">5</td>
+						</tr>
+						
+						<tr>
+							<td><strong>10B</strong></td>
+							<td class="text-center">1418</td>
+							<td class="text-center prob-low">8.7%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">91.3%</td>
+							<td class="text-center" style="color:#22c55e;font-weight:600;">0.0%</td>
+							<td class="text-center">6.5</td>
+							<td class="text-center">8.4</td>
+							<td class="text-center">9</td>
+							<td class="text-center">6</td>
+						</tr>
+						
+						<tr>
+							<td><strong>11A</strong></td>
+							<td class="text-center">1582</td>
+							<td class="text-center prob-low">3.6%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">96.4%</td>
+							<td class="text-center" style="color:#22c55e;font-weight:600;">0.0%</td>
+							<td class="text-center">7.6</td>
+							<td class="text-center">7.7</td>
+							<td class="text-center">9</td>
+							<td class="text-center">6</td>
+						</tr>
+						
+						<tr>
+							<td><strong>8ALL</strong></td>
+							<td class="text-center">1376</td>
+							<td class="text-center prob-medium">27.3%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">72.7%</td>
+							<td class="text-center" style="color:#fbbf24;font-weight:600;">0.1%</td>
+							<td class="text-center">6.5</td>
+							<td class="text-center">7.5</td>
+							<td class="text-center">9</td>
+							<td class="text-center">4</td>
+						</tr>
+						
+						<tr>
+							<td><strong>10D</strong></td>
+							<td class="text-center">1446</td>
+							<td class="text-center prob-medium">28.2%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">71.6%</td>
+							<td class="text-center" style="color:#fbbf24;font-weight:600;">0.2%</td>
+							<td class="text-center">6.8</td>
+							<td class="text-center">7.2</td>
+							<td class="text-center">9</td>
+							<td class="text-center">4</td>
+						</tr>
+						
+						<tr>
+							<td><strong>12A</strong></td>
+							<td class="text-center">1544</td>
+							<td class="text-center prob-low">2.3%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">95.8%</td>
+							<td class="text-center" style="color:#fbbf24;font-weight:600;">1.9%</td>
+							<td class="text-center">9.5</td>
+							<td class="text-center">5.5</td>
+							<td class="text-center">6</td>
+							<td class="text-center">11</td>
+						</tr>
+						
+						<tr>
+							<td><strong>10A</strong></td>
+							<td class="text-center">1416</td>
+							<td class="text-center prob-low">0.0%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">99.7%</td>
+							<td class="text-center" style="color:#fbbf24;font-weight:600;">0.3%</td>
+							<td class="text-center">9.9</td>
+							<td class="text-center">4.2</td>
+							<td class="text-center">3</td>
+							<td class="text-center">11</td>
+						</tr>
+						
+						<tr>
+							<td><strong>11V</strong></td>
+							<td class="text-center">1316</td>
+							<td class="text-center prob-low">0.0%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">59.9%</td>
+							<td class="text-center" style="color:#fbbf24;font-weight:600;">40.1%</td>
+							<td class="text-center">12.2</td>
+							<td class="text-center">2.7</td>
+							<td class="text-center">3</td>
+							<td class="text-center">12</td>
+						</tr>
+						
+						<tr>
+							<td><strong>11B</strong></td>
+							<td class="text-center">1277</td>
+							<td class="text-center prob-low">0.0%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">30.6%</td>
+							<td class="text-center" style="color:#f87171;font-weight:600;">69.4%</td>
+							<td class="text-center">13.1</td>
+							<td class="text-center">1.2</td>
+							<td class="text-center">0</td>
+							<td class="text-center">14</td>
+						</tr>
+						
+						<tr>
+							<td><strong>9BGE</strong></td>
+							<td class="text-center">1261</td>
+							<td class="text-center prob-low">0.0%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">11.2%</td>
+							<td class="text-center" style="color:#f87171;font-weight:600;">88.8%</td>
+							<td class="text-center">13.5</td>
+							<td class="text-center">0.9</td>
+							<td class="text-center">0</td>
+							<td class="text-center">14</td>
+						</tr>
+						
+						<tr>
+							<td><strong>9AVD</strong></td>
+							<td class="text-center">1176</td>
+							<td class="text-center prob-low">0.0%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">0.6%</td>
+							<td class="text-center" style="color:#f87171;font-weight:600;">99.4%</td>
+							<td class="text-center">15.4</td>
+							<td class="text-center">0.3</td>
+							<td class="text-center">0</td>
+							<td class="text-center">16</td>
+						</tr>
+						
+						<tr>
+							<td><strong>12V</strong></td>
+							<td class="text-center">1290</td>
+							<td class="text-center prob-low">0.0%</td>
+							<td class="text-center" style="color:var(--gray-700);font-weight:600;">0.3%</td>
+							<td class="text-center" style="color:#f87171;font-weight:600;">99.7%</td>
+							<td class="text-center">15.2</td>
+							<td class="text-center">0.1</td>
+							<td class="text-center">0</td>
+							<td class="text-center">15</td>
+						</tr>
+						
+				</tbody>
+			</table>
+		</div>
+		<p style="margin-top:1rem;color:var(--gray-600);font-size:0.875rem;"><strong style="color:var(--gray-700);">Avg Pts</strong> and <strong style="color:var(--gray-700);">Avg Pos</strong> are the mean points total and finishing position averaged across all simulations. <strong style="color:var(--gray-700);">Mode Pts</strong> and <strong style="color:var(--gray-700);">Mode Pos</strong> are the single most frequently occurring final points total and position observed across all simulations.</p>
+		</div>
+
+		<!-- Position Probability Matrix -->
+		<div class="section">
+			<h2>📈 Position Probability Matrix</h2>
+			<p style="margin-bottom: 1rem; color: var(--gray-600);">Probability (%) of each team finishing in each position</p>
+			<div class="table-container">
+				<table class="matrix-table">
+					<thead>
+						<tr>
+							<th>Team</th>
+							<th>Avg Pts</th>
+							<th class="text-center">1</th><th class="text-center">2</th><th class="text-center">3</th><th class="text-center">4</th><th class="text-center">5</th><th class="text-center">6</th><th class="text-center">7</th><th class="text-center">8</th><th class="text-center">9</th><th class="text-center">10</th><th class="text-center">11</th><th class="text-center">12</th><th class="text-center">13</th><th class="text-center">14</th><th class="text-center">15</th><th class="text-center">16</th>
+						</tr>
+					</thead>
+					<tbody>
+						
+						<tr>
+							<td><strong>12B</strong></td>
+							<td class="text-center">10.9</td>
+							<td><span class="heatmap heat-10">45.3</span></td><td><span class="heatmap heat-8">25.8</span></td><td><span class="heatmap heat-5">12.7</span></td><td><span class="heatmap heat-4">8.5</span></td><td><span class="heatmap heat-2">4.5</span></td><td><span class="heatmap heat-1">1.9</span></td><td><span class="heatmap heat-1">0.8</span></td><td><span class="heatmap heat-0">0.3</span></td><td><span class="heatmap heat-0">0.2</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>12D</strong></td>
+							<td class="text-center">11.2</td>
+							<td><span class="heatmap heat-9">35.7</span></td><td><span class="heatmap heat-9">36.5</span></td><td><span class="heatmap heat-5">11.0</span></td><td><span class="heatmap heat-4">8.7</span></td><td><span class="heatmap heat-3">5.7</span></td><td><span class="heatmap heat-1">2.0</span></td><td><span class="heatmap heat-0">0.3</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>12G</strong></td>
+							<td class="text-center">9.6</td>
+							<td><span class="heatmap heat-5">13.8</span></td><td><span class="heatmap heat-5">14.5</span></td><td><span class="heatmap heat-8">26.2</span></td><td><span class="heatmap heat-8">25.4</span></td><td><span class="heatmap heat-5">11.6</span></td><td><span class="heatmap heat-2">4.5</span></td><td><span class="heatmap heat-1">2.0</span></td><td><span class="heatmap heat-1">1.1</span></td><td><span class="heatmap heat-1">0.6</span></td><td><span class="heatmap heat-0">0.2</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>12E</strong></td>
+							<td class="text-center">8.5</td>
+							<td><span class="heatmap heat-2">4.2</span></td><td><span class="heatmap heat-5">12.8</span></td><td><span class="heatmap heat-4">7.9</span></td><td><span class="heatmap heat-5">10.4</span></td><td><span class="heatmap heat-5">13.2</span></td><td><span class="heatmap heat-5">11.4</span></td><td><span class="heatmap heat-4">9.6</span></td><td><span class="heatmap heat-5">10.2</span></td><td><span class="heatmap heat-5">12.9</span></td><td><span class="heatmap heat-3">6.2</span></td><td><span class="heatmap heat-1">1.2</span></td><td><span class="heatmap heat-0">0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>11G</strong></td>
+							<td class="text-center">8.8</td>
+							<td><span class="heatmap heat-1">0.9</span></td><td><span class="heatmap heat-4">9.2</span></td><td><span class="heatmap heat-6">18.7</span></td><td><span class="heatmap heat-1">1.8</span></td><td><span class="heatmap heat-2">3.9</span></td><td><span class="heatmap heat-5">10.8</span></td><td><span class="heatmap heat-6">16.0</span></td><td><span class="heatmap heat-5">13.8</span></td><td><span class="heatmap heat-4">7.8</span></td><td><span class="heatmap heat-5">10.7</span></td><td><span class="heatmap heat-3">5.7</span></td><td><span class="heatmap heat-1">0.6</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>10B</strong></td>
+							<td class="text-center">8.4</td>
+							<td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-1">1.4</span></td><td><span class="heatmap heat-4">7.2</span></td><td><span class="heatmap heat-7">20.3</span></td><td><span class="heatmap heat-8">27.8</span></td><td><span class="heatmap heat-7">20.4</span></td><td><span class="heatmap heat-4">9.5</span></td><td><span class="heatmap heat-4">7.5</span></td><td><span class="heatmap heat-2">4.5</span></td><td><span class="heatmap heat-1">1.1</span></td><td><span class="heatmap heat-0">0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>8ALL</strong></td>
+							<td class="text-center">7.5</td>
+							<td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-1">0.5</span></td><td><span class="heatmap heat-4">9.9</span></td><td><span class="heatmap heat-6">16.8</span></td><td><span class="heatmap heat-5">14.5</span></td><td><span class="heatmap heat-4">9.0</span></td><td><span class="heatmap heat-4">9.7</span></td><td><span class="heatmap heat-6">15.7</span></td><td><span class="heatmap heat-5">14.1</span></td><td><span class="heatmap heat-3">5.4</span></td><td><span class="heatmap heat-2">2.6</span></td><td><span class="heatmap heat-1">1.7</span></td><td><span class="heatmap heat-0">0.1</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>10D</strong></td>
+							<td class="text-center">7.2</td>
+							<td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-1">0.6</span></td><td><span class="heatmap heat-5">11.5</span></td><td><span class="heatmap heat-6">16.0</span></td><td><span class="heatmap heat-5">10.4</span></td><td><span class="heatmap heat-3">5.8</span></td><td><span class="heatmap heat-4">8.6</span></td><td><span class="heatmap heat-5">13.7</span></td><td><span class="heatmap heat-6">15.8</span></td><td><span class="heatmap heat-5">11.1</span></td><td><span class="heatmap heat-2">4.6</span></td><td><span class="heatmap heat-1">1.5</span></td><td><span class="heatmap heat-0">0.2</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>11A</strong></td>
+							<td class="text-center">7.7</td>
+							<td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0">0.4</span></td><td><span class="heatmap heat-2">3.2</span></td><td><span class="heatmap heat-5">11.4</span></td><td><span class="heatmap heat-6">19.4</span></td><td><span class="heatmap heat-6">18.1</span></td><td><span class="heatmap heat-5">12.0</span></td><td><span class="heatmap heat-5">13.2</span></td><td><span class="heatmap heat-6">15.8</span></td><td><span class="heatmap heat-3">6.1</span></td><td><span class="heatmap heat-0">0.4</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>12A</strong></td>
+							<td class="text-center">5.5</td>
+							<td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0">0.4</span></td><td><span class="heatmap heat-1">1.9</span></td><td><span class="heatmap heat-2">4.3</span></td><td><span class="heatmap heat-3">6.1</span></td><td><span class="heatmap heat-3">6.7</span></td><td><span class="heatmap heat-4">7.0</span></td><td><span class="heatmap heat-5">13.6</span></td><td><span class="heatmap heat-7">22.1</span></td><td><span class="heatmap heat-7">23.0</span></td><td><span class="heatmap heat-5">13.0</span></td><td><span class="heatmap heat-1">1.8</span></td><td><span class="heatmap heat-0">0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>10A</strong></td>
+							<td class="text-center">4.2</td>
+							<td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0">0.1</span></td><td><span class="heatmap heat-1">1.3</span></td><td><span class="heatmap heat-4">7.7</span></td><td><span class="heatmap heat-6">15.5</span></td><td><span class="heatmap heat-5">11.0</span></td><td><span class="heatmap heat-6">15.2</span></td><td><span class="heatmap heat-9">37.9</span></td><td><span class="heatmap heat-5">11.1</span></td><td><span class="heatmap heat-0">0.3</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>11V</strong></td>
+							<td class="text-center">2.7</td>
+							<td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0">0.1</span></td><td><span class="heatmap heat-1">0.8</span></td><td><span class="heatmap heat-2">2.8</span></td><td><span class="heatmap heat-4">7.9</span></td><td><span class="heatmap heat-5">12.9</span></td><td><span class="heatmap heat-9">35.4</span></td><td><span class="heatmap heat-7">21.5</span></td><td><span class="heatmap heat-6">15.7</span></td><td><span class="heatmap heat-2">2.8</span></td><td><span class="heatmap heat-0">0.1</span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>11B</strong></td>
+							<td class="text-center">1.2</td>
+							<td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-2">2.9</span></td><td><span class="heatmap heat-8">27.7</span></td><td><span class="heatmap heat-9">31.3</span></td><td><span class="heatmap heat-9">31.6</span></td><td><span class="heatmap heat-3">6.3</span></td><td><span class="heatmap heat-0">0.3</span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>9BGE</strong></td>
+							<td class="text-center">0.9</td>
+							<td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0">0.2</span></td><td><span class="heatmap heat-0">0.4</span></td><td><span class="heatmap heat-1">0.8</span></td><td><span class="heatmap heat-1">2.0</span></td><td><span class="heatmap heat-4">7.8</span></td><td><span class="heatmap heat-9">33.5</span></td><td><span class="heatmap heat-10">45.1</span></td><td><span class="heatmap heat-4">9.7</span></td><td><span class="heatmap heat-0">0.5</span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>12V</strong></td>
+							<td class="text-center">0.1</td>
+							<td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0"><0.1</span></td><td><span class="heatmap heat-0">0.2</span></td><td><span class="heatmap heat-2">3.2</span></td><td><span class="heatmap heat-2">2.4</span></td><td><span class="heatmap heat-10">61.2</span></td><td><span class="heatmap heat-9">32.9</span></td>
+						</tr>
+						
+						<tr>
+							<td><strong>9AVD</strong></td>
+							<td class="text-center">0.3</td>
+							<td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-0"></span></td><td><span class="heatmap heat-1">0.6</span></td><td><span class="heatmap heat-4">8.2</span></td><td><span class="heatmap heat-3">5.1</span></td><td><span class="heatmap heat-6">20.0</span></td><td><span class="heatmap heat-10">66.2</span></td>
+						</tr>
+						
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		
+			<div class="section">
+				<h2>🌟 Best Scenarios Analysis</h2>
+				<p style="margin-bottom: 1.25rem; color: var(--gray-600);">Select a team to see the best possible outcomes for the current week's remaining matches.</p>
+				<div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+					<label for="team-select" style="font-weight: 600; color: var(--gray-700);">Select Team:</label>
+					<select id="team-select" onchange="renderTeamScenarios(this.value)" style="padding: 0.5rem 1.25rem; border-radius: 0.5rem; border: 2px solid var(--gray-300); font-size: 1rem; font-weight: 500; cursor: pointer; background: #111928; color: var(--gray-900); outline: none;">
+						<option value="10A">10A</option><option value="10B" selected>10B</option><option value="10D">10D</option><option value="11A">11A</option><option value="11B">11B</option><option value="11G">11G</option><option value="11V">11V</option><option value="12A">12A</option><option value="12B">12B</option><option value="12D">12D</option><option value="12E">12E</option><option value="12G">12G</option><option value="12V">12V</option><option value="8ALL">8ALL</option><option value="9AVD">9AVD</option><option value="9BGE">9BGE</option>
+					</select>
+				</div>
+				<div id="team-scenarios-content"></div>
+			</div>
+			<script>
+			var ALL_TEAM_SCENARIOS = {"12B":{"currentPosition":4,"currentPoints":6,"currentRating":"1647","topScenarios":[{"results":[{"home":"12B","away":"12E","outcome":"home","isSelfWin":true,"selfWinner":"12B","selfWinProb":0.5886137276958564,"prob":58.9,"outcomeText":"⭐ <strong>12B</strong> beats 12E (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.10115290061241289,"avgPosition":1.1775,"avgPoints":11.984,"avgRating":1712.8900715439167,"top4Prob":99.99,"top12Prob":100},{"results":[{"home":"12B","away":"12E","outcome":"home","isSelfWin":true,"selfWinner":"12B","selfWinProb":0.5886137276958564,"prob":58.9,"outcomeText":"⭐ <strong>12B</strong> beats 12E (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"draw","prob":3,"outcomeText":"12V draws 12G"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.012150790409319058,"avgPosition":1.1777,"avgPoints":11.9646,"avgRating":1716.089845794816,"top4Prob":100,"top12Prob":100},{"results":[{"home":"12B","away":"12E","outcome":"home","isSelfWin":true,"selfWinner":"12B","selfWinProb":0.5886137276958564,"prob":58.9,"outcomeText":"⭐ <strong>12B</strong> beats 12E (own match)"},{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"11V","away":"8ALL","outcome":"draw","prob":3,"outcomeText":"11V draws 8ALL"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.025231778260783263,"avgPosition":1.1784,"avgPoints":11.9809,"avgRating":1712.7648147482034,"top4Prob":99.99,"top12Prob":100},{"results":[{"home":"12B","away":"12E","outcome":"home","isSelfWin":true,"selfWinner":"12B","selfWinProb":0.5886137276958564,"prob":58.9,"outcomeText":"⭐ <strong>12B</strong> beats 12E (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.2360234347622967,"avgPosition":1.179,"avgPoints":11.9802,"avgRating":1712.7503140031245,"top4Prob":99.99,"top12Prob":100}],"mostRealistic":{"results":[{"home":"12B","away":"12E","outcome":"home","isSelfWin":true,"selfWinner":"12B","selfWinProb":0.5886137276958564,"prob":58.9,"outcomeText":"⭐ <strong>12B</strong> beats 12E (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":2.420828113862726,"avgPosition":1.2001,"avgPoints":11.9816,"avgRating":1712.7623736324065,"top4Prob":99.78,"top12Prob":100}},"12A":{"currentPosition":11,"currentPoints":3,"currentRating":"1544","topScenarios":[{"results":[{"home":"12A","away":"11G","outcome":"home","isSelfWin":true,"selfWinner":"12A","selfWinProb":0.46830597353704595,"prob":46.8,"outcomeText":"⭐ <strong>12A</strong> beats 11G (own match)"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.007161328439135134,"avgPosition":5.801,"avgPoints":7.628,"avgRating":1611.5435808547784,"top4Prob":45.53,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"home","isSelfWin":true,"selfWinner":"12A","selfWinProb":0.46830597353704595,"prob":46.8,"outcomeText":"⭐ <strong>12A</strong> beats 11G (own match)"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.03898945483529128,"avgPosition":5.8705,"avgPoints":7.6195,"avgRating":1611.470157978087,"top4Prob":44.379999999999995,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"home","isSelfWin":true,"selfWinner":"12A","selfWinProb":0.46830597353704595,"prob":46.8,"outcomeText":"⭐ <strong>12A</strong> beats 11G (own match)"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.010826922992929023,"avgPosition":5.8773,"avgPoints":7.609,"avgRating":1610.8517802190847,"top4Prob":41.07,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"home","isSelfWin":true,"selfWinner":"12A","selfWinProb":0.46830597353704595,"prob":46.8,"outcomeText":"⭐ <strong>12A</strong> beats 11G (own match)"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.003069140759629343,"avgPosition":5.8802,"avgPoints":7.6061,"avgRating":1610.5570952175392,"top4Prob":45.03,"top12Prob":100}],"mostRealistic":{"results":[{"home":"12A","away":"11G","outcome":"home","isSelfWin":true,"selfWinner":"12A","selfWinProb":0.46830597353704595,"prob":46.8,"outcomeText":"⭐ <strong>12A</strong> beats 11G (own match)"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":2.2597204806704,"avgPosition":7.8505,"avgPoints":7.589,"avgRating":1609.701369348442,"top4Prob":2.85,"top12Prob":100}},"11A":{"currentPosition":5,"currentPoints":6,"currentRating":"1582","topScenarios":[{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.002301569424142197,"avgPosition":5.2498,"avgPoints":8.1332,"avgRating":1596.3048092020497,"top4Prob":52.480000000000004,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.0053703286563317925,"avgPosition":5.2594,"avgPoints":8.148,"avgRating":1596.7327088176642,"top4Prob":50.239999999999995,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.0023015694241421973,"avgPosition":5.2844,"avgPoints":8.153,"avgRating":1596.9397109961997,"top4Prob":50.480000000000004,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.005370328656331793,"avgPosition":5.2924,"avgPoints":8.1612,"avgRating":1597.4468256529242,"top4Prob":51.64,"top12Prob":100}],"mostRealistic":{"results":[{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":1.6945796797039083,"avgPosition":7.6358,"avgPoints":8.0736,"avgRating":1595.8109234134945,"top4Prob":1.2,"top12Prob":100}},"12D":{"currentPosition":1,"currentPoints":9,"currentRating":"1721","topScenarios":[{"results":[{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"draw","prob":3,"outcomeText":"12B draws 12E"},{"home":"11V","away":"8ALL","outcome":"draw","prob":3,"outcomeText":"11V draws 8ALL"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.0002124372956346222,"avgPosition":1.1428,"avgPoints":11.7254,"avgRating":1742.3123414272427,"top4Prob":99.9,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"draw","prob":3,"outcomeText":"12B draws 12E"},{"home":"11V","away":"8ALL","outcome":"draw","prob":3,"outcomeText":"11V draws 8ALL"},{"home":"10D","away":"9BGE","outcome":"draw","prob":3,"outcomeText":"10D draws 9BGE"}],"probability":0.000036515613712230536,"avgPosition":1.145,"avgPoints":11.7232,"avgRating":1741.8952532831543,"top4Prob":99.76,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"draw","prob":3,"outcomeText":"12B draws 12E"},{"home":"11V","away":"8ALL","outcome":"draw","prob":3,"outcomeText":"11V draws 8ALL"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.00009104455527198092,"avgPosition":1.1472,"avgPoints":11.733,"avgRating":1742.3380237603626,"top4Prob":99.76,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"draw","prob":3,"outcomeText":"12B draws 12E"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.0003649929369045641,"avgPosition":1.1526,"avgPoints":11.7172,"avgRating":1741.9707808753956,"top4Prob":99.9,"top12Prob":100}],"mostRealistic":{"results":[{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":1.6945796797039083,"avgPosition":2.7756,"avgPoints":11.0734,"avgRating":1733.5341029807869,"top4Prob":82.6,"top12Prob":100}},"12E":{"currentPosition":3,"currentPoints":6,"currentRating":"1572","topScenarios":[{"results":[{"home":"12B","away":"12E","outcome":"away","isSelfWin":true,"selfWinner":"12E","selfWinProb":0.3813862723041435,"prob":38.1,"outcomeText":"⭐ <strong>12E</strong> beats 12B (own match)"},{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"draw","prob":3,"outcomeText":"12V draws 12G"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.003374134688999047,"avgPosition":1.7406,"avgPoints":11.4498,"avgRating":1663.9298122323662,"top4Prob":99.42999999999999,"top12Prob":100},{"results":[{"home":"12B","away":"12E","outcome":"away","isSelfWin":true,"selfWinner":"12E","selfWinProb":0.3813862723041435,"prob":38.1,"outcomeText":"⭐ <strong>12E</strong> beats 12B (own match)"},{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"draw","prob":3,"outcomeText":"12V draws 12G"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.003374134688999047,"avgPosition":1.7407,"avgPoints":11.4418,"avgRating":1663.673214136529,"top4Prob":99.35000000000001,"top12Prob":100},{"results":[{"home":"12B","away":"12E","outcome":"away","isSelfWin":true,"selfWinner":"12E","selfWinProb":0.3813862723041435,"prob":38.1,"outcomeText":"⭐ <strong>12E</strong> beats 12B (own match)"},{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"draw","prob":3,"outcomeText":"12V draws 12G"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.007872980940997778,"avgPosition":1.7462,"avgPoints":11.4447,"avgRating":1663.8286975993783,"top4Prob":99.27,"top12Prob":100},{"results":[{"home":"12B","away":"12E","outcome":"away","isSelfWin":true,"selfWinner":"12E","selfWinProb":0.3813862723041435,"prob":38.1,"outcomeText":"⭐ <strong>12E</strong> beats 12B (own match)"},{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"draw","prob":3,"outcomeText":"12V draws 12G"},{"home":"11V","away":"8ALL","outcome":"draw","prob":3,"outcomeText":"11V draws 8ALL"},{"home":"10D","away":"9BGE","outcome":"draw","prob":3,"outcomeText":"10D draws 9BGE"}],"probability":0.00014467043033149603,"avgPosition":1.7463,"avgPoints":11.462,"avgRating":1664.368457817536,"top4Prob":99.09,"top12Prob":100}],"mostRealistic":{"results":[{"home":"12B","away":"12E","outcome":"away","isSelfWin":true,"selfWinner":"12E","selfWinProb":0.3813862723041435,"prob":38.1,"outcomeText":"⭐ <strong>12E</strong> beats 12B (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":1.568550930419755,"avgPosition":3.4367,"avgPoints":10.6844,"avgRating":1650.0856351007112,"top4Prob":66.60000000000001,"top12Prob":100}},"11G":{"currentPosition":7,"currentPoints":6,"currentRating":"1556","topScenarios":[{"results":[{"home":"12A","away":"11G","outcome":"away","isSelfWin":true,"selfWinner":"11G","selfWinProb":0.5016940264629539,"prob":50.2,"outcomeText":"⭐ <strong>11G</strong> beats 12A (own match)"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"draw","prob":3,"outcomeText":"12B draws 12E"},{"home":"11V","away":"8ALL","outcome":"draw","prob":3,"outcomeText":"11V draws 8ALL"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.000325118705170049,"avgPosition":3.1205,"avgPoints":10.7026,"avgRating":1621.201733926266,"top4Prob":72.42,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"away","isSelfWin":true,"selfWinner":"11G","selfWinProb":0.5016940264629539,"prob":50.2,"outcomeText":"⭐ <strong>11G</strong> beats 12A (own match)"},{"home":"12V","away":"12G","outcome":"draw","prob":3,"outcomeText":"12V draws 12G"},{"home":"12B","away":"12E","outcome":"draw","prob":3,"outcomeText":"12B draws 12E"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.00040619054042828357,"avgPosition":3.1392,"avgPoints":10.6893,"avgRating":1620.585604134638,"top4Prob":71.41999999999999,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"away","isSelfWin":true,"selfWinner":"11G","selfWinProb":0.5016940264629539,"prob":50.2,"outcomeText":"⭐ <strong>11G</strong> beats 12A (own match)"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"draw","prob":3,"outcomeText":"12B draws 12E"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.0005585932107077979,"avgPosition":3.1403,"avgPoints":10.6957,"avgRating":1620.7335722774799,"top4Prob":72.32,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"away","isSelfWin":true,"selfWinner":"11G","selfWinProb":0.5016940264629539,"prob":50.2,"outcomeText":"⭐ <strong>11G</strong> beats 12A (own match)"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"draw","prob":3,"outcomeText":"12B draws 12E"},{"home":"11V","away":"8ALL","outcome":"draw","prob":3,"outcomeText":"11V draws 8ALL"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.00013933658793002096,"avgPosition":3.153,"avgPoints":10.6689,"avgRating":1619.729724940412,"top4Prob":72.24000000000001,"top12Prob":100}],"mostRealistic":{"results":[{"home":"12A","away":"11G","outcome":"away","isSelfWin":true,"selfWinner":"11G","selfWinProb":0.5016940264629539,"prob":50.2,"outcomeText":"⭐ <strong>11G</strong> beats 12A (own match)"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":2.420828113862726,"avgPosition":4.0992,"avgPoints":11.0518,"avgRating":1626.8506306878112,"top4Prob":76.18,"top12Prob":100}},"12G":{"currentPosition":2,"currentPoints":6,"currentRating":"1603","topScenarios":[{"results":[{"home":"12V","away":"12G","outcome":"away","isSelfWin":true,"selfWinner":"12G","selfWinProb":0.832480005044228,"prob":83.2,"outcomeText":"⭐ <strong>12G</strong> beats 12V (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.06554099213474943,"avgPosition":2.4561,"avgPoints":9.8249,"avgRating":1614.266460935647,"top4Prob":99.51,"top12Prob":100},{"results":[{"home":"12V","away":"12G","outcome":"away","isSelfWin":true,"selfWinner":"12G","selfWinProb":0.832480005044228,"prob":83.2,"outcomeText":"⭐ <strong>12G</strong> beats 12V (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.028088996629178326,"avgPosition":2.4691,"avgPoints":9.8181,"avgRating":1613.924755552962,"top4Prob":99.53,"top12Prob":100},{"results":[{"home":"12V","away":"12G","outcome":"away","isSelfWin":true,"selfWinner":"12G","selfWinProb":0.832480005044228,"prob":83.2,"outcomeText":"⭐ <strong>12G</strong> beats 12V (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"draw","prob":3,"outcomeText":"11V draws 8ALL"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.016348673844482946,"avgPosition":2.4699,"avgPoints":9.8164,"avgRating":1614.0569852185163,"top4Prob":99.4,"top12Prob":100},{"results":[{"home":"12V","away":"12G","outcome":"away","isSelfWin":true,"selfWinner":"12G","selfWinProb":0.832480005044228,"prob":83.2,"outcomeText":"⭐ <strong>12G</strong> beats 12V (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"draw","prob":3,"outcomeText":"10D draws 9BGE"}],"probability":0.02628679489903974,"avgPosition":2.4766,"avgPoints":9.8098,"avgRating":1613.6832379781736,"top4Prob":99.26,"top12Prob":100}],"mostRealistic":{"results":[{"home":"12V","away":"12G","outcome":"away","isSelfWin":true,"selfWinner":"12G","selfWinProb":0.832480005044228,"prob":83.2,"outcomeText":"⭐ <strong>12G</strong> beats 12V (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":2.420828113862726,"avgPosition":3.2951,"avgPoints":9.8184,"avgRating":1614.0498112036091,"top4Prob":85.79,"top12Prob":100}},"12V":{"currentPosition":15,"currentPoints":0,"currentRating":"1290","topScenarios":[{"results":[{"home":"12V","away":"12G","outcome":"home","isSelfWin":true,"selfWinner":"12V","selfWinProb":0.13751999495577186,"prob":13.8,"outcomeText":"⭐ <strong>12V</strong> beats 12G (own match)"},{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"away_big","prob":17.1,"outcomeText":"<strong>8ALL</strong> beats 11V by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.00874145085082184,"avgPosition":12.5168,"avgPoints":3.3966,"avgRating":1367.259586911165,"top4Prob":0,"top12Prob":28.549999999999997},{"results":[{"home":"12V","away":"12G","outcome":"home","isSelfWin":true,"selfWinner":"12V","selfWinProb":0.13751999495577186,"prob":13.8,"outcomeText":"⭐ <strong>12V</strong> beats 12G (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"away_big","prob":17.1,"outcomeText":"<strong>8ALL</strong> beats 11V by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.020396718651917625,"avgPosition":12.5238,"avgPoints":3.389,"avgRating":1367.011641224753,"top4Prob":0,"top12Prob":28.68},{"results":[{"home":"12V","away":"12G","outcome":"home","isSelfWin":true,"selfWinner":"12V","selfWinProb":0.13751999495577186,"prob":13.8,"outcomeText":"⭐ <strong>12V</strong> beats 12G (own match)"},{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.020396718651917625,"avgPosition":12.526,"avgPoints":3.3875,"avgRating":1366.8644464264578,"top4Prob":0,"top12Prob":27.87},{"results":[{"home":"12V","away":"12G","outcome":"home","isSelfWin":true,"selfWinner":"12V","selfWinProb":0.13751999495577186,"prob":13.8,"outcomeText":"⭐ <strong>12V</strong> beats 12G (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.04759234352114112,"avgPosition":12.5276,"avgPoints":3.3909,"avgRating":1367.0002914069498,"top4Prob":0,"top12Prob":28.23}],"mostRealistic":{"results":[{"home":"12V","away":"12G","outcome":"home","isSelfWin":true,"selfWinner":"12V","selfWinProb":0.13751999495577186,"prob":13.8,"outcomeText":"⭐ <strong>12V</strong> beats 12G (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":0.3999042235128587,"avgPosition":12.852,"avgPoints":3.086,"avgRating":1367.697895740308,"top4Prob":0,"top12Prob":16.72}},"10D":{"currentPosition":9,"currentPoints":3,"currentRating":"1446","topScenarios":[{"results":[{"home":"10D","away":"9BGE","outcome":"home","isSelfWin":true,"selfWinner":"10D","selfWinProb":0.7206695191008483,"prob":72.1,"outcomeText":"⭐ <strong>10D</strong> beats 9BGE (own match)"},{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"}],"probability":0.008871102270843203,"avgPosition":4.4769,"avgPoints":7.9319,"avgRating":1494.5092925027595,"top4Prob":60.88,"top12Prob":100},{"results":[{"home":"10D","away":"9BGE","outcome":"home","isSelfWin":true,"selfWinner":"10D","selfWinProb":0.7206695191008483,"prob":72.1,"outcomeText":"⭐ <strong>10D</strong> beats 9BGE (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"}],"probability":0.013411860936853863,"avgPosition":4.4781,"avgPoints":7.9179,"avgRating":1494.0055838019293,"top4Prob":60.17,"top12Prob":100},{"results":[{"home":"10D","away":"9BGE","outcome":"home","isSelfWin":true,"selfWinner":"10D","selfWinProb":0.7206695191008483,"prob":72.1,"outcomeText":"⭐ <strong>10D</strong> beats 9BGE (own match)"},{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"}],"probability":0.0057479404015087976,"avgPosition":4.495,"avgPoints":7.9048,"avgRating":1493.4886530864514,"top4Prob":59.45,"top12Prob":100},{"results":[{"home":"10D","away":"9BGE","outcome":"home","isSelfWin":true,"selfWinner":"10D","selfWinProb":0.7206695191008483,"prob":72.1,"outcomeText":"⭐ <strong>10D</strong> beats 9BGE (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"away_big","prob":11.4,"outcomeText":"<strong>12E</strong> beats 12B by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"}],"probability":0.03129434218599234,"avgPosition":4.4998,"avgPoints":7.9411,"avgRating":1494.720781547186,"top4Prob":60.9,"top12Prob":100}],"mostRealistic":{"results":[{"home":"10D","away":"9BGE","outcome":"home","isSelfWin":true,"selfWinner":"10D","selfWinProb":0.7206695191008483,"prob":72.1,"outcomeText":"⭐ <strong>10D</strong> beats 9BGE (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"}],"probability":2.420828113862726,"avgPosition":6.1284,"avgPoints":7.8935,"avgRating":1492.7788869789076,"top4Prob":32.33,"top12Prob":100}},"10A":{"currentPosition":8,"currentPoints":3,"currentRating":"1416","topScenarios":[{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.0023015694241421978,"avgPosition":7.9996,"avgPoints":4.8912,"avgRating":1425.251027865113,"top4Prob":2.04,"top12Prob":97.1},{"results":[{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.0023015694241421973,"avgPosition":8.0046,"avgPoints":4.9054,"avgRating":1426.1132230778328,"top4Prob":2.36,"top12Prob":96.92},{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.005370328656331793,"avgPosition":8.0116,"avgPoints":4.8986,"avgRating":1425.7582358969544,"top4Prob":2.04,"top12Prob":97.1},{"results":[{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.005370328656331793,"avgPosition":8.0172,"avgPoints":4.8948,"avgRating":1425.6221891155994,"top4Prob":2.22,"top12Prob":96.89999999999999}],"mostRealistic":{"results":[{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":1.6945796797039083,"avgPosition":9.6628,"avgPoints":3.9876,"avgRating":1406.1029552545547,"top4Prob":0,"top12Prob":100}},"11B":{"currentPosition":14,"currentPoints":0,"currentRating":"1277","topScenarios":[{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"away_big","prob":17.1,"outcomeText":"<strong>8ALL</strong> beats 11V by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.057168244088303455,"avgPosition":12.3318,"avgPoints":1.5606,"avgRating":1279.5269712223546,"top4Prob":0,"top12Prob":59.519999999999996},{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"draw","prob":3,"outcomeText":"12B draws 12E"},{"home":"11V","away":"8ALL","outcome":"away_big","prob":17.1,"outcomeText":"<strong>8ALL</strong> beats 11V by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.009712353178049384,"avgPosition":12.3378,"avgPoints":1.5692,"avgRating":1280.1631824870105,"top4Prob":0,"top12Prob":59.96},{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"away_big","prob":25,"outcomeText":"<strong>12G</strong> beats 12V by 3+ goals"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away_big","prob":17.1,"outcomeText":"<strong>8ALL</strong> beats 11V by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.057168244088303455,"avgPosition":12.3424,"avgPoints":1.5672,"avgRating":1279.6619328064196,"top4Prob":0,"top12Prob":59.440000000000005},{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"away","prob":26.7,"outcomeText":"<strong>12E</strong> beats 12B"},{"home":"11V","away":"8ALL","outcome":"away_big","prob":17.1,"outcomeText":"<strong>8ALL</strong> beats 11V by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.0864303573904763,"avgPosition":12.3472,"avgPoints":1.5748,"avgRating":1280.042969676784,"top4Prob":0,"top12Prob":59.440000000000005}],"mostRealistic":{"results":[{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":1.6945796797039083,"avgPosition":12.604,"avgPoints":1.5012,"avgRating":1277.8393285478207,"top4Prob":0,"top12Prob":55.44}},"11V":{"currentPosition":13,"currentPoints":0,"currentRating":"1316","topScenarios":[{"results":[{"home":"11V","away":"8ALL","outcome":"home","isSelfWin":true,"selfWinner":"11V","selfWinProb":0.4008948539692533,"prob":40.1,"outcomeText":"⭐ <strong>11V</strong> beats 8ALL (own match)"},{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"draw","prob":3,"outcomeText":"10D draws 9BGE"}],"probability":0.0013187141453166495,"avgPosition":9.9135,"avgPoints":5.1784,"avgRating":1400.9094997902478,"top4Prob":0,"top12Prob":90.23},{"results":[{"home":"11V","away":"8ALL","outcome":"home","isSelfWin":true,"selfWinner":"11V","selfWinProb":0.4008948539692533,"prob":40.1,"outcomeText":"⭐ <strong>11V</strong> beats 8ALL (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"draw","prob":3,"outcomeText":"10D draws 9BGE"}],"probability":0.0030769996724055153,"avgPosition":9.9875,"avgPoints":5.1848,"avgRating":1401.2814566868417,"top4Prob":0.02,"top12Prob":88.77000000000001},{"results":[{"home":"11V","away":"8ALL","outcome":"home","isSelfWin":true,"selfWinner":"11V","selfWinProb":0.4008948539692533,"prob":40.1,"outcomeText":"⭐ <strong>11V</strong> beats 8ALL (own match)"},{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"10D","away":"9BGE","outcome":"draw","prob":3,"outcomeText":"10D draws 9BGE"}],"probability":0.0030769996724055158,"avgPosition":9.9881,"avgPoints":5.1794,"avgRating":1401.0962941053608,"top4Prob":0.04,"top12Prob":89.85},{"results":[{"home":"11V","away":"8ALL","outcome":"home","isSelfWin":true,"selfWinner":"11V","selfWinProb":0.4008948539692533,"prob":40.1,"outcomeText":"⭐ <strong>11V</strong> beats 8ALL (own match)"},{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"draw","prob":3,"outcomeText":"10D draws 9BGE"}],"probability":0.0030769996724055158,"avgPosition":10.0288,"avgPoints":5.1887,"avgRating":1401.1891248683787,"top4Prob":0.01,"top12Prob":89.96}],"mostRealistic":{"results":[{"home":"11V","away":"8ALL","outcome":"home","isSelfWin":true,"selfWinner":"11V","selfWinProb":0.4008948539692533,"prob":40.1,"outcomeText":"⭐ <strong>11V</strong> beats 8ALL (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":1.7053044414735063,"avgPosition":10.4899,"avgPoints":5.181,"avgRating":1401.0854081311732,"top4Prob":0,"top12Prob":90.29}},"10B":{"currentPosition":6,"currentPoints":6,"currentRating":"1418","topScenarios":[{"results":[{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":0.03380875643221353,"avgPosition":4.7588,"avgPoints":8.6,"avgRating":1438.8868283750296,"top4Prob":53.239999999999995,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home","prob":28.1,"outcomeText":"<strong>11V</strong> beats 8ALL"},{"home":"10D","away":"9BGE","outcome":"draw","prob":3,"outcomeText":"10D draws 9BGE"}],"probability":0.0020105563865744146,"avgPosition":4.7724,"avgPoints":8.3186,"avgRating":1435.152627161874,"top4Prob":57.84,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.006209771589590241,"avgPosition":4.7798,"avgPoints":8.6228,"avgRating":1439.1141282879923,"top4Prob":54.36,"top12Prob":100},{"results":[{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":0.03380875643221353,"avgPosition":4.789,"avgPoints":8.6144,"avgRating":1439.4541013136497,"top4Prob":53.94,"top12Prob":100}],"mostRealistic":{"results":[{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":1.6945796797039083,"avgPosition":6.865,"avgPoints":8.6044,"avgRating":1438.9367622833497,"top4Prob":3.32,"top12Prob":100}},"9AVD":{"currentPosition":16,"currentPoints":0,"currentRating":"1176","topScenarios":[{"results":[{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away_big","prob":25,"outcomeText":"<strong>12G</strong> beats 12V by 3+ goals"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":0.21925342818945076,"avgPosition":14.7882,"avgPoints":0.6816,"avgRating":1161.3492059135267,"top4Prob":0,"top12Prob":0},{"results":[{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"away_big","prob":25,"outcomeText":"<strong>12G</strong> beats 12V by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":0.04027103783071546,"avgPosition":14.7884,"avgPoints":0.672,"avgRating":1160.8926714358186,"top4Prob":0,"top12Prob":0},{"results":[{"home":"12A","away":"11G","outcome":"draw","prob":3,"outcomeText":"12A draws 11G"},{"home":"12V","away":"12G","outcome":"away_big","prob":25,"outcomeText":"<strong>12G</strong> beats 12V by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.0034401478396789737,"avgPosition":14.7896,"avgPoints":0.6504,"avgRating":1160.0008276837102,"top4Prob":0,"top12Prob":0},{"results":[{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"away_big","prob":25,"outcomeText":"<strong>12G</strong> beats 12V by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"home_big","prob":12,"outcomeText":"<strong>11V</strong> beats 8ALL by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"home_big","prob":21.6,"outcomeText":"<strong>10D</strong> beats 9BGE by 3+ goals"}],"probability":0.03759097494068531,"avgPosition":14.7926,"avgPoints":0.6512,"avgRating":1159.9087615251335,"top4Prob":0,"top12Prob":0}],"mostRealistic":{"results":[{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":1.6945796797039083,"avgPosition":15.5404,"avgPoints":0.1834,"avgRating":1155.6310845428502,"top4Prob":0,"top12Prob":0.45999999999999996}},"9BGE":{"currentPosition":12,"currentPoints":0,"currentRating":"1261","topScenarios":[{"results":[{"home":"10D","away":"9BGE","outcome":"away","isSelfWin":true,"selfWinner":"9BGE","selfWinProb":0.24933048089915155,"prob":24.9,"outcomeText":"⭐ <strong>9BGE</strong> beats 10D (own match)"},{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"away_big","prob":17.1,"outcomeText":"<strong>8ALL</strong> beats 11V by 3+ goals"}],"probability":0.004667540237110239,"avgPosition":10.9744,"avgPoints":3.9319,"avgRating":1336.3035370329198,"top4Prob":0.01,"top12Prob":80.14},{"results":[{"home":"10D","away":"9BGE","outcome":"away","isSelfWin":true,"selfWinner":"9BGE","selfWinProb":0.24933048089915155,"prob":24.9,"outcomeText":"⭐ <strong>9BGE</strong> beats 10D (own match)"},{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"}],"probability":0.010890927219923891,"avgPosition":11.0104,"avgPoints":3.9425,"avgRating":1336.556000392284,"top4Prob":0,"top12Prob":78.03},{"results":[{"home":"10D","away":"9BGE","outcome":"away","isSelfWin":true,"selfWinner":"9BGE","selfWinProb":0.24933048089915155,"prob":24.9,"outcomeText":"⭐ <strong>9BGE</strong> beats 10D (own match)"},{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"}],"probability":0.02541216351315575,"avgPosition":11.0104,"avgPoints":3.9704,"avgRating":1337.8791638214886,"top4Prob":0,"top12Prob":78.29},{"results":[{"home":"10D","away":"9BGE","outcome":"away","isSelfWin":true,"selfWinner":"9BGE","selfWinProb":0.24933048089915155,"prob":24.9,"outcomeText":"⭐ <strong>9BGE</strong> beats 10D (own match)"},{"home":"12A","away":"11G","outcome":"away_big","prob":15.1,"outcomeText":"<strong>11G</strong> beats 12A by 3+ goals"},{"home":"12V","away":"12G","outcome":"away_big","prob":25,"outcomeText":"<strong>12G</strong> beats 12V by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"11V","away":"8ALL","outcome":"away_big","prob":17.1,"outcomeText":"<strong>8ALL</strong> beats 11V by 3+ goals"}],"probability":0.02825504699431772,"avgPosition":11.0111,"avgPoints":3.9349,"avgRating":1336.4484598028023,"top4Prob":0,"top12Prob":81.26}],"mostRealistic":{"results":[{"home":"10D","away":"9BGE","outcome":"away","isSelfWin":true,"selfWinner":"9BGE","selfWinProb":0.24933048089915155,"prob":24.9,"outcomeText":"⭐ <strong>9BGE</strong> beats 10D (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"11V","away":"8ALL","outcome":"away","prob":39.8,"outcomeText":"<strong>8ALL</strong> beats 11V"}],"probability":0.8375354053500846,"avgPosition":11.2331,"avgPoints":3.9202,"avgRating":1335.8910620125791,"top4Prob":0,"top12Prob":75.96000000000001}},"8ALL":{"currentPosition":10,"currentPoints":3,"currentRating":"1376","topScenarios":[{"results":[{"home":"11V","away":"8ALL","outcome":"away","isSelfWin":true,"selfWinner":"8ALL","selfWinProb":0.5691051460307466,"prob":56.9,"outcomeText":"⭐ <strong>8ALL</strong> beats 11V (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.02372096805220735,"avgPosition":3.3151,"avgPoints":8.7843,"avgRating":1450.5909437123757,"top4Prob":90.94,"top12Prob":100},{"results":[{"home":"11V","away":"8ALL","outcome":"away","isSelfWin":true,"selfWinner":"8ALL","selfWinProb":0.5691051460307466,"prob":56.9,"outcomeText":"⭐ <strong>8ALL</strong> beats 11V (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home","prob":9.6,"outcomeText":"<strong>12V</strong> beats 12G"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.02372096805220735,"avgPosition":3.322,"avgPoints":8.792,"avgRating":1450.8137821620278,"top4Prob":91.09,"top12Prob":100},{"results":[{"home":"11V","away":"8ALL","outcome":"away","isSelfWin":true,"selfWinner":"8ALL","selfWinProb":0.5691051460307466,"prob":56.9,"outcomeText":"⭐ <strong>8ALL</strong> beats 11V (own match)"},{"home":"12A","away":"11G","outcome":"home","prob":32.8,"outcomeText":"<strong>12A</strong> beats 11G"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away_big","prob":7.5,"outcomeText":"<strong>9BGE</strong> beats 10D by 3+ goals"}],"probability":0.010166129165231724,"avgPosition":3.3273,"avgPoints":8.772,"avgRating":1450.1057969572566,"top4Prob":90.64999999999999,"top12Prob":100},{"results":[{"home":"11V","away":"8ALL","outcome":"away","isSelfWin":true,"selfWinner":"8ALL","selfWinProb":0.5691051460307466,"prob":56.9,"outcomeText":"⭐ <strong>8ALL</strong> beats 11V (own match)"},{"home":"12A","away":"11G","outcome":"home_big","prob":14,"outcomeText":"<strong>12A</strong> beats 11G by 3+ goals"},{"home":"12V","away":"12G","outcome":"home_big","prob":4.1,"outcomeText":"<strong>12V</strong> beats 12G by 3+ goals"},{"home":"12B","away":"12E","outcome":"home_big","prob":17.7,"outcomeText":"<strong>12B</strong> beats 12E by 3+ goals"},{"home":"10D","away":"9BGE","outcome":"away","prob":17.5,"outcomeText":"<strong>9BGE</strong> beats 10D"}],"probability":0.01016612916523172,"avgPosition":3.3387,"avgPoints":8.7909,"avgRating":1450.824212642965,"top4Prob":90.92,"top12Prob":100}],"mostRealistic":{"results":[{"home":"11V","away":"8ALL","outcome":"away","isSelfWin":true,"selfWinner":"8ALL","selfWinProb":0.5691051460307466,"prob":56.9,"outcomeText":"⭐ <strong>8ALL</strong> beats 11V (own match)"},{"home":"12A","away":"11G","outcome":"away","prob":35.1,"outcomeText":"<strong>11G</strong> beats 12A"},{"home":"12V","away":"12G","outcome":"away","prob":58.3,"outcomeText":"<strong>12G</strong> beats 12V"},{"home":"12B","away":"12E","outcome":"home","prob":41.2,"outcomeText":"<strong>12B</strong> beats 12E"},{"home":"10D","away":"9BGE","outcome":"home","prob":50.4,"outcomeText":"<strong>10D</strong> beats 9BGE"}],"probability":2.420828113862726,"avgPosition":5.0659,"avgPoints":8.7767,"avgRating":1450.2514321968363,"top4Prob":38.3,"top12Prob":100}}};
+
+			function buildScenarioCard(scenario, label, bgStyle, borderColor) {
+				var h = '';
+				h += '<div style="background: ' + bgStyle + '; padding: 1.25rem; border-radius: 0.75rem; border: 2px solid ' + borderColor + ';">';
+				h += '<div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">';
+				h += '<h3 style="font-size: 1.1rem; font-weight: 700; color: var(--gray-900);">' + label + '</h3>';
+				h += '<span style="background: #243040; color: var(--gray-900); padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600;">' + scenario.probability.toFixed(3) + '%</span>';
+				h += '</div>';
+				h += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-bottom: 1rem;">';
+				h += '<div><div style="font-size: 0.75rem; color: var(--gray-600); text-transform: uppercase; font-weight: 600;">Avg Position</div>';
+			h += '<div style="font-size: 1.5rem; font-weight: 700; color: var(--gray-900);">' + scenario.avgPosition.toFixed(1) + '</div></div>';
+			h += '<div><div style="font-size: 0.75rem; color: var(--gray-600); text-transform: uppercase; font-weight: 600;">Avg Points</div>';
+			h += '<div style="font-size: 1.5rem; font-weight: 700; color: var(--gray-900);">' + scenario.avgPoints.toFixed(1) + '</div></div>';
+				h += '<div><div style="font-size: 0.75rem; color: var(--gray-600); text-transform: uppercase; font-weight: 600;">Top 4 Chance</div>';
+				h += '<div style="font-size: 1.5rem; font-weight: 700; color: #22c55e;">' + scenario.top4Prob.toFixed(1) + '%</div></div>';
+				h += '<div><div style="font-size: 0.75rem; color: var(--gray-600); text-transform: uppercase; font-weight: 600;">Top 12 Chance</div>';
+				h += '<div style="font-size: 1.5rem; font-weight: 700; color: var(--gray-700);">' + scenario.top12Prob.toFixed(1) + '%</div></div>';
+				h += '</div>';
+				h += '<div style="background: #0d1420; padding: 1rem; border-radius: 0.5rem;">';
+				h += '<div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--gray-800);">Required Results:</div>';
+				h += '<div style="display: grid; gap: 0.375rem; font-size: 0.875rem;">';
+				scenario.results.forEach(function(r) {
+					h += '<div style="display: flex; justify-content: space-between;"><span>• ' + r.outcomeText + '</span><span style="color: var(--gray-500);">' + r.prob + '%</span></div>';
+				});
+				h += '</div></div></div>';
+				return h;
+			}
+
+			function renderTeamScenarios(teamName) {
+				var data = ALL_TEAM_SCENARIOS[teamName];
+				var container = document.getElementById('team-scenarios-content');
+				if (!data) { container.innerHTML = '<p style="color: var(--gray-600);">No scenarios available for this team.</p>'; return; }
+
+				var h = '';
+				h += '<p style="margin-bottom: 1rem; color: var(--gray-600);">Current Position: <strong>' + data.currentPosition + '</strong> | Points: <strong>' + data.currentPoints + '</strong> | Rating: <strong>' + data.currentRating + '</strong></p>';
+				h += '<div style="display: grid; gap: 1.5rem;">';
+
+				data.topScenarios.forEach(function(scenario, idx) {
+					var isBest = idx === 0;
+					var label = isBest ? '🏆 Best Case' : ('✨ Scenario ' + (idx + 1));
+				var bg = isBest ? 'var(--gray-50)' : 'var(--gray-50)';
+				var border = isBest ? 'var(--primary)' : 'var(--gray-200)';
+				h += buildScenarioCard(scenario, label, bg, border);
+			});
+
+				h += '</div>';
+				container.innerHTML = h;
+			}
+
+			renderTeamScenarios('10B');
+			</script>
+		
+
+		<div class="footer">
+			<p style="font-weight: 600;">Generated on 3/3/2026, 12:23:14 AM</p>
+		</div>
+	</div>
+</body>
+</html>

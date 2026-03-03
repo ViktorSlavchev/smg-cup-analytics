@@ -1,0 +1,82 @@
+// ===================================
+// CONFIGURATION
+// ===================================
+
+const CONFIG = {
+	// ===== Match Simulation Parameters =====
+	// Average total goals in a match (both teams combined)
+	// For small field football, typical range: 6-10 goals
+	// Change this to match your league's scoring rate
+	AVERAGE_GOALS_PER_MATCH: 8.78,
+
+	// Maximum goals to consider in probability distribution
+	// Higher values are more accurate but slower to compute
+	// Should be at least 2x the average to capture rare high-scoring games
+	MAX_GOALS_FOR_SIMULATION: 25,
+
+	// ===== Initial Ratings by Pot =====
+	// These determine the starting strength of teams in each pot
+	// Higher ratings = stronger team
+	// The gap between pots affects win probability
+	POT_1_RATING: 1600, // Strongest teams // 1500
+	POT_2_RATING: 1500, // 1450
+	POT_3_RATING: 1400, // 1400
+	POT_4_RATING: 1300, // Weakest teams // 1350
+
+	// ===== Rating Update Parameters =====
+	// Base K-factor for rating updates (higher = ratings change more per match)
+	// Typical values: 20-40 for established teams, 40-60 for volatile/new teams
+	K_FACTOR_BASE: 60, // 50
+
+	// Rating scale for win probability calculation
+	// Standard Elo uses 400; don't change unless you know what you're doing
+	RATING_SCALE: 400,
+
+	// Weight for goal difference in rating updates (0.0 - 1.0)
+	// Higher = bigger wins cause larger rating changes
+	GOAL_DIFF_WEIGHT: 0.4, // 0.5
+
+	// Weight for total goals in rating updates (0.0 - 1.0)
+	// Higher = more goals scored means more confidence in the result
+	TOTAL_GOALS_WEIGHT: 0.2, // 0.3
+
+	// Power factor for converting rating difference to goal expectancy
+	// Higher = rating differences have bigger impact on expected goals
+	RATING_TO_GOALS_POWER: 1.5,
+
+	// Scale for converting rating difference to goal expectancy
+	// Larger values = rating differences have smaller impact
+	RATING_TO_GOALS_SCALE: 200,
+
+	// Minimum and maximum expected goals for any team
+	// Prevents unrealistic score predictions
+	MIN_EXPECTED_GOALS: 0.5,
+	MAX_EXPECTED_GOALS: 10.0,
+
+	// ===== Tournament Structure =====
+	NUM_TEAMS: 16,
+	NUM_POTS: 4,
+	DIRECT_QUALIFICATION_POSITIONS: 4, // Top N teams qualify directly to next round
+	PLAYOFF_POSITIONS: 8, // Next N teams go to playoffs (positions 5-12)
+	// Remaining teams are eliminated
+
+	// ===== Simulation Settings =====
+	// Number of simulations to run
+	// More simulations = more accurate probabilities but slower
+	// 10,000 = fast preview, 50,000 = good accuracy, 100,000+ = high precision
+	NUM_SIMULATIONS: 500000, // 100 000
+
+	// ===== Best Scenarios Analysis =====
+	// Your favorite team - will analyze best case scenarios for remaining matches
+	// Set to null or '' to disable scenario analysis
+	FAVORITE_TEAM: '10B',
+
+	// Number of scenarios to show (best, good, realistic)
+	NUM_SCENARIOS_TO_SHOW: 5,
+
+	// Number of simulations per scenario to calculate probabilities
+	// In exhaustive mode (3,125 combos × 1000 = 3.1M mini-sims total)
+	SCENARIO_SIMULATIONS: 5000, // 50 000
+};
+
+module.exports = CONFIG;
