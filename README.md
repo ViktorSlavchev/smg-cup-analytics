@@ -1,175 +1,115 @@
-# Tournament Simulation System
+# ⚽ SMG Cup Simulation System
 
-A Monte Carlo simulation system for tournament predictions using Elo ratings and Poisson distribution.
+A Monte Carlo simulation system for tournament predictions using Elo ratings and Poisson goal distribution. Runs 100,000+ simulations to produce qualification probabilities, position matrices, and best-case scenario analysis for every team.
 
-## 📁 File Structure
-
-The codebase has been split into modular files for better organization:
-
-### Core Files
-
-- **`tournament.js`** - Main entry point that orchestrates the simulation
-- **`config.js`** - All configuration parameters (ratings, K-factors, simulation settings)
-- **`data.js`** - Teams and fixtures data
-- **`simulation.js`** - Core simulation logic (RatingSystem, Tournament class)
-- **`exportHTML.js`** - HTML report generation
-- **`exportText.js`** - Console output and text display functions
-
-### Generated Files
-
-- **`tournament-results.html`** - Generated HTML report with all statistics
-- **`styles.css`** - Stylesheet for the HTML report
+[RESULTS HERE](/tournament-results.html)
 
 ## 🚀 Usage
-
-Run the simulation:
 
 ```bash
 node tournament.js
 ```
 
-This will:
+## 📁 File Structure
 
-1. Process all played matches and update ratings
-2. Display current standings
-3. Run 100,000 Monte Carlo simulations
-4. Display qualification probabilities and position matrices
-5. Analyze best scenarios for your favorite team
-6. Generate an HTML report (`tournament-results.html`)
+```
+tournament.js            # Main entry point
+config.js                # All configuration parameters
+data.js                  # Teams and fixtures data
+simulation.js            # Core simulation engine
+exportText.js            # Console output functions
+exportHTML.js            # HTML report generation
+styles.css               # Stylesheet for the HTML report
+tournament-results.html  # Generated output (after running)
+```
 
 ## ⚙️ Configuration
 
-Edit **`config.js`** to customize:
+Edit `config.js` to customize:
 
-- **Match simulation**: Average goals, Poisson parameters
-- **Initial ratings**: Ratings for each pot (1-4)
-- **K-factor**: How much ratings change per match
-- **Goal weights**: Impact of goal difference and total goals
-- **Simulation count**: Number of Monte Carlo iterations
-- **Favorite team**: Team to analyze scenarios for
+| Setting                         | Description                                         |
+| ------------------------------- | --------------------------------------------------- |
+| `NUM_SIMULATIONS`               | Number of Monte Carlo iterations (default: 100,000) |
+| `SCENARIO_SIMULATIONS`          | Simulations per scenario combo (default: 1,000)     |
+| `AVERAGE_GOALS_PER_MATCH`       | Poisson lambda baseline                             |
+| `POT_1_RATING` … `POT_4_RATING` | Initial Elo ratings per pot                         |
+| `K_FACTOR_BASE`                 | How much ratings change per match                   |
+| `FAVORITE_TEAM`                 | Team to highlight in console scenario analysis      |
+| `NUM_SCENARIOS_TO_SHOW`         | Number of best scenarios shown in console           |
 
-## 📊 Data Files
+## 📊 Data Format
 
-### teams (in `data.js`)
-
-Define your 16 teams with pot assignments:
+### Teams (`data.js`)
 
 ```javascript
 { name: '12B', pot: 1, initialRating: CONFIG.POT_1_RATING }
 ```
 
-### fixtures (in `data.js`)
-
-Define all matches:
+### Fixtures (`data.js`)
 
 ```javascript
-['HomeTeam', 'AwayTeam', homeGoals, awayGoals];
+['HomeTeam', 'AwayTeam', homeGoals, awayGoals][('HomeTeam', 'AwayTeam', null, null)]; // played // unplayed
 ```
 
-Use `null` for unplayed matches.
+## 🧩 Module Overview
 
-## 🧩 Module Structure
+### `simulation.js` (~680 lines)
 
-### simulation.js
+Core engine:
 
-Contains the core simulation engine:
+- **`RatingSystem`** — Elo calculations, match outcome probabilities, rating updates
+- **`Tournament`** — standings, match processing, Monte Carlo runner, scenario generation
+- **`generateScenariosAllTeams()`** — exhaustively enumerates all outcome combinations (5^N: home big win, home win, draw, away win, away big win) for the current week's remaining fixtures, filters to win-only scenarios per team, and scores each combo with mini-simulations
 
-- **Utility functions**: `clamp()`, `poissonProbs()`, `sampleFromProbs()`
-- **RatingSystem class**: Elo calculations and match simulation
-- **Tournament class**:
-    - Team initialization and standings
-    - Match processing (played and simulated)
-    - Monte Carlo simulation runner
-    - Scenario generation and evaluation
-    - Helper methods for probability calculations
-
-### exportText.js
+### `exportText.js` (~470 lines)
 
 Console display functions:
 
-- `displayPlayedMatches()` - Match results with rating changes
-- `displayCurrentStandings()` - Current league table
-- `displaySimulationResults()` - Qualification probabilities
-- `displayPointsAnalysis()` - Points thresholds
-- `displayPositionProbabilityMatrix()` - 16x16 position probabilities
-- `analyzeBestScenarios()` - Best outcomes for favorite team
+- `displayPlayedMatches()` — match results with Elo changes
+- `displayCurrentStandings()` — current league table
+- `displaySimulationResults()` — qualification probabilities + pot performance summary
+- `displayPositionProbabilityMatrix()` — 16×16 position probability grid
+- `analyzeBestScenarios()` — best/realistic scenarios for the configured favorite team
 
-### exportHTML.js
+### `exportHTML.js` (~450 lines)
 
-- `generateHTMLReport()` - Complete HTML page with:
-    - Statistics overview
-    - Best scenarios for favorite team
-    - Upcoming match predictions (grouped by week)
-    - Current standings table
-    - Qualification probability table
-    - Position probability heatmap
-    - Points required analysis
+Generates `tournament-results.html` with:
 
-## 🎯 Features
+- Stats overview cards
+- 🔮 Upcoming match predictions (1 / X / 2 odds per fixture, grouped by week)
+- 📊 Current standings with rank circles and qualification zone separator lines
+- 🎯 Qualification probabilities (color-coded Direct Qual / Playoffs / Eliminated)
+- 📈 Position probability heatmap matrix
+- 🌟 Best Scenarios — interactive dropdown to browse best/realistic scenarios for **every team** (client-side, no extra simulations)
 
-- **Elo Rating System**: Dynamic team strength calculation
-- **Poisson Distribution**: Realistic goal prediction
-- **Monte Carlo Simulation**: 100,000+ iterations for accuracy
-- **Scenario Analysis**: Best case, worst case, and realistic outcomes
-- **Match Predictions**: Win/draw/loss probabilities for upcoming matches
-- **Position Matrix**: Probability of finishing in each position
-- **Points Analysis**: How many points needed for qualification
-- **HTML Reports**: Beautiful, responsive web interface
-- **Pot Performance**: Average statistics by strength tier
+## 🎯 How It Works
+
+1. **Played matches** are processed first, updating Elo ratings
+2. **Monte Carlo simulation** runs N iterations, each simulating all remaining fixtures with Poisson-distributed goals
+3. **Qualification thresholds**: top 4 → direct qualification, 5–12 → playoffs, 13–16 → eliminated
+4. **Scenario analysis** exhaustively enumerates all outcome combos for the current week, filters to combos where each team wins their own match, then runs 1,000 mini-simulations per combo to score average position, top-4 chance, and probability — computed once and shared by both console and HTML output
 
 ## 📈 Output
 
-### Console Output
+### Console
 
-- Played matches with rating changes
-- Current standings with full statistics
-- Qualification probabilities for each team
-- Points required for different outcomes
-- 16x16 position probability matrix
-- Pot performance summary
-- Best scenarios for favorite team
+- Played matches with Elo changes
+- Current standings
+- Qualification probabilities for all 16 teams
+- Pot performance averages
+- 16×16 position probability matrix
+- Best-case / most-realistic scenarios for the configured favorite team
 
 ### HTML Report (`tournament-results.html`)
 
-- Modern, responsive design
-- Color-coded standings and probabilities
-- Heatmap visualization for position matrix
-- Match prediction cards grouped by week
-- Best scenarios section with probability badges
-- Mobile-friendly tables
-
-## 🔧 Customization
-
-The modular structure makes it easy to:
-
-- Modify simulation parameters in `config.js`
-- Update teams/fixtures in `data.js`
-- Adjust display formatting in `exportText.js`
-- Customize HTML styling in `exportHTML.js` or `styles.css`
-- Extend simulation logic in `simulation.js`
+- Dark-themed, responsive design (no external dependencies at runtime)
+- Rank circles with color-coded qualification zones (green = direct, gray = playoffs, red = eliminated)
+- Separator lines in standings between zone boundaries
+- Heatmap for position probability matrix
+- Interactive team selector for scenario browsing
 
 ## 📝 Notes
 
-- The system uses Node.js built-in modules (fs)
-- No external dependencies required
-- Backup file: `tournament-old-backup.js` (1813 lines, original monolithic version)
-
-## 🎨 Design
-
-- Modern, clean interface with Inter font
-- Gradient backgrounds and hover effects
-- Color-coded pot badges and position indicators
-- Responsive grid layout
-- Heatmap visualization for probability matrices
-
-## 💾 File Sizes
-
-- `tournament.js`: ~60 lines (main entry point)
-- `config.js`: ~95 lines
-- `data.js`: ~75 lines
-- `simulation.js`: ~480 lines
-- `exportText.js`: ~560 lines
-- `exportHTML.js`: ~580 lines
-
-**Total**: ~1850 lines (split across 6 organized modules)
-**Original**: 1813 lines (single monolithic file)
+- No external dependencies — uses only Node.js built-ins (`fs`)
+- Scenarios are computed once and shared between console and HTML to guarantee consistency
+- `tournament-old-backup.js` is the original monolithic version (~1,812 lines), kept for reference
