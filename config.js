@@ -7,8 +7,7 @@ const CONFIG = {
 	// Average total goals in a match (both teams combined)
 	// For small field football, typical range: 6-10 goals
 	// Change this to match your league's scoring rate
-	AVERAGE_GOALS_PER_MATCH: 8.78,
-
+	AVERAGE_GOALS_PER_MATCH: 8.23,
 	// Maximum goals to consider in probability distribution
 	// Higher values are more accurate but slower to compute
 	// Should be at least 2x the average to capture rare high-scoring games
@@ -76,7 +75,7 @@ const CONFIG = {
 
 	// Number of simulations per scenario to calculate probabilities
 	// In exhaustive mode (3,125 combos × 1000 = 3.1M mini-sims total)
-	SCENARIO_SIMULATIONS: 5000, // 50 000
+	SCENARIO_SIMULATIONS: 10000, // 50 000
 };
 
 module.exports = CONFIG;

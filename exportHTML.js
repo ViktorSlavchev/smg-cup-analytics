@@ -5,6 +5,112 @@
 
 const CONFIG = require('./config');
 
+function generatePlayoffOpponentsHTML(probabilities, positionCounts, numSims) {
+	// Playoff bracket positions and their opponents (0-indexed)
+	const playoffMatchups = {
+		4: 11, // 5th vs 12th
+		5: 10, // 6th vs 11th
+		6: 9, // 7th vs 10th
+		7: 8, // 8th vs 9th
+		8: 7, // 9th vs 8th
+		9: 6, // 10th vs 7th
+		10: 5, // 11th vs 6th
+		11: 4, // 12th vs 5th
+	};
+
+	// Calculate opponent probabilities for each team
+	const teamsWithOpponents = [];
+
+	probabilities.forEach((team) => {
+		// Only show teams with meaningful playoff chances (>1%)
+		if (team.playoffProb < 1.0) return;
+
+		const opponentProbs = {};
+
+		for (let myPos = 4; myPos < 12; myPos++) {
+			// positions 5-12 (0-indexed: 4-11)
+			const myPosProb = positionCounts[team.name][myPos];
+			if (myPosProb === 0) continue;
+
+			const opponentPos = playoffMatchups[myPos];
+
+			// For this team finishing in myPos, calculate probability of each opponent finishing in opponentPos
+			probabilities.forEach((opponent) => {
+				if (opponent.name === team.name) return;
+
+				const opponentPosProb = positionCounts[opponent.name][opponentPos];
+				if (opponentPosProb === 0) return;
+
+				// Joint probability (simplified - assumes independence)
+				const jointProb = myPosProb * opponentPosProb;
+
+				if (!opponentProbs[opponent.name]) {
+					opponentProbs[opponent.name] = 0;
+				}
+				opponentProbs[opponent.name] += jointProb;
+			});
+		}
+
+		// Sort opponents by probability
+		const sortedOpponents = Object.entries(opponentProbs)
+			.map(([name, count]) => ({ name, prob: (count / numSims / numSims) * 100 }))
+			.sort((a, b) => b.prob - a.prob);
+
+		if (sortedOpponents.length > 0) {
+			teamsWithOpponents.push({
+				team: team.name,
+				playoffProb: team.playoffProb,
+				opponents: sortedOpponents.slice(0, 2), // Top 2 most likely opponents
+			});
+		}
+	});
+
+	if (teamsWithOpponents.length === 0) {
+		return '';
+	}
+
+	let html = `
+		<div class="section">
+			<h2>🤝 Most Likely Playoff Opponents</h2>
+			<p style="margin-bottom: 1rem; color: var(--gray-600);">Playoff matchups: <strong>5th vs 12th</strong>, <strong>6th vs 11th</strong>, <strong>7th vs 10th</strong>, <strong>8th vs 9th</strong></p>
+			<div class="table-container">
+				<table>
+					<thead>
+						<tr>
+							<th>Team</th>
+							<th class="text-center">Playoff %</th>
+							<th class="text-center">Most Likely Opponent</th>
+							<th class="text-center">Probability</th>
+							<th class="text-center">Alt Opponent</th>
+							<th class="text-center">Probability</th>
+						</tr>
+					</thead>
+					<tbody>`;
+
+	teamsWithOpponents.forEach((item) => {
+		const opponent1 = item.opponents[0];
+		const opponent2 = item.opponents[1];
+
+		html += `
+						<tr>
+							<td><strong>${item.team}</strong></td>
+							<td class="text-center" style="font-weight:600;color:var(--gray-700);">${item.playoffProb.toFixed(2)}%</td>
+							<td class="text-center"><strong>${opponent1.name}</strong></td>
+							<td class="text-center" style="color:var(--primary);font-weight:600;">${opponent1.prob.toFixed(2)}%</td>
+							<td class="text-center">${opponent2 ? '<strong>' + opponent2.name + '</strong>' : '-'}</td>
+							<td class="text-center" style="color:var(--gray-600);font-weight:600;">${opponent2 ? opponent2.prob.toFixed(2) + '%' : '-'}</td>
+						</tr>`;
+	});
+
+	html += `
+					</tbody>
+				</table>
+			</div>
+		</div>`;
+
+	return html;
+}
+
 function generateHTMLReport(tournament, results, allTeamScenarios = null) {
 	const { qualificationCounts, playoffCounts, eliminationCounts, positionCounts, pointsToOutcome, pointsCounts, numSims } = results;
 
@@ -387,6 +493,9 @@ function generateHTMLReport(tournament, results, allTeamScenarios = null) {
 		</div>
 		<p style="margin-top:1rem;color:var(--gray-600);font-size:0.875rem;"><strong style="color:var(--gray-700);">Avg Pts</strong> and <strong style="color:var(--gray-700);">Avg Pos</strong> are the mean points total and finishing position averaged across all simulations. <strong style="color:var(--gray-700);">Mode Pts</strong> and <strong style="color:var(--gray-700);">Mode Pos</strong> are the single most frequently occurring final points total and position observed across all simulations.</p>
 		</div>
+
+		<!-- Playoff Opponents -->
+		${'' /* generatePlayoffOpponentsHTML(probabilities, positionCounts, numSims) */}
 
 		<!-- Position Probability Matrix -->
 		<div class="section">

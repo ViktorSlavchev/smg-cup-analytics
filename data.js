@@ -56,14 +56,14 @@ const FIXTURES = [
 	['12D', '10B', 4, 3],
 
 	// Week 3
-	['12A', '11G', null, null],
-	['12V', '12G', null, null],
+	['12A', '11G', 0, 1],
+	['12V', '12G', 2, 7],
 	['11A', '12D', 1, 4],
 	['12B', '12E', null, null],
 	['11V', '8ALL', null, null],
 	['11B', '10B', 1, 3],
 	['10A', '9AVD', 17, 0],
-	['10D', '9BGE', null, null],
+	['10D', '9BGE', 8, 5],
 
 	// Week 4
 	['10B', '9BGE', null, null],
