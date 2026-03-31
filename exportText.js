@@ -399,6 +399,80 @@ function displaySingleTeamPositions(teamName, results) {
 	console.log(`${'='.repeat(100)}`);
 }
 
+function displayFavoriteTeamPlayoffOpponents(favoriteTeam, results) {
+	const { positionCounts, numSims } = results;
+	const myCounts = positionCounts[favoriteTeam];
+
+	if (!myCounts) {
+		console.log(`\n⚠️  No position data found for ${favoriteTeam}.`);
+		return;
+	}
+
+	// Playoff bracket positions and their paired opponent positions (0-indexed)
+	const playoffMatchups = {
+		4: 11, // 5th vs 12th
+		5: 10, // 6th vs 11th
+		6: 9, // 7th vs 10th
+		7: 8, // 8th vs 9th
+		8: 7, // 9th vs 8th
+		9: 6, // 10th vs 7th
+		10: 5, // 11th vs 6th
+		11: 4, // 12th vs 5th
+	};
+
+	const playoffCount = myCounts.slice(4, 12).reduce((sum, c) => sum + c, 0);
+	const playoffProbPct = (playoffCount / numSims) * 100;
+
+	console.log(`\n${'='.repeat(100)}`);
+	console.log(`🎯 POSSIBLE PLAYOFF OPPONENTS FOR ${favoriteTeam}`);
+	console.log(`${'='.repeat(100)}`);
+	console.log(`Playoff chance for ${favoriteTeam}: ${playoffProbPct.toFixed(2)}%`);
+
+	if (playoffCount === 0) {
+		console.log(`No playoff path in simulations.`);
+		console.log(`${'='.repeat(100)}`);
+		return;
+	}
+
+	const opponentRows = [];
+	Object.keys(positionCounts).forEach((opponentName) => {
+		if (opponentName === favoriteTeam) return;
+
+		let overallPct = 0;
+		for (let myPos = 4; myPos < 12; myPos++) {
+			const myPosProb = myCounts[myPos] / numSims;
+			if (myPosProb === 0) continue;
+
+			const oppPos = playoffMatchups[myPos];
+			const oppPosProb = (positionCounts[opponentName][oppPos] || 0) / numSims;
+			if (oppPosProb === 0) continue;
+
+			overallPct += myPosProb * oppPosProb * 100;
+		}
+
+		if (overallPct > 0) {
+			const conditionalPct = Math.min(100, (overallPct / playoffProbPct) * 100);
+			opponentRows.push({ opponentName, overallPct, conditionalPct });
+		}
+	});
+
+	opponentRows.sort((a, b) => b.overallPct - a.overallPct);
+
+	if (opponentRows.length === 0) {
+		console.log(`No opponent combinations found.`);
+		console.log(`${'='.repeat(100)}`);
+		return;
+	}
+
+	console.log('Opponent          | Face Chance | Given Playoff');
+	console.log('-'.repeat(100));
+	opponentRows.forEach((row) => {
+		console.log(`${row.opponentName.padEnd(17)} | ${row.overallPct.toFixed(2).padStart(10)}% | ${row.conditionalPct.toFixed(2).padStart(12)}%`);
+	});
+
+	console.log(`${'='.repeat(100)}`);
+}
+
 function analyzeBestScenarios(tournament, favoriteTeam, numScenarios, results, allTeamScenarios) {
 	if (!tournament.teamMap[favoriteTeam]) {
 		console.log(`\n⚠️  Team "${favoriteTeam}" not found. Please check FAVORITE_TEAM setting.`);
@@ -437,6 +511,7 @@ function analyzeBestScenarios(tournament, favoriteTeam, numScenarios, results, a
 	};
 	displaySingleTeamScenarios(favTeamData);
 	displaySingleTeamPositions(favoriteTeam, results);
+	displayFavoriteTeamPlayoffOpponents(favoriteTeam, results);
 
 	console.log(`\n${'='.repeat(100)}`);
 	console.log(`MATCH PROBABILITIES (Current Week Remaining Matches)`);
@@ -547,6 +622,7 @@ module.exports = {
 	displayPositionProbabilityMatrix,
 	displaySingleTeamScenarios,
 	displaySingleTeamPositions,
+	displayFavoriteTeamPlayoffOpponents,
 	analyzeBestScenarios,
 	displayPlayoffOpponents,
 };

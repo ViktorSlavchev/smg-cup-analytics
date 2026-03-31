@@ -35,6 +35,19 @@ function sampleFromProbs(probs, rng = Math.random) {
 	return probs.length - 1;
 }
 
+function formatDuration(totalSeconds) {
+	if (!Number.isFinite(totalSeconds) || totalSeconds < 0) return 'unknown';
+
+	const seconds = Math.round(totalSeconds);
+	const h = Math.floor(seconds / 3600);
+	const m = Math.floor((seconds % 3600) / 60);
+	const s = seconds % 60;
+
+	if (h > 0) return `${h}h ${m}m ${s}s`;
+	if (m > 0) return `${m}m ${s}s`;
+	return `${s}s`;
+}
+
 // =========================
 // RATING SYSTEM
 // =========================
@@ -401,10 +414,16 @@ class Tournament {
 		const teamNames = this.teams.map((t) => t.name);
 		const numFixtures = allWeekFixtures.length;
 		const totalCombinations = Math.pow(outcomes.length, numFixtures);
+		const totalPasses = totalCombinations * numSims;
+		const etaPassRate = Math.max(1, CONFIG.EXHAUSTIVE_PASSES_PER_SECOND_ESTIMATE || 1);
+		const initialEtaSeconds = totalPasses / etaPassRate;
+		const exhaustiveStart = Date.now();
+		const progressEvery = Math.max(1, Math.floor(totalCombinations / 20)); // 5%
 
 		console.log(
-			`\n🔢 Exhaustive scenario analysis: ${totalCombinations.toLocaleString()} combinations × ${numSims} mini-sims = ${(totalCombinations * numSims).toLocaleString()} total passes`,
+			`\n🔢 Exhaustive scenario analysis: ${totalCombinations.toLocaleString()} combinations × ${numSims} mini-sims = ${totalPasses.toLocaleString()} total passes`,
 		);
+		console.log(`⏱️ Initial ETA: ~${formatDuration(initialEtaSeconds)} (at ${etaPassRate.toLocaleString()} passes/sec estimate)`);
 
 		// Pre-compute which fixture indices don't involve each team
 		const teamOtherIndices = {};
@@ -560,6 +579,19 @@ class Tournament {
 					if (pos < 12) stats.top12++;
 					stats.count++;
 				});
+			}
+
+			if ((i + 1) % progressEvery === 0 || i === totalCombinations - 1) {
+				const elapsedSeconds = Math.max(1, (Date.now() - exhaustiveStart) / 1000);
+				const completedPasses = (i + 1) * numSims;
+				const remainingPasses = Math.max(0, totalPasses - completedPasses);
+				const liveRate = completedPasses / elapsedSeconds;
+				const liveEtaSeconds = remainingPasses / Math.max(1, liveRate);
+				const progressPct = ((i + 1) / totalCombinations) * 100;
+
+				console.log(
+					`⏳ Exhaustive progress: ${progressPct.toFixed(1)}% | ETA ~${formatDuration(liveEtaSeconds)} | speed ${Math.round(liveRate).toLocaleString()} passes/sec`,
+				);
 			}
 		}
 
