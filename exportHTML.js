@@ -5,18 +5,19 @@
 
 const CONFIG = require('./config');
 
+// Playoff pairings (0-indexed positions): best playoff spot vs worst, and so on.
+// With 4 direct + 8 playoff: 5th vs 12th, 6th vs 11th, 7th vs 10th, 8th vs 9th.
+const DIRECT_CUTOFF = CONFIG.DIRECT_QUALIFICATION_POSITIONS;
+const PLAYOFF_CUTOFF = CONFIG.DIRECT_QUALIFICATION_POSITIONS + CONFIG.PLAYOFF_POSITIONS;
+function getPlayoffMatchups() {
+	const m = {};
+	for (let p = DIRECT_CUTOFF; p < PLAYOFF_CUTOFF; p++) m[p] = DIRECT_CUTOFF + PLAYOFF_CUTOFF - 1 - p;
+	return m;
+}
+
 function generatePlayoffOpponentsHTML(probabilities, positionCounts, numSims) {
 	// Playoff bracket positions and their opponents (0-indexed)
-	const playoffMatchups = {
-		4: 11, // 5th vs 12th
-		5: 10, // 6th vs 11th
-		6: 9, // 7th vs 10th
-		7: 8, // 8th vs 9th
-		8: 7, // 9th vs 8th
-		9: 6, // 10th vs 7th
-		10: 5, // 11th vs 6th
-		11: 4, // 12th vs 5th
-	};
+	const playoffMatchups = getPlayoffMatchups();
 
 	// Calculate opponent probabilities for each team
 	const teamsWithOpponents = [];
@@ -27,7 +28,7 @@ function generatePlayoffOpponentsHTML(probabilities, positionCounts, numSims) {
 
 		const opponentProbs = {};
 
-		for (let myPos = 4; myPos < 12; myPos++) {
+		for (let myPos = DIRECT_CUTOFF; myPos < PLAYOFF_CUTOFF; myPos++) {
 			// positions 5-12 (0-indexed: 4-11)
 			const myPosProb = positionCounts[team.name][myPos];
 			if (myPosProb === 0) continue;
@@ -111,6 +112,56 @@ function generatePlayoffOpponentsHTML(probabilities, positionCounts, numSims) {
 	return html;
 }
 
+function generateScheduleDifficultyHTML(tournament) {
+	const rows = tournament.getScheduleDifficulty();
+	const maxAbs = Math.max(...rows.map((r) => Math.abs(r.vsAvg)), 1);
+	return `
+		<div class="section">
+			<h2>🧗 Schedule Difficulty</h2>
+			<p style="margin-bottom: 1rem; color: var(--gray-600);">Sum of each team's group-stage opponents' current ratings, hardest first. Opponents already played are struck through.</p>
+			<div class="table-container">
+				<table>
+					<thead>
+						<tr>
+							<th class="text-center">#</th>
+							<th>Team</th>
+							<th class="text-center">Pot</th>
+							<th class="text-center">Rating</th>
+							<th>Opponents</th>
+							<th class="text-center">Sum</th>
+							<th class="text-center">Avg</th>
+							<th class="text-center">vs Avg</th>
+							<th class="text-center">Remaining</th>
+						</tr>
+					</thead>
+					<tbody>
+						${rows
+							.map((r) => {
+								const alpha = (0.08 + 0.32 * (Math.abs(r.vsAvg) / maxAbs)).toFixed(2);
+								const bg = r.vsAvg >= 0 ? `rgba(220,38,38,${alpha})` : `rgba(22,163,74,${alpha})`;
+								const opps = r.opponents
+									.map((o) => `<span style="white-space:nowrap;${o.played ? 'text-decoration:line-through;opacity:.6;' : ''}">${o.name} <small>${o.rating.toFixed(0)}</small></span>`)
+									.join(', ');
+								return `
+						<tr>
+							<td class="text-center">${r.rank}</td>
+							<td><strong>${r.name}</strong></td>
+							<td class="text-center">${r.pot}</td>
+							<td class="text-center">${r.rating.toFixed(0)}</td>
+							<td>${opps}</td>
+							<td class="text-center"><strong>${r.sum.toFixed(0)}</strong></td>
+							<td class="text-center">${r.avg.toFixed(0)}</td>
+							<td class="text-center" style="background:${bg};font-weight:600;">${r.vsAvg >= 0 ? '+' : ''}${r.vsAvg.toFixed(0)}</td>
+							<td class="text-center">${r.remainingCount ? `${r.remainingSum.toFixed(0)} (${r.remainingCount})` : '-'}</td>
+						</tr>`;
+							})
+							.join('')}
+					</tbody>
+				</table>
+			</div>
+		</div>`;
+}
+
 function generateHTMLReport(tournament, results, allTeamScenarios = null) {
 	const { qualificationCounts, playoffCounts, eliminationCounts, positionCounts, pointsToOutcome, pointsCounts, numSims } = results;
 
@@ -163,12 +214,15 @@ function generateHTMLReport(tournament, results, allTeamScenarios = null) {
 	});
 
 	// Get upcoming matches grouped by round
-	const upcomingFixtures = tournament.fixtures.filter((fixture) => fixture[2] === null);
+	// Round number comes from the fixture's position in data.js (NUM_TEAMS / 2 matches per round)
+	const matchesPerRound = Math.floor(CONFIG.NUM_TEAMS / 2);
+	const upcomingFixtures = tournament.fixtures
+		.map((fixture, index) => ({ fixture, round: Math.floor(index / matchesPerRound) + 1 }))
+		.filter(({ fixture }) => fixture[2] === null);
 	const matchesByRound = {};
-	const week4Start = upcomingFixtures.length - 8;
 
-	upcomingFixtures.forEach((fixture, index) => {
-		const round = index < week4Start ? 'Week 3' : 'Week 4';
+	upcomingFixtures.forEach(({ fixture, round: roundNum }) => {
+		const round = `Week ${roundNum}`;
 
 		if (!matchesByRound[round]) matchesByRound[round] = [];
 
@@ -385,6 +439,8 @@ function generateHTMLReport(tournament, results, allTeamScenarios = null) {
 				.join('')}
 		</div>
 
+		${CONFIG.SHOW_SCHEDULE_DIFFICULTY ? generateScheduleDifficultyHTML(tournament) : ''}
+
 		<!-- Current Standings -->
 		<div class="section">
 			<h2>📊 Current Standings</h2>
@@ -413,10 +469,10 @@ function generateHTMLReport(tournament, results, allTeamScenarios = null) {
 								const ratingChange = team.rating - team.initialRating;
 								let posClass = '';
 								let circleStyle = '';
-								if (idx < 4) {
+								if (idx < DIRECT_CUTOFF) {
 									posClass = idx < 3 ? `pos-${idx + 1}` : 'pos-4';
 									circleStyle = 'background:#14532d;color:#4ade80;';
-								} else if (idx < 12) {
+								} else if (idx < PLAYOFF_CUTOFF) {
 									posClass = 'pos-5-12';
 									circleStyle = 'background:#1e293b;color:#94a3b8;';
 								} else {
@@ -507,7 +563,7 @@ function generateHTMLReport(tournament, results, allTeamScenarios = null) {
 						<tr>
 							<th>Team</th>
 							<th>Avg Pts</th>
-							${Array.from({ length: 16 }, (_, i) => `<th class="text-center">${i + 1}</th>`).join('')}
+							${Array.from({ length: tournament.teams.length }, (_, i) => `<th class="text-center">${i + 1}</th>`).join('')}
 						</tr>
 					</thead>
 					<tbody>

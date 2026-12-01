@@ -35,6 +35,11 @@ function sampleFromProbs(probs, rng = Math.random) {
 	return probs.length - 1;
 }
 
+// Derived tournament structure (positions are 0-indexed cut-offs)
+const DIRECT_CUTOFF = CONFIG.DIRECT_QUALIFICATION_POSITIONS; // positions < this qualify directly
+const PLAYOFF_CUTOFF = CONFIG.DIRECT_QUALIFICATION_POSITIONS + CONFIG.PLAYOFF_POSITIONS; // positions < this reach playoffs
+const MATCHES_PER_ROUND = Math.floor(CONFIG.NUM_TEAMS / 2);
+
 function formatDuration(totalSeconds) {
 	if (!Number.isFinite(totalSeconds) || totalSeconds < 0) return 'unknown';
 
@@ -135,6 +140,14 @@ class Tournament {
 		this.ratingSystem = new RatingSystem();
 		this.initializeTeams();
 		this.processPlayedMatches();
+
+		// Highest points total any team can reach (sizes the points histograms)
+		const matchesPerTeam = {};
+		this.fixtures.forEach(([h, a]) => {
+			matchesPerTeam[h] = (matchesPerTeam[h] || 0) + 1;
+			matchesPerTeam[a] = (matchesPerTeam[a] || 0) + 1;
+		});
+		this.maxPoints = 3 * Math.max(CONFIG.MATCHES_PER_TEAM, ...Object.values(matchesPerTeam));
 	}
 
 	initializeTeams() {
@@ -209,14 +222,41 @@ class Tournament {
 		}
 	}
 
+	// Strength of schedule: each team's opponents and the sum of their current ratings
+	getScheduleDifficulty() {
+		const rows = this.teams.map((team) => {
+			const opponents = this.fixtures
+				.filter(([h, a]) => h === team.name || a === team.name)
+				.map(([h, a, hg, ag]) => {
+					const opp = this.teamMap[h === team.name ? a : h];
+					return { name: opp.name, rating: opp.rating, played: hg !== null && ag !== null };
+				});
+			const sum = opponents.reduce((s, o) => s + o.rating, 0);
+			const remaining = opponents.filter((o) => !o.played);
+			return {
+				name: team.name,
+				pot: team.pot,
+				rating: team.rating,
+				opponents,
+				sum,
+				avg: opponents.length ? sum / opponents.length : 0,
+				remainingCount: remaining.length,
+				remainingSum: remaining.reduce((s, o) => s + o.rating, 0),
+			};
+		});
+		const meanSum = rows.reduce((s, r) => s + r.sum, 0) / rows.length;
+		rows.forEach((r) => (r.vsAvg = r.sum - meanSum));
+		return rows.sort((a, b) => b.sum - a.sum).map((r, i) => ({ ...r, rank: i + 1 }));
+	}
+
 	getRemainingFixtures() {
 		return this.fixtures.filter((fixture) => fixture[2] === null || fixture[3] === null);
 	}
 
 	getCurrentWeekFixtures() {
 		const playedCount = this.fixtures.filter((f) => f[2] !== null && f[3] !== null).length;
-		const currentWeekStart = Math.floor(playedCount / 8) * 8;
-		const currentWeekEnd = currentWeekStart + 8;
+		const currentWeekStart = Math.floor(playedCount / MATCHES_PER_ROUND) * MATCHES_PER_ROUND;
+		const currentWeekEnd = currentWeekStart + MATCHES_PER_ROUND;
 
 		return this.fixtures.slice(currentWeekStart, currentWeekEnd).filter((fixture) => fixture[2] === null || fixture[3] === null);
 	}
@@ -257,11 +297,11 @@ class Tournament {
 			qualificationCounts[team.name] = 0;
 			playoffCounts[team.name] = 0;
 			eliminationCounts[team.name] = 0;
-			positionCounts[team.name] = Array(16).fill(0);
-			pointsCounts[team.name] = Array(13).fill(0);
+			positionCounts[team.name] = Array(this.teams.length).fill(0);
+			pointsCounts[team.name] = Array(this.maxPoints + 1).fill(0);
 		});
 
-		for (let pts = 0; pts <= 12; pts++) {
+		for (let pts = 0; pts <= this.maxPoints; pts++) {
 			pointsToOutcome[pts] = { qualified: 0, playoff: 0, eliminated: 0, total: 0 };
 		}
 
@@ -286,10 +326,10 @@ class Tournament {
 				const pts = team.points;
 				pointsToOutcome[pts].total++;
 
-				if (position < 4) {
+				if (position < DIRECT_CUTOFF) {
 					qualificationCounts[team.name]++;
 					pointsToOutcome[pts].qualified++;
-				} else if (position < 12) {
+				} else if (position < PLAYOFF_CUTOFF) {
 					playoffCounts[team.name]++;
 					pointsToOutcome[pts].playoff++;
 				} else {
@@ -307,6 +347,7 @@ class Tournament {
 			pointsToOutcome,
 			pointsCounts,
 			numSims,
+			maxPoints: this.maxPoints,
 		};
 	}
 
@@ -408,6 +449,16 @@ class Tournament {
 	generateScenariosAllTeams() {
 		const allWeekFixtures = this.getCurrentWeekFixtures();
 		if (allWeekFixtures.length === 0) return {};
+
+		// 5^N combinations: skip when too many matches in the current week are still open
+		const maxOpen = CONFIG.SCENARIO_MAX_OPEN_MATCHES;
+		if (maxOpen && allWeekFixtures.length > maxOpen) {
+			console.log(
+				`\n⏭️  Skipping scenario analysis: ${allWeekFixtures.length} open matches this week ` +
+					`(limit SCENARIO_MAX_OPEN_MATCHES = ${maxOpen}). It runs once more results are in.`,
+			);
+			return {};
+		}
 
 		const outcomes = ['home_big', 'home', 'draw', 'away', 'away_big'];
 		const numSims = CONFIG.SCENARIO_SIMULATIONS;
@@ -575,8 +626,8 @@ class Tournament {
 					stats.totalPos += pos + 1;
 					stats.totalPts += team.points;
 					stats.totalRating += team.rating;
-					if (pos < 4) stats.top4++;
-					if (pos < 12) stats.top12++;
+					if (pos < DIRECT_CUTOFF) stats.top4++;
+					if (pos < PLAYOFF_CUTOFF) stats.top12++;
 					stats.count++;
 				});
 			}
@@ -691,8 +742,8 @@ class Tournament {
 			totalPosition += position;
 			totalPoints += favTeam.points;
 			totalRating += favTeam.rating;
-			if (position <= 4) top4Count++;
-			if (position <= 12) top12Count++;
+			if (position <= DIRECT_CUTOFF) top4Count++;
+			if (position <= PLAYOFF_CUTOFF) top12Count++;
 		}
 
 		return {

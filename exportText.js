@@ -5,6 +5,16 @@
 
 const CONFIG = require('./config');
 
+// Playoff pairings (0-indexed positions): best playoff spot vs worst, and so on.
+// With 4 direct + 8 playoff: 5th vs 12th, 6th vs 11th, 7th vs 10th, 8th vs 9th.
+const DIRECT_CUTOFF = CONFIG.DIRECT_QUALIFICATION_POSITIONS;
+const PLAYOFF_CUTOFF = CONFIG.DIRECT_QUALIFICATION_POSITIONS + CONFIG.PLAYOFF_POSITIONS;
+function getPlayoffMatchups() {
+	const m = {};
+	for (let p = DIRECT_CUTOFF; p < PLAYOFF_CUTOFF; p++) m[p] = DIRECT_CUTOFF + PLAYOFF_CUTOFF - 1 - p;
+	return m;
+}
+
 function displayPlayedMatches(tournament) {
 	console.log('\n' + '='.repeat(90));
 	console.log('PLAYED MATCHES & RATING CHANGES');
@@ -82,7 +92,8 @@ function displayPointsAnalysis(pointsToOutcome, numSims) {
 	console.log('\nPoints | Total  | Direct Qual | Playoffs  | Eliminated');
 	console.log('-'.repeat(67));
 
-	for (let pts = 12; pts >= 0; pts--) {
+	const maxPts = Math.max(...Object.keys(pointsToOutcome).map(Number));
+	for (let pts = maxPts; pts >= 0; pts--) {
 		const data = pointsToOutcome[pts];
 		if (data.total === 0) continue;
 
@@ -103,7 +114,7 @@ function displayPointsAnalysis(pointsToOutcome, numSims) {
 	let safeQualPoints = null;
 	let safePlayoffPoints = null;
 
-	for (let pts = 0; pts <= 12; pts++) {
+	for (let pts = 0; pts <= maxPts; pts++) {
 		const data = pointsToOutcome[pts];
 		if (data.total === 0) continue;
 
@@ -191,7 +202,7 @@ function displaySimulationResults(tournament, results) {
 	console.log('POT PERFORMANCE SUMMARY');
 	console.log('='.repeat(70));
 
-	for (let pot = 1; pot <= 4; pot++) {
+	for (let pot = 1; pot <= CONFIG.NUM_POTS; pot++) {
 		const potTeams = probabilities.filter((t) => t.pot === pot);
 		const avgQual = potTeams.reduce((sum, t) => sum + t.qualProb, 0) / potTeams.length;
 		const avgPlayoff = potTeams.reduce((sum, t) => sum + t.playoffProb, 0) / potTeams.length;
@@ -214,22 +225,13 @@ function displayPlayoffOpponents(probabilities, positionCounts, numSims) {
 	console.log('\n' + '='.repeat(110));
 	console.log('MOST LIKELY PLAYOFF OPPONENTS');
 	console.log('='.repeat(110));
-	console.log('Playoff matchups: 5th vs 12th, 6th vs 11th, 7th vs 10th, 8th vs 9th');
+	console.log('Playoff matchups: ' + Object.entries(getPlayoffMatchups()).filter(([a, b]) => +a < b).map(([a, b]) => `${+a + 1} vs ${b + 1}`).join(', '));
 	console.log('='.repeat(110));
 	console.log('Team              | Playoff % | Most Likely Opponent      | Probability | Alt Opponent           | Probability');
 	console.log('-'.repeat(110));
 
 	// Playoff bracket positions and their opponents
-	const playoffMatchups = {
-		4: 11, // 5th vs 12th (positions are 0-indexed)
-		5: 10, // 6th vs 11th
-		6: 9, // 7th vs 10th
-		7: 8, // 8th vs 9th
-		8: 7, // 9th vs 8th
-		9: 6, // 10th vs 7th
-		10: 5, // 11th vs 6th
-		11: 4, // 12th vs 5th
-	};
+	const playoffMatchups = getPlayoffMatchups();
 
 	probabilities.forEach((team) => {
 		// Only show teams with meaningful playoff chances (>1%)
@@ -239,7 +241,7 @@ function displayPlayoffOpponents(probabilities, positionCounts, numSims) {
 		// what's the probability of each opponent?
 		const opponentProbs = {};
 
-		for (let myPos = 4; myPos < 12; myPos++) {
+		for (let myPos = DIRECT_CUTOFF; myPos < PLAYOFF_CUTOFF; myPos++) {
 			// positions 5-12 (0-indexed: 4-11)
 			const myPosProb = positionCounts[team.name][myPos];
 			if (myPosProb === 0) continue;
@@ -287,13 +289,13 @@ function displayPlayoffOpponents(probabilities, positionCounts, numSims) {
 }
 
 function displayPositionProbabilityMatrix(probabilities, positionCounts, numSims) {
-	const width = 160;
+	const width = 38 + 7 * positionCounts[probabilities[0].name].length;
 	console.log('\n' + '='.repeat(width));
 	console.log('POSITION PROBABILITY MATRIX (%)');
 	console.log('='.repeat(width));
 
 	let header = '#  | Team           | Avg Pts | Mode |';
-	for (let pos = 1; pos <= 16; pos++) {
+	for (let pos = 1; pos <= positionCounts[probabilities[0].name].length; pos++) {
 		header += ` ${String(pos).padStart(4)} |`;
 	}
 	console.log(header);
@@ -304,7 +306,7 @@ function displayPositionProbabilityMatrix(probabilities, positionCounts, numSims
 	sortedTeams.forEach((team, idx) => {
 		let row = `${String(idx + 1).padStart(2)} | ${team.name.padEnd(14)} | ${team.avgPoints.toFixed(1).padStart(7)} | ${String(team.modePoints).padStart(4)} |`;
 
-		for (let pos = 0; pos < 16; pos++) {
+		for (let pos = 0; pos < positionCounts[team.name].length; pos++) {
 			const prob = (positionCounts[team.name][pos] / numSims) * 100;
 			if (prob >= 0.05) row += ` ${prob.toFixed(1).padStart(4)} |`;
 			else if (prob > 0) row += '  <.1 |';
@@ -409,18 +411,9 @@ function displayFavoriteTeamPlayoffOpponents(favoriteTeam, results) {
 	}
 
 	// Playoff bracket positions and their paired opponent positions (0-indexed)
-	const playoffMatchups = {
-		4: 11, // 5th vs 12th
-		5: 10, // 6th vs 11th
-		6: 9, // 7th vs 10th
-		7: 8, // 8th vs 9th
-		8: 7, // 9th vs 8th
-		9: 6, // 10th vs 7th
-		10: 5, // 11th vs 6th
-		11: 4, // 12th vs 5th
-	};
+	const playoffMatchups = getPlayoffMatchups();
 
-	const playoffCount = myCounts.slice(4, 12).reduce((sum, c) => sum + c, 0);
+	const playoffCount = myCounts.slice(DIRECT_CUTOFF, PLAYOFF_CUTOFF).reduce((sum, c) => sum + c, 0);
 	const playoffProbPct = (playoffCount / numSims) * 100;
 
 	console.log(`\n${'='.repeat(100)}`);
@@ -439,7 +432,7 @@ function displayFavoriteTeamPlayoffOpponents(favoriteTeam, results) {
 		if (opponentName === favoriteTeam) return;
 
 		let overallPct = 0;
-		for (let myPos = 4; myPos < 12; myPos++) {
+		for (let myPos = DIRECT_CUTOFF; myPos < PLAYOFF_CUTOFF; myPos++) {
 			const myPosProb = myCounts[myPos] / numSims;
 			if (myPosProb === 0) continue;
 
@@ -562,11 +555,17 @@ function analyzeBestScenarios(tournament, favoriteTeam, numScenarios, results, a
 		console.log(`\nRequired Results:`);
 
 		scenario.results.forEach((result) => {
-			let probability, outcomeDesc;
+			let probability, outcomeDesc, extraDetails = '';
 			if (result.isSelfWin) {
-				probability = result.selfWinProb;
-				const opponent = result.outcome === 'home' ? result.away : result.home;
-				outcomeDesc = `⭐ ${result.selfWinner} beats ${opponent} (own match)`;
+				const homeTeam = tournament.teamMap[result.home];
+				const awayTeam = tournament.teamMap[result.away];
+				const isHome = result.selfWinner === result.home;
+				const regularWinProb = tournament.calculateMatchProbability(homeTeam, awayTeam, isHome ? 'home' : 'away');
+				const bigWinProb = tournament.calculateMatchProbability(homeTeam, awayTeam, isHome ? 'home_big' : 'away_big');
+				probability = regularWinProb + bigWinProb;
+				const opponent = isHome ? result.away : result.home;
+				outcomeDesc = `⭐ ${result.selfWinner} beats ${opponent} (own match, incl. 3+ goal win)`;
+				extraDetails = ` [regular ${(regularWinProb * 100).toFixed(1)}%, 3+ ${(bigWinProb * 100).toFixed(1)}%]`;
 			} else {
 				const homeTeam = tournament.teamMap[result.home];
 				const awayTeam = tournament.teamMap[result.away];
@@ -577,7 +576,7 @@ function analyzeBestScenarios(tournament, favoriteTeam, numScenarios, results, a
 				else if (result.outcome === 'away') outcomeDesc = `${result.away} beats ${result.home}`;
 				else if (result.outcome === 'away_big') outcomeDesc = `${result.away} BEATS ${result.home} by 3+ goals`;
 			}
-			console.log(`  • ${outcomeDesc.padEnd(52)} (${(probability * 100).toFixed(1)}% chance)`);
+			console.log(`  • ${outcomeDesc.padEnd(52)} (${(probability * 100).toFixed(1)}% chance)${extraDetails}`);
 		});
 	}
 
@@ -593,11 +592,17 @@ function analyzeBestScenarios(tournament, favoriteTeam, numScenarios, results, a
 	console.log(`\nRequired Results:`);
 
 	realisticScenario.results.forEach((result) => {
-		let probability, outcomeDesc;
+		let probability, outcomeDesc, extraDetails = '';
 		if (result.isSelfWin) {
-			probability = result.selfWinProb;
-			const opponent = result.outcome === 'home' ? result.away : result.home;
-			outcomeDesc = `⭐ ${result.selfWinner} beats ${opponent} (own match)`;
+			const homeTeam = tournament.teamMap[result.home];
+			const awayTeam = tournament.teamMap[result.away];
+			const isHome = result.selfWinner === result.home;
+			const regularWinProb = tournament.calculateMatchProbability(homeTeam, awayTeam, isHome ? 'home' : 'away');
+			const bigWinProb = tournament.calculateMatchProbability(homeTeam, awayTeam, isHome ? 'home_big' : 'away_big');
+			probability = regularWinProb + bigWinProb;
+			const opponent = isHome ? result.away : result.home;
+			outcomeDesc = `⭐ ${result.selfWinner} beats ${opponent} (own match, incl. 3+ goal win)`;
+			extraDetails = ` [regular ${(regularWinProb * 100).toFixed(1)}%, 3+ ${(bigWinProb * 100).toFixed(1)}%]`;
 		} else {
 			const homeTeam = tournament.teamMap[result.home];
 			const awayTeam = tournament.teamMap[result.away];
@@ -608,13 +613,34 @@ function analyzeBestScenarios(tournament, favoriteTeam, numScenarios, results, a
 			else if (result.outcome === 'away') outcomeDesc = `${result.away} beats ${result.home}`;
 			else if (result.outcome === 'away_big') outcomeDesc = `${result.away} BEATS ${result.home} by 3+ goals`;
 		}
-		console.log(`  • ${outcomeDesc.padEnd(52)} (${(probability * 100).toFixed(1)}% chance)`);
+		console.log(`  • ${outcomeDesc.padEnd(52)} (${(probability * 100).toFixed(1)}% chance)${extraDetails}`);
 	});
 
 	console.log(`\n${'='.repeat(100)}`);
 }
 
+function displayScheduleDifficulty(tournament) {
+	const rows = tournament.getScheduleDifficulty();
+	const width = 118;
+	console.log('\n' + '='.repeat(width));
+	console.log("SCHEDULE DIFFICULTY (sum of opponents' current ratings, hardest first)");
+	console.log('='.repeat(width));
+	console.log('#  | Team    | Pot | Rating | Opponents (rating, * = played)                      |    Sum |    Avg | vs Avg | Left');
+	console.log('-'.repeat(width));
+	rows.forEach((r) => {
+		const opps = r.opponents.map((o) => `${o.name}${o.played ? '*' : ''} ${o.rating.toFixed(0)}`).join(', ');
+		const vs = (r.vsAvg >= 0 ? '+' : '') + r.vsAvg.toFixed(0);
+		const left = r.remainingCount ? `${r.remainingSum.toFixed(0)} (${r.remainingCount})` : '-';
+		console.log(
+			`${String(r.rank).padStart(2)} | ${r.name.padEnd(7)} | ${String(r.pot).padStart(3)} | ${r.rating.toFixed(0).padStart(6)} | ${opps.padEnd(51)} | ` +
+				`${r.sum.toFixed(0).padStart(6)} | ${r.avg.toFixed(0).padStart(6)} | ${vs.padStart(6)} | ${left}`,
+		);
+	});
+	console.log('='.repeat(width));
+}
+
 module.exports = {
+	displayScheduleDifficulty,
 	displayPlayedMatches,
 	displayCurrentStandings,
 	displaySimulationResults,

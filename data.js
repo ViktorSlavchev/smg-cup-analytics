@@ -1,79 +1,101 @@
 // ===================================
-// TEAMS & FIXTURES DATA
+// TEAMS & FIXTURES DATA — 2026/27 SEASON
 // ===================================
+//
+// Starting ratings are carried over from the 2025/26 season
+// (see archive/2025-26/). Every class moved up one grade.
+//
+//   Returning class   → last year's final rating, pulled 25% back toward 1450
+//                       (rating - 0.25 * (rating - 1450))
+//   Second team (II)  → halfway between the parent team's new rating and NEW_TEAM_RATING
+//   Split from 8ALL   → halfway between 8ALL's pulled-back rating and NEW_TEAM_RATING
+//   New team          → NEW_TEAM_RATING (1250)
+//
+// Pot nudge: teams whose official pot differs from where their rating would put them
+// are moved 25% of the way toward that pot's average rating
+// (pot averages by rating: 1492.6 / 1340.3 / 1245.8).
+//
+// Pots are derived from the draw structure (the only assignment that fits):
+//   Round 1: pot 1 vs pot 3, pot 2 vs pot 2
+//   Round 2: pot 1 vs pot 2, pot 3 vs pot 3
+//   Round 3: pot 1 vs pot 1, pot 2 vs pot 3
+//   Round 4: mixed
 
 const CONFIG = require('./config');
 
-// Define your 16 teams here with their pot assignments
 const TEAMS = [
-	// POT 1 (Strongest)
-	{ name: '12B', pot: 1, initialRating: CONFIG.POT_1_RATING },
-	{ name: '12A', pot: 1, initialRating: CONFIG.POT_1_RATING },
-	{ name: '11A', pot: 1, initialRating: CONFIG.POT_1_RATING },
-	{ name: '12D', pot: 1, initialRating: CONFIG.POT_1_RATING },
+	// POT 1
+	{ name: '12G', pot: 1, initialRating: 1595.1 }, // was 11G (1643.5)
+	{ name: '12A', pot: 1, initialRating: 1583.2 }, // was 11A (1627.6)
+	{ name: '11B', pot: 1, initialRating: 1456.1 }, // was 10B (1458.1)
+	{ name: '11A', pot: 1, initialRating: 1451.5 }, // was 10A (1452.0)
+	{ name: '9AGD', pot: 1, initialRating: 1391.0 }, // split from 8ALL (1469.2); nudged from 1357.2 toward pot 1
+	{ name: '12V', pot: 1, initialRating: 1378.7 }, // was 11V (1304.2); nudged from 1340.7 toward pot 1
 
 	// POT 2
-	{ name: '12E', pot: 2, initialRating: CONFIG.POT_2_RATING },
-	{ name: '11G', pot: 2, initialRating: CONFIG.POT_2_RATING },
-	{ name: '12G', pot: 2, initialRating: CONFIG.POT_2_RATING },
-	{ name: '12V', pot: 2, initialRating: CONFIG.POT_2_RATING },
+	{ name: '11D', pot: 2, initialRating: 1420.3 }, // was 10D (1446.0); nudged from 1447.0 toward pot 2
+	{ name: '12G II', pot: 2, initialRating: 1402.0 }, // 2nd team of 12G; nudged from 1422.6 toward pot 2
+	{ name: '12B', pot: 2, initialRating: 1280.7 }, // was 11B (1224.2)
+	{ name: '12DE', pot: 2, initialRating: 1272.6 }, // new; nudged from 1250 toward pot 2
+	{ name: '11V', pot: 2, initialRating: 1272.6 }, // new; nudged from 1250 toward pot 2
+	{ name: '8ALL', pot: 2, initialRating: 1272.6 }, // new (this year's 8th grade); nudged from 1250 toward pot 2
 
 	// POT 3
-	{ name: '10D', pot: 3, initialRating: CONFIG.POT_3_RATING },
-	{ name: '10A', pot: 3, initialRating: CONFIG.POT_3_RATING },
-	{ name: '11B', pot: 3, initialRating: CONFIG.POT_3_RATING },
-	{ name: '11V', pot: 3, initialRating: CONFIG.POT_3_RATING },
-
-	// POT 4 (Weakest)
-	{ name: '10B', pot: 4, initialRating: CONFIG.POT_4_RATING },
-	{ name: '9AVD', pot: 4, initialRating: CONFIG.POT_4_RATING },
-	{ name: '9BGE', pot: 4, initialRating: CONFIG.POT_4_RATING },
-	{ name: '8ALL', pot: 4, initialRating: CONFIG.POT_4_RATING },
+	{ name: '9V', pot: 3, initialRating: 1329.3 }, // split from 8ALL (1469.2); nudged from 1357.2 toward pot 3
+	{ name: '9D', pot: 3, initialRating: 1329.3 }, // split from 8ALL (1469.2); nudged from 1357.2 toward pot 3
+	{ name: '11D II', pot: 3, initialRating: 1322.8 }, // 2nd team of 11D; nudged from 1348.5 toward pot 3
+	{ name: '10B', pot: 3, initialRating: 1251.1 }, // split from 9BGE (1184.8)
+	{ name: '10GE', pot: 3, initialRating: 1251.1 }, // split from 9BGE (1184.8)
+	{ name: '10AV', pot: 3, initialRating: 1222.5 }, // was 9AVD (1146.6)
 ];
 
-// Define all matches to be played
+// All group-stage matches, in round order (9 matches per round, 4 rounds).
 // Format: [homeTeam, awayTeam, homeGoals, awayGoals]
-// Leave goals as null for matches not yet played
+// Leave goals as null for matches not yet played.
 const FIXTURES = [
-	// Week 1
-	['12D', '10A', 10, 3],
-	['12A', '10B', 2, 3],
-	['11G', '10D', 3, 2],
-	['12E', '11B', 5, 2],
-	['11A', '9BGE', 6, 3],
-	['12G', '11V', 7, 3],
-	['12V', '8ALL', 1, 9],
-	['12B', '9AVD', 7, 3],
+	// Round 1
+	['11D', '12B', null, null],
+	['12V', '10GE', null, null],
+	['12DE', '12G II', null, null],
+	['9AGD', '10B', null, null],
+	['11V', '8ALL', null, null],
+	['12A', '11D II', null, null],
+	['11B', '9V', null, null],
+	['11A', '10AV', null, null],
+	['12G', '9D', null, null],
 
-	// Week 2
-	['12B', '11B', 9, 6],
-	['11A', '10A', 4, 2],
-	['12V', '10D', 3, 9],
-	['12G', '8ALL', 8, 3],
-	['12A', '11V', 3, 1],
-	['11G', '9BGE', 2, 1],
-	['12E', '9AVD', 5, 0],
-	['12D', '10B', 4, 3],
+	// Round 2
+	['12A', '12G II', null, null],
+	['11B', '8ALL', null, null],
+	['12G', '12B', null, null],
+	['11A', '12DE', null, null],
+	['10AV', '9D', null, null],
+	['9V', '10B', null, null],
+	['12V', '11V', null, null],
+	['10GE', '11D II', null, null],
+	['9AGD', '11D', null, null],
 
-	// Week 3
-	['12A', '11G', 0, 1],
-	['12V', '12G', 2, 7],
-	['11A', '12D', 1, 4],
-	['12B', '12E', 6, 2],
-	['11V', '8ALL', 3, 8],
-	['11B', '10B', 1, 3],
-	['10A', '9AVD', 17, 0],
-	['10D', '9BGE', 8, 5],
+	// Round 3
+	['12DE', '10AV', null, null],
+	['11B', '11A', null, null],
+	['12B', '10B', null, null],
+	['11D', '11D II', null, null],
+	['12G II', '10GE', null, null],
+	['9AGD', '12V', null, null],
+	['12G', '12A', null, null],
+	['11V', '9D', null, null],
+	['8ALL', '9V', null, null],
 
-	// Week 4
-	['10B', '9BGE', 9, 3],
-	['10D', '10A', 5, 4],
-	['11V', '11B', 2, 1],
-	['9AVD', '8ALL', 0, 8],
-	['12G', '12D', 6, 9],
-	['12B', '12V', null, null],
-	['11G', '12E', null, null],
-	['12A', '11A', null, null],
+	// Round 4
+	['9V', '9D', null, null],
+	['12B', '10AV', null, null],
+	['8ALL', '12A', null, null],
+	['9AGD', '11A', null, null],
+	['11B', '10B', null, null],
+	['11D II', '12G II', null, null],
+	['12DE', '12V', null, null],
+	['12G', '11V', null, null],
+	['10GE', '11D', null, null],
 ];
 
 module.exports = { TEAMS, FIXTURES };
