@@ -25,6 +25,13 @@ function poissonProbs(lambda, maxGoals = CONFIG.MAX_GOALS_FOR_SIMULATION) {
 	return probs;
 }
 
+// Standard normal random number (Box-Muller)
+function randomNormal() {
+	let u = 0;
+	while (u === 0) u = Math.random();
+	return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random());
+}
+
 function sampleFromProbs(probs, rng = Math.random) {
 	const r = rng();
 	let c = 0;
@@ -222,6 +229,21 @@ class Tournament {
 		}
 	}
 
+	// Copy of the teams for one simulated run. With RATING_UNCERTAINTY on, each team gets
+	// a random "true strength" around its current rating (wider for guessed ratings,
+	// narrower the more real matches it has played).
+	makeSimTeams() {
+		return this.teams.map((t) => {
+			const copy = { ...t };
+			if (CONFIG.RATING_UNCERTAINTY) {
+				const base = t.guessedRating ? CONFIG.UNCERTAINTY_SD_GUESSED : CONFIG.UNCERTAINTY_SD_KNOWN;
+				const sd = base / Math.sqrt(1 + t.played / CONFIG.UNCERTAINTY_SHRINK_MATCHES);
+				copy.rating = t.rating + sd * randomNormal();
+			}
+			return copy;
+		});
+	}
+
 	// Strength of schedule: each team's opponents and the sum of their current ratings
 	getScheduleDifficulty() {
 		const rows = this.teams.map((team) => {
@@ -262,7 +284,7 @@ class Tournament {
 	}
 
 	simulateRemainingMatches() {
-		const simTeams = this.teams.map((t) => ({ ...t }));
+		const simTeams = this.makeSimTeams();
 		const simTeamMap = {};
 		simTeams.forEach((t) => {
 			simTeamMap[t.name] = t;
@@ -580,7 +602,7 @@ class Tournament {
 
 			// Run mini-sims once for this combination, recording ALL teams' stats
 			for (let s = 0; s < numSims; s++) {
-				const simTeams = this.teams.map((t) => ({ ...t }));
+				const simTeams = this.makeSimTeams();
 				const simTeamMap = {};
 				simTeams.forEach((t) => {
 					simTeamMap[t.name] = t;
@@ -685,7 +707,7 @@ class Tournament {
 		});
 
 		for (let i = 0; i < numSims; i++) {
-			const simTeams = this.teams.map((t) => ({ ...t }));
+			const simTeams = this.makeSimTeams();
 			const simTeamMap = {};
 			simTeams.forEach((t) => {
 				simTeamMap[t.name] = t;

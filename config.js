@@ -27,6 +27,16 @@ const CONFIG = {
 	// Teams with no history start at this rating.
 	NEW_TEAM_RATING: 1250,
 
+	// ===== Rating Uncertainty =====
+	// Each simulated run gives every team a random "true strength" around its rating,
+	// so the probabilities reflect that ratings are estimates, not exact.
+	// The spread shrinks as a team plays more real matches:
+	//   spread = base / sqrt(1 + matchesPlayed / UNCERTAINTY_SHRINK_MATCHES)
+	RATING_UNCERTAINTY: true,
+	UNCERTAINTY_SD_KNOWN: 60, // Teams carried over from last season
+	UNCERTAINTY_SD_GUESSED: 100, // Teams marked guessedRating: true in data.js
+	UNCERTAINTY_SHRINK_MATCHES: 4,
+
 	// ===== Rating Update Parameters =====
 	// Base K-factor for rating updates (higher = ratings change more per match)
 	// Typical values: 20-40 for established teams, 40-60 for volatile/new teams

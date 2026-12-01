@@ -11,6 +11,9 @@
 //   Split from 8ALL   → halfway between 8ALL's pulled-back rating and NEW_TEAM_RATING
 //   New team          → NEW_TEAM_RATING (1250)
 //
+// guessedRating: true → no direct history (new, second or split team), so the
+// simulation allows more uncertainty around its rating (see config.js).
+//
 // Pot nudge: teams whose official pot differs from where their rating would put them
 // are moved 25% of the way toward that pot's average rating
 // (pot averages by rating: 1492.6 / 1340.3 / 1245.8).
@@ -29,23 +32,23 @@ const TEAMS = [
 	{ name: '12A', pot: 1, initialRating: 1583.2 }, // was 11A (1627.6)
 	{ name: '11B', pot: 1, initialRating: 1456.1 }, // was 10B (1458.1)
 	{ name: '11A', pot: 1, initialRating: 1451.5 }, // was 10A (1452.0)
-	{ name: '9AGD', pot: 1, initialRating: 1391.0 }, // split from 8ALL (1469.2); nudged from 1357.2 toward pot 1
+	{ name: '9AGD', pot: 1, initialRating: 1391.0, guessedRating: true }, // split from 8ALL (1469.2); nudged from 1357.2 toward pot 1
 	{ name: '12V', pot: 1, initialRating: 1378.7 }, // was 11V (1304.2); nudged from 1340.7 toward pot 1
 
 	// POT 2
 	{ name: '11D', pot: 2, initialRating: 1420.3 }, // was 10D (1446.0); nudged from 1447.0 toward pot 2
-	{ name: '12G II', pot: 2, initialRating: 1402.0 }, // 2nd team of 12G; nudged from 1422.6 toward pot 2
+	{ name: '12G II', pot: 2, initialRating: 1402.0, guessedRating: true }, // 2nd team of 12G; nudged from 1422.6 toward pot 2
 	{ name: '12B', pot: 2, initialRating: 1280.7 }, // was 11B (1224.2)
-	{ name: '12DE', pot: 2, initialRating: 1272.6 }, // new; nudged from 1250 toward pot 2
-	{ name: '11V', pot: 2, initialRating: 1272.6 }, // new; nudged from 1250 toward pot 2
-	{ name: '8ALL', pot: 2, initialRating: 1272.6 }, // new (this year's 8th grade); nudged from 1250 toward pot 2
+	{ name: '12DE', pot: 2, initialRating: 1272.6, guessedRating: true }, // new; nudged from 1250 toward pot 2
+	{ name: '11V', pot: 2, initialRating: 1272.6, guessedRating: true }, // new; nudged from 1250 toward pot 2
+	{ name: '8ALL', pot: 2, initialRating: 1272.6, guessedRating: true }, // new (this year's 8th grade); nudged from 1250 toward pot 2
 
 	// POT 3
-	{ name: '9V', pot: 3, initialRating: 1329.3 }, // split from 8ALL (1469.2); nudged from 1357.2 toward pot 3
-	{ name: '9D', pot: 3, initialRating: 1329.3 }, // split from 8ALL (1469.2); nudged from 1357.2 toward pot 3
-	{ name: '11D II', pot: 3, initialRating: 1322.8 }, // 2nd team of 11D; nudged from 1348.5 toward pot 3
-	{ name: '10B', pot: 3, initialRating: 1251.1 }, // split from 9BGE (1184.8)
-	{ name: '10GE', pot: 3, initialRating: 1251.1 }, // split from 9BGE (1184.8)
+	{ name: '9V', pot: 3, initialRating: 1329.3, guessedRating: true }, // split from 8ALL (1469.2); nudged from 1357.2 toward pot 3
+	{ name: '9D', pot: 3, initialRating: 1329.3, guessedRating: true }, // split from 8ALL (1469.2); nudged from 1357.2 toward pot 3
+	{ name: '11D II', pot: 3, initialRating: 1322.8, guessedRating: true }, // 2nd team of 11D; nudged from 1348.5 toward pot 3
+	{ name: '10B', pot: 3, initialRating: 1251.1, guessedRating: true }, // split from 9BGE (1184.8)
+	{ name: '10GE', pot: 3, initialRating: 1251.1, guessedRating: true }, // split from 9BGE (1184.8)
 	{ name: '10AV', pot: 3, initialRating: 1222.5 }, // was 9AVD (1146.6)
 ];
 

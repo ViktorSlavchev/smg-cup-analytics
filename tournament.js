@@ -8,6 +8,7 @@ const CONFIG = require('./config');
 const { TEAMS, FIXTURES } = require('./data');
 const { Tournament } = require('./simulation');
 const { generateHTMLReport } = require('./exportHTML');
+const { validateOrExit } = require('./validateData');
 const {
 	displayPlayedMatches,
 	displayCurrentStandings,
@@ -27,6 +28,9 @@ function main() {
 	console.log('█' + ' '.repeat(30) + 'TOURNAMENT SIMULATION SYSTEM' + ' '.repeat(40) + '█');
 	console.log('█' + ' '.repeat(98) + '█');
 	console.log('█'.repeat(100));
+
+	// Stop early with a clear message if data.js has mistakes
+	validateOrExit(TEAMS, FIXTURES);
 
 	// Create tournament (replays played matches and updates ratings)
 	const tournament = new Tournament(TEAMS, FIXTURES);
