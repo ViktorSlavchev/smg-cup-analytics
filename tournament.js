@@ -8,11 +8,18 @@ const CONFIG = require('./config');
 const { TEAMS, FIXTURES } = require('./data');
 const { Tournament } = require('./simulation');
 const { generateHTMLReport } = require('./exportHTML');
-const { displayPlayedMatches, displayCurrentStandings, displaySimulationResults, analyzeBestScenarios } = require('./exportText');
+const {
+	displayPlayedMatches,
+	displayCurrentStandings,
+	displayScheduleDifficulty,
+	displaySimulationResults,
+	analyzeBestScenarios,
+} = require('./exportText');
 
 // =========================
 // MAIN EXECUTION
 // =========================
+// What runs is controlled by the toggles at the top of config.js
 
 function main() {
 	console.log('\n' + '█'.repeat(100));
@@ -21,37 +28,38 @@ function main() {
 	console.log('█' + ' '.repeat(98) + '█');
 	console.log('█'.repeat(100));
 
-	// Create tournament
+	// Create tournament (replays played matches and updates ratings)
 	const tournament = new Tournament(TEAMS, FIXTURES);
 
-	// Display played matches
-	displayPlayedMatches(tournament);
+	if (CONFIG.SHOW_PLAYED_MATCHES) displayPlayedMatches(tournament);
+	if (CONFIG.SHOW_STANDINGS) displayCurrentStandings(tournament);
+	if (CONFIG.SHOW_SCHEDULE_DIFFICULTY) displayScheduleDifficulty(tournament);
 
-	// Display current standings
-	displayCurrentStandings(tournament);
+	if (!CONFIG.RUN_SIMULATIONS) {
+		if (CONFIG.GENERATE_HTML) console.log('\n⚠️  HTML report skipped: it needs RUN_SIMULATIONS = true.');
+		console.log('\n✅ Done (simulations off).\n');
+		return;
+	}
 
-	// Run simulations
 	const results = tournament.runSimulations(CONFIG.NUM_SIMULATIONS);
+	if (CONFIG.SHOW_SIMULATION_RESULTS) displaySimulationResults(tournament, results);
 
-	// Display results
-	displaySimulationResults(tournament, results);
+	// Best scenarios for all teams, computed once (shared by console output and HTML)
+	const allTeamScenarios = CONFIG.RUN_SCENARIOS ? tournament.generateScenariosAllTeams() : {};
 
-	// Compute best scenarios for all teams once (shared by console output and HTML)
-	const allTeamScenarios = tournament.generateScenariosAllTeams();
-
-	// Analyze best scenarios for favorite team
-	if (CONFIG.FAVORITE_TEAM && CONFIG.FAVORITE_TEAM !== '') {
+	if (CONFIG.RUN_SCENARIOS && CONFIG.FAVORITE_TEAM) {
 		analyzeBestScenarios(tournament, CONFIG.FAVORITE_TEAM, CONFIG.NUM_SCENARIOS_TO_SHOW, results, allTeamScenarios);
 	}
 
-	// Generate HTML report
-	console.log('\n' + '='.repeat(100));
-	console.log('📄 Generating HTML report...');
-	const html = generateHTMLReport(tournament, results, allTeamScenarios);
-	const outputPath = __dirname + '/tournament-results.html';
-	fs.writeFileSync(outputPath, html);
-	console.log(`✅ HTML report saved to: ${outputPath}`);
-	console.log('='.repeat(100));
+	if (CONFIG.GENERATE_HTML) {
+		console.log('\n' + '='.repeat(100));
+		console.log('📄 Generating HTML report...');
+		const html = generateHTMLReport(tournament, results, allTeamScenarios);
+		const outputPath = __dirname + '/tournament-results.html';
+		fs.writeFileSync(outputPath, html);
+		console.log(`✅ HTML report saved to: ${outputPath}`);
+		console.log('='.repeat(100));
+	}
 
 	console.log('\n✅ Simulation complete!\n');
 }

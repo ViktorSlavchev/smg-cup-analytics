@@ -3,6 +3,15 @@
 // ===================================
 
 const CONFIG = {
+	// ===== What to calculate and show (toggle on the go) =====
+	SHOW_PLAYED_MATCHES: true, // Played results with Elo changes (console)
+	SHOW_STANDINGS: true, // Current league table (console)
+	SHOW_SCHEDULE_DIFFICULTY: true, // Sum of opponents' ratings per team (console + HTML)
+	RUN_SIMULATIONS: true, // Monte Carlo probabilities (needed for the HTML report)
+	SHOW_SIMULATION_RESULTS: true, // Probabilities, pots, position matrix (console)
+	RUN_SCENARIOS: true, // Best-case scenarios for the current week (slow with many open matches)
+	GENERATE_HTML: true, // Write tournament-results.html (requires RUN_SIMULATIONS)
+
 	// ===== Match Simulation Parameters =====
 	// Average total goals in a match (both teams combined)
 	// For small field football, typical range: 6-10 goals
@@ -13,14 +22,10 @@ const CONFIG = {
 	// Should be at least 2x the average to capture rare high-scoring games
 	MAX_GOALS_FOR_SIMULATION: 25,
 
-	// ===== Initial Ratings by Pot =====
-	// These determine the starting strength of teams in each pot
-	// Higher ratings = stronger team
-	// The gap between pots affects win probability
-	POT_1_RATING: 1600, // Strongest teams // 1500
-	POT_2_RATING: 1500, // 1450
-	POT_3_RATING: 1400, // 1400
-	POT_4_RATING: 1300, // Weakest teams // 1350
+	// ===== Initial Ratings =====
+	// Each team's starting rating is set in data.js (carried over from last season).
+	// Teams with no history start at this rating.
+	NEW_TEAM_RATING: 1250,
 
 	// ===== Rating Update Parameters =====
 	// Base K-factor for rating updates (higher = ratings change more per match)
@@ -53,11 +58,12 @@ const CONFIG = {
 	MAX_EXPECTED_GOALS: 10.0,
 
 	// ===== Tournament Structure =====
-	NUM_TEAMS: 16,
-	NUM_POTS: 4,
+	NUM_TEAMS: 18,
+	NUM_POTS: 3,
+	MATCHES_PER_TEAM: 4, // Group-stage matches per team
 	DIRECT_QUALIFICATION_POSITIONS: 4, // Top N teams qualify directly to next round
 	PLAYOFF_POSITIONS: 8, // Next N teams go to playoffs (positions 5-12)
-	// Remaining teams are eliminated
+	// Remaining teams are eliminated (positions 13-18)
 
 	// ===== Simulation Settings =====
 	// Number of simulations to run
@@ -68,13 +74,17 @@ const CONFIG = {
 	// ===== Best Scenarios Analysis =====
 	// Your favorite team - will analyze best case scenarios for remaining matches
 	// Set to null or '' to disable scenario analysis
-	FAVORITE_TEAM: '10B',
+	FAVORITE_TEAM: '11B', // last year's 10B
 
 	// Number of scenarios to show (best, good, realistic)
 	NUM_SCENARIOS_TO_SHOW: 5,
 
 	// Number of simulations per scenario to calculate probabilities
 	// In exhaustive mode (3,125 combos × 1000 = 3.1M mini-sims total)
+	// Scenario analysis tries every result combination (5^N) of the current week's open matches.
+	// It is skipped when more than this many are still open (5 → 3,125 combos; 9 → ~2 million).
+	SCENARIO_MAX_OPEN_MATCHES: 5,
+
 	SCENARIO_SIMULATIONS: 50000, // 50 000
 
 	// Approximate throughput for exhaustive scenario mini-sims (passes per second)
