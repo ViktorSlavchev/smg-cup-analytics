@@ -15,6 +15,22 @@ function getPlayoffMatchups() {
 	return m;
 }
 
+
+// Exact playoff opponents, counted from the simulated tables.
+// overall: % of all runs in which the two meet; given: % of the team's playoff runs.
+function topPlayoffOpponents(results, teamName, limit = 3) {
+	const counts = (results.playoffOpponentCounts || {})[teamName] || {};
+	const playoffRuns = results.playoffCounts[teamName] || 0;
+	return Object.entries(counts)
+		.map(([name, c]) => ({
+			name,
+			overall: (c / results.numSims) * 100,
+			given: playoffRuns ? (c / playoffRuns) * 100 : 0,
+		}))
+		.sort((a, b) => b.overall - a.overall)
+		.slice(0, limit);
+}
+
 function displayPlayedMatches(tournament) {
 	console.log('\n' + '='.repeat(90));
 	console.log('PLAYED MATCHES & RATING CHANGES');
@@ -196,7 +212,7 @@ function displaySimulationResults(tournament, results) {
 	console.log('='.repeat(110));
 
 	// Calculate most likely playoff opponents
-	displayPlayoffOpponents(probabilities, positionCounts, numSims);
+	displayPlayoffOpponents(probabilities, results);
 
 	console.log('\n' + '='.repeat(70));
 	console.log('POT PERFORMANCE SUMMARY');
@@ -221,69 +237,30 @@ function displaySimulationResults(tournament, results) {
 	displayPositionProbabilityMatrix(probabilities, positionCounts, numSims);
 }
 
-function displayPlayoffOpponents(probabilities, positionCounts, numSims) {
+function displayPlayoffOpponents(probabilities, results) {
 	console.log('\n' + '='.repeat(110));
-	console.log('MOST LIKELY PLAYOFF OPPONENTS');
+	console.log('MOST LIKELY PLAYOFF OPPONENTS (counted from the simulated tables)');
 	console.log('='.repeat(110));
-	console.log('Playoff matchups: ' + Object.entries(getPlayoffMatchups()).filter(([a, b]) => +a < b).map(([a, b]) => `${+a + 1} vs ${b + 1}`).join(', '));
+	console.log(
+		'Playoff matchups: ' +
+			Object.entries(getPlayoffMatchups())
+				.filter(([a, b]) => +a < b)
+				.map(([a, b]) => `${+a + 1} vs ${b + 1}`)
+				.join(', '),
+	);
+	console.log('"Given playoffs" = chance of facing them if the team ends up in the playoffs');
 	console.log('='.repeat(110));
-	console.log('Team              | Playoff % | Most Likely Opponent      | Probability | Alt Opponent           | Probability');
+	console.log('Team              | Playoff % | Most Likely Opponent | Given playoffs | 2nd Opponent         | Given playoffs');
 	console.log('-'.repeat(110));
 
-	// Playoff bracket positions and their opponents
-	const playoffMatchups = getPlayoffMatchups();
-
-	probabilities.forEach((team) => {
-		// Only show teams with meaningful playoff chances (>1%)
-		if (team.playoffProb < 1.0) return;
-
-		// Calculate conditional probabilities: for each playoff position (5-12),
-		// what's the probability of each opponent?
-		const opponentProbs = {};
-
-		for (let myPos = DIRECT_CUTOFF; myPos < PLAYOFF_CUTOFF; myPos++) {
-			// positions 5-12 (0-indexed: 4-11)
-			const myPosProb = positionCounts[team.name][myPos];
-			if (myPosProb === 0) continue;
-
-			const opponentPos = playoffMatchups[myPos];
-
-			// For this team finishing in myPos, calculate probability of each opponent finishing in opponentPos
-			probabilities.forEach((opponent) => {
-				if (opponent.name === team.name) return;
-
-				const opponentPosProb = positionCounts[opponent.name][opponentPos];
-				if (opponentPosProb === 0) return;
-
-				// Joint probability (simplified - assumes independence)
-				const jointProb = myPosProb * opponentPosProb;
-
-				if (!opponentProbs[opponent.name]) {
-					opponentProbs[opponent.name] = 0;
-				}
-				opponentProbs[opponent.name] += jointProb;
-			});
-		}
-
-		// Sort opponents by probability
-		const sortedOpponents = Object.entries(opponentProbs)
-			.map(([name, count]) => ({ name, prob: (count / numSims / numSims) * 100 }))
-			.sort((a, b) => b.prob - a.prob);
-
-		if (sortedOpponents.length === 0) {
-			console.log(
-				`${team.name.padEnd(17)} | ${team.playoffProb.toFixed(2).padStart(8)}% | ${'N/A'.padEnd(25)} | ${''.padStart(11)} | ${''.padEnd(22)} | `,
-			);
-		} else if (sortedOpponents.length === 1) {
-			console.log(
-				`${team.name.padEnd(17)} | ${team.playoffProb.toFixed(2).padStart(8)}% | ${sortedOpponents[0].name.padEnd(25)} | ${sortedOpponents[0].prob.toFixed(2).padStart(10)}% | ${''.padEnd(22)} | `,
-			);
-		} else {
-			console.log(
-				`${team.name.padEnd(17)} | ${team.playoffProb.toFixed(2).padStart(8)}% | ${sortedOpponents[0].name.padEnd(25)} | ${sortedOpponents[0].prob.toFixed(2).padStart(10)}% | ${sortedOpponents[1].name.padEnd(22)} | ${sortedOpponents[1].prob.toFixed(2).padStart(10)}%`,
-			);
-		}
-	});
+	[...probabilities]
+		.sort((a, b) => b.playoffProb - a.playoffProb)
+		.forEach((team) => {
+			if (team.playoffProb < 1.0) return;
+			const [o1, o2] = topPlayoffOpponents(results, team.name, 2);
+			const cell = (o) => (o ? `${o.name.padEnd(20)} | ${o.given.toFixed(1).padStart(13)}%` : `${''.padEnd(20)} | ${''.padStart(14)}`);
+			console.log(`${team.name.padEnd(17)} | ${team.playoffProb.toFixed(2).padStart(8)}% | ${cell(o1)} | ${cell(o2)}`);
+		});
 
 	console.log('='.repeat(110));
 }
@@ -402,67 +379,25 @@ function displaySingleTeamPositions(teamName, results) {
 }
 
 function displayFavoriteTeamPlayoffOpponents(favoriteTeam, results) {
-	const { positionCounts, numSims } = results;
-	const myCounts = positionCounts[favoriteTeam];
-
-	if (!myCounts) {
-		console.log(`\n⚠️  No position data found for ${favoriteTeam}.`);
-		return;
-	}
-
-	// Playoff bracket positions and their paired opponent positions (0-indexed)
-	const playoffMatchups = getPlayoffMatchups();
-
-	const playoffCount = myCounts.slice(DIRECT_CUTOFF, PLAYOFF_CUTOFF).reduce((sum, c) => sum + c, 0);
-	const playoffProbPct = (playoffCount / numSims) * 100;
+	const playoffRuns = results.playoffCounts[favoriteTeam] || 0;
+	const playoffProbPct = (playoffRuns / results.numSims) * 100;
 
 	console.log(`\n${'='.repeat(100)}`);
 	console.log(`🎯 POSSIBLE PLAYOFF OPPONENTS FOR ${favoriteTeam}`);
 	console.log(`${'='.repeat(100)}`);
 	console.log(`Playoff chance for ${favoriteTeam}: ${playoffProbPct.toFixed(2)}%`);
 
-	if (playoffCount === 0) {
-		console.log(`No playoff path in simulations.`);
-		console.log(`${'='.repeat(100)}`);
-		return;
-	}
-
-	const opponentRows = [];
-	Object.keys(positionCounts).forEach((opponentName) => {
-		if (opponentName === favoriteTeam) return;
-
-		let overallPct = 0;
-		for (let myPos = DIRECT_CUTOFF; myPos < PLAYOFF_CUTOFF; myPos++) {
-			const myPosProb = myCounts[myPos] / numSims;
-			if (myPosProb === 0) continue;
-
-			const oppPos = playoffMatchups[myPos];
-			const oppPosProb = (positionCounts[opponentName][oppPos] || 0) / numSims;
-			if (oppPosProb === 0) continue;
-
-			overallPct += myPosProb * oppPosProb * 100;
-		}
-
-		if (overallPct > 0) {
-			const conditionalPct = Math.min(100, (overallPct / playoffProbPct) * 100);
-			opponentRows.push({ opponentName, overallPct, conditionalPct });
-		}
-	});
-
-	opponentRows.sort((a, b) => b.overallPct - a.overallPct);
-
-	if (opponentRows.length === 0) {
-		console.log(`No opponent combinations found.`);
+	if (playoffRuns === 0) {
+		console.log('No playoff path in simulations.');
 		console.log(`${'='.repeat(100)}`);
 		return;
 	}
 
 	console.log('Opponent          | Face Chance | Given Playoff');
 	console.log('-'.repeat(100));
-	opponentRows.forEach((row) => {
-		console.log(`${row.opponentName.padEnd(17)} | ${row.overallPct.toFixed(2).padStart(10)}% | ${row.conditionalPct.toFixed(2).padStart(12)}%`);
+	topPlayoffOpponents(results, favoriteTeam, 20).forEach((o) => {
+		console.log(`${o.name.padEnd(17)} | ${o.overall.toFixed(2).padStart(10)}% | ${o.given.toFixed(2).padStart(12)}%`);
 	});
-
 	console.log(`${'='.repeat(100)}`);
 }
 
@@ -639,7 +574,25 @@ function displayScheduleDifficulty(tournament) {
 	console.log('='.repeat(width));
 }
 
+function displayCupOdds(tournament, results) {
+	if (!results.knockoutCounts) return;
+	const { knockoutCounts, numSims } = results;
+	const pct = (c) => ((c / numSims) * 100).toFixed(1).padStart(6) + '%';
+	const rows = tournament.teams.map((t) => ({ name: t.name, ...knockoutCounts[t.name] })).sort((a, b) => b.win - a.win || b.final - a.final || b.qf - a.qf);
+
+	console.log('\n' + '='.repeat(90));
+	console.log('🏆 CUP ODDS (playoffs + two-legged QF/SF + final, simulated every run)');
+	console.log('='.repeat(90));
+	console.log('Team              | Reach QF | Reach SF |  Final  |  3rd    | Win Cup');
+	console.log('-'.repeat(90));
+	rows.forEach((r) => {
+		console.log(`${r.name.padEnd(17)} | ${pct(r.qf).padStart(8)} | ${pct(r.sf).padStart(8)} | ${pct(r.final)} | ${pct(r.third)} | ${pct(r.win)}`);
+	});
+	console.log('='.repeat(90));
+}
+
 module.exports = {
+	displayCupOdds,
 	displayScheduleDifficulty,
 	displayPlayedMatches,
 	displayCurrentStandings,

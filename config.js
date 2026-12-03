@@ -11,6 +11,8 @@ const CONFIG = {
 	SHOW_SIMULATION_RESULTS: true, // Probabilities, pots, position matrix (console)
 	RUN_SCENARIOS: true, // Best-case scenarios for the current week (slow with many open matches)
 	GENERATE_HTML: true, // Write tournament-results.html (requires RUN_SIMULATIONS)
+	RUN_KNOCKOUT: true, // Also simulate playoffs + knockout → chances to reach each round and win the cup
+	SAVE_HISTORY: true, // Save this run's odds to history.json (for the "odds over time" chart)
 
 	// ===== Match Simulation Parameters =====
 	// Average total goals in a match (both teams combined)
@@ -26,6 +28,16 @@ const CONFIG = {
 	// Each team's starting rating is set in data.js (carried over from last season).
 	// Teams with no history start at this rating.
 	NEW_TEAM_RATING: 1250,
+
+	// ===== Rating Uncertainty =====
+	// Each simulated run gives every team a random "true strength" around its rating,
+	// so the probabilities reflect that ratings are estimates, not exact.
+	// The spread shrinks as a team plays more real matches:
+	//   spread = base / sqrt(1 + matchesPlayed / UNCERTAINTY_SHRINK_MATCHES)
+	RATING_UNCERTAINTY: true,
+	UNCERTAINTY_SD_KNOWN: 60, // Teams carried over from last season
+	UNCERTAINTY_SD_GUESSED: 100, // Teams marked guessedRating: true in data.js
+	UNCERTAINTY_SHRINK_MATCHES: 4,
 
 	// ===== Rating Update Parameters =====
 	// Base K-factor for rating updates (higher = ratings change more per match)
@@ -46,7 +58,10 @@ const CONFIG = {
 
 	// Power factor for converting rating difference to goal expectancy
 	// Higher = rating differences have bigger impact on expected goals
-	RATING_TO_GOALS_POWER: 1.5,
+	// 1.275 is fitted so the simulated win chances (counting a draw as half a win) match
+	// the Elo formula used for rating updates, to within about 1% for any rating gap.
+	// Refit it if you change AVERAGE_GOALS_PER_MATCH or RATING_TO_GOALS_SCALE.
+	RATING_TO_GOALS_POWER: 1.275, // was 1.5
 
 	// Scale for converting rating difference to goal expectancy
 	// Larger values = rating differences have smaller impact

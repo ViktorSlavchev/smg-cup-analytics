@@ -25,6 +25,13 @@ function poissonProbs(lambda, maxGoals = CONFIG.MAX_GOALS_FOR_SIMULATION) {
 	return probs;
 }
 
+// Standard normal random number (Box-Muller)
+function randomNormal() {
+	let u = 0;
+	while (u === 0) u = Math.random();
+	return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random());
+}
+
 function sampleFromProbs(probs, rng = Math.random) {
 	const r = rng();
 	let c = 0;
@@ -114,6 +121,27 @@ class RatingSystem {
 			changeB: changeB,
 			expectedA: expectedA,
 		};
+	}
+
+	// Exact result probabilities from the same goal model the simulation uses.
+	// "Big" wins are wins by 3 or more goals.
+	outcomeProbabilities(ratingA, ratingB) {
+		const { lambdaA, lambdaB } = this.expectedGoals(ratingA, ratingB);
+		const probsA = poissonProbs(lambdaA, CONFIG.MAX_GOALS_FOR_SIMULATION);
+		const probsB = poissonProbs(lambdaB, CONFIG.MAX_GOALS_FOR_SIMULATION);
+		const out = { home_big: 0, home: 0, draw: 0, away: 0, away_big: 0 };
+		for (let i = 0; i < probsA.length; i++) {
+			for (let j = 0; j < probsB.length; j++) {
+				const p = probsA[i] * probsB[j];
+				const margin = i - j;
+				if (margin >= 3) out.home_big += p;
+				else if (margin > 0) out.home += p;
+				else if (margin === 0) out.draw += p;
+				else if (margin > -3) out.away += p;
+				else out.away_big += p;
+			}
+		}
+		return out;
 	}
 
 	simulateMatch(teamA, teamB) {
@@ -222,6 +250,21 @@ class Tournament {
 		}
 	}
 
+	// Copy of the teams for one simulated run. With RATING_UNCERTAINTY on, each team gets
+	// a random "true strength" around its current rating (wider for guessed ratings,
+	// narrower the more real matches it has played).
+	makeSimTeams() {
+		return this.teams.map((t) => {
+			const copy = { ...t };
+			if (CONFIG.RATING_UNCERTAINTY) {
+				const base = t.guessedRating ? CONFIG.UNCERTAINTY_SD_GUESSED : CONFIG.UNCERTAINTY_SD_KNOWN;
+				const sd = base / Math.sqrt(1 + t.played / CONFIG.UNCERTAINTY_SHRINK_MATCHES);
+				copy.rating = t.rating + sd * randomNormal();
+			}
+			return copy;
+		});
+	}
+
 	// Strength of schedule: each team's opponents and the sum of their current ratings
 	getScheduleDifficulty() {
 		const rows = this.teams.map((team) => {
@@ -262,7 +305,7 @@ class Tournament {
 	}
 
 	simulateRemainingMatches() {
-		const simTeams = this.teams.map((t) => ({ ...t }));
+		const simTeams = this.makeSimTeams();
 		const simTeamMap = {};
 		simTeams.forEach((t) => {
 			simTeamMap[t.name] = t;
@@ -285,7 +328,60 @@ class Tournament {
 		return simTeams;
 	}
 
+	// ----- Knockout phase -----
+	// Playoff: 5v12, 6v11, 7v10, 8v9 (one match).
+	// Quarter-finals (two legs): 1 v winner(8v9), 2 v winner(7v10), 3 v winner(6v11), 4 v winner(5v12).
+	// Semi-finals (two legs): QF1 winner v QF4 winner, QF2 winner v QF3 winner.
+	// Final and third-place match: one match each.
+	// A draw (or level aggregate) is settled by penalties, treated as a coin flip.
+	playKnockoutTie(teamA, teamB, legs) {
+		let goalsA = 0;
+		let goalsB = 0;
+		for (let leg = 0; leg < legs; leg++) {
+			const r = this.ratingSystem.simulateMatch(teamA, teamB);
+			goalsA += r.goalsA;
+			goalsB += r.goalsB;
+		}
+		if (goalsA !== goalsB) return goalsA > goalsB ? [teamA, teamB] : [teamB, teamA];
+		return Math.random() < 0.5 ? [teamA, teamB] : [teamB, teamA];
+	}
+
+	// standings: final league table of one simulated run (sorted). Returns who reached what.
+	simulateKnockout(standings) {
+		const seeds = standings.slice(0, PLAYOFF_CUTOFF);
+		const direct = seeds.slice(0, DIRECT_CUTOFF);
+		const playoffPairs = [];
+		for (let p = DIRECT_CUTOFF; p < DIRECT_CUTOFF + CONFIG.PLAYOFF_POSITIONS / 2; p++) {
+			playoffPairs.push([seeds[p], seeds[DIRECT_CUTOFF + PLAYOFF_CUTOFF - 1 - p]]);
+		}
+		// playoffWinners[0] = winner of 5v12, ..., [3] = winner of 8v9
+		const playoffWinners = playoffPairs.map(([a, b]) => this.playKnockoutTie(a, b, 1)[0]);
+
+		const quarterFinals = direct.map((team, i) => [team, playoffWinners[playoffWinners.length - 1 - i]]);
+		const qfWinners = quarterFinals.map(([a, b]) => this.playKnockoutTie(a, b, 2)[0]);
+
+		const n = qfWinners.length;
+		const semiFinals = [];
+		for (let i = 0; i < n / 2; i++) semiFinals.push([qfWinners[i], qfWinners[n - 1 - i]]);
+		const sfResults = semiFinals.map(([a, b]) => this.playKnockoutTie(a, b, 2));
+
+		const [champion, runnerUp] = this.playKnockoutTie(sfResults[0][0], sfResults[1][0], 1);
+		const [third] = this.playKnockoutTie(sfResults[0][1], sfResults[1][1], 1);
+
+		return {
+			playoffPairs,
+			quarterFinalists: quarterFinals.flat(),
+			semiFinalists: semiFinals.flat(),
+			finalists: [champion, runnerUp],
+			champion,
+			third,
+		};
+	}
+
 	runSimulations(numSims = 10000) {
+		const runKnockout = CONFIG.RUN_KNOCKOUT;
+		const knockoutCounts = {}; // team → { qf, sf, final, third, win }
+		const playoffOpponentCounts = {}; // team → { opponent → runs where they meet in the playoff }
 		const qualificationCounts = {};
 		const playoffCounts = {};
 		const eliminationCounts = {};
@@ -299,6 +395,8 @@ class Tournament {
 			eliminationCounts[team.name] = 0;
 			positionCounts[team.name] = Array(this.teams.length).fill(0);
 			pointsCounts[team.name] = Array(this.maxPoints + 1).fill(0);
+			knockoutCounts[team.name] = { qf: 0, sf: 0, final: 0, third: 0, win: 0 };
+			playoffOpponentCounts[team.name] = {};
 		});
 
 		for (let pts = 0; pts <= this.maxPoints; pts++) {
@@ -337,6 +435,23 @@ class Tournament {
 					pointsToOutcome[pts].eliminated++;
 				}
 			});
+
+			// Exact playoff pairings in this run (always counted; cheap)
+			for (let p = DIRECT_CUTOFF; p < DIRECT_CUTOFF + CONFIG.PLAYOFF_POSITIONS / 2; p++) {
+				const a = finalStandings[p].name;
+				const b = finalStandings[DIRECT_CUTOFF + PLAYOFF_CUTOFF - 1 - p].name;
+				playoffOpponentCounts[a][b] = (playoffOpponentCounts[a][b] || 0) + 1;
+				playoffOpponentCounts[b][a] = (playoffOpponentCounts[b][a] || 0) + 1;
+			}
+
+			if (runKnockout) {
+				const ko = this.simulateKnockout(finalStandings);
+				ko.quarterFinalists.forEach((t) => knockoutCounts[t.name].qf++);
+				ko.semiFinalists.forEach((t) => knockoutCounts[t.name].sf++);
+				ko.finalists.forEach((t) => knockoutCounts[t.name].final++);
+				knockoutCounts[ko.third.name].third++;
+				knockoutCounts[ko.champion.name].win++;
+			}
 		}
 
 		return {
@@ -348,6 +463,8 @@ class Tournament {
 			pointsCounts,
 			numSims,
 			maxPoints: this.maxPoints,
+			knockoutCounts: runKnockout ? knockoutCounts : null,
+			playoffOpponentCounts,
 		};
 	}
 
@@ -365,19 +482,9 @@ class Tournament {
 	}
 
 	calculateMatchProbability(homeTeam, awayTeam, outcome) {
-		const expectedHome = this.ratingSystem.expectedScore(homeTeam.rating, awayTeam.rating);
-		const expectedAway = 1 - expectedHome;
-
-		const drawProb = 0.03;
-		const homeWinProb = expectedHome * (1 - drawProb);
-		const awayWinProb = expectedAway * (1 - drawProb);
-
-		if (outcome === 'home_big') return homeWinProb * 0.3;
-		else if (outcome === 'home') return homeWinProb * 0.7;
-		else if (outcome === 'draw') return drawProb;
-		else if (outcome === 'away') return awayWinProb * 0.7;
-		else if (outcome === 'away_big') return awayWinProb * 0.3;
-		return 0;
+		// Same goal model as the simulation, so match odds and season odds agree
+		const probs = this.ratingSystem.outcomeProbabilities(homeTeam.rating, awayTeam.rating);
+		return probs[outcome] || 0;
 	}
 
 	outcomeToScore(homeTeam, awayTeam, outcome) {
@@ -580,7 +687,7 @@ class Tournament {
 
 			// Run mini-sims once for this combination, recording ALL teams' stats
 			for (let s = 0; s < numSims; s++) {
-				const simTeams = this.teams.map((t) => ({ ...t }));
+				const simTeams = this.makeSimTeams();
 				const simTeamMap = {};
 				simTeams.forEach((t) => {
 					simTeamMap[t.name] = t;
@@ -685,7 +792,7 @@ class Tournament {
 		});
 
 		for (let i = 0; i < numSims; i++) {
-			const simTeams = this.teams.map((t) => ({ ...t }));
+			const simTeams = this.makeSimTeams();
 			const simTeamMap = {};
 			simTeams.forEach((t) => {
 				simTeamMap[t.name] = t;

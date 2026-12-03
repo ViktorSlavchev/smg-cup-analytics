@@ -11,6 +11,9 @@ const fs = require('fs');
 const path = require('path');
 const { TEAMS, FIXTURES } = require('./data');
 const { Tournament } = require('./simulation');
+const { validateOrExit } = require('./validateData');
+
+validateOrExit(TEAMS, FIXTURES);
 
 // Building the Tournament replays all played matches and updates ratings
 const tournament = new Tournament(TEAMS, FIXTURES);

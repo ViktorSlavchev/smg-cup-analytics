@@ -1,0 +1,378 @@
+[
+  {
+    "matchesPlayed": 0,
+    "label": "Pre-season",
+    "savedAt": "2026-12-03T20:51:24.159Z",
+    "numSims": 100000,
+    "teams": {
+      "12G": {
+        "rating": 1595.1,
+        "points": 0,
+        "direct": 56,
+        "top12": 95.1,
+        "qf": 86,
+        "sf": 66.4,
+        "final": 47.5,
+        "win": 30.2
+      },
+      "12A": {
+        "rating": 1583.2,
+        "points": 0,
+        "direct": 53.2,
+        "top12": 94.4,
+        "qf": 84.3,
+        "sf": 63.3,
+        "final": 44,
+        "win": 26.7
+      },
+      "11B": {
+        "rating": 1456.1,
+        "points": 0,
+        "direct": 41.9,
+        "top12": 89.5,
+        "qf": 70.5,
+        "sf": 38.5,
+        "final": 17.8,
+        "win": 7.4
+      },
+      "11A": {
+        "rating": 1451.5,
+        "points": 0,
+        "direct": 38.5,
+        "top12": 88.2,
+        "qf": 68.2,
+        "sf": 36.5,
+        "final": 16.5,
+        "win": 6.8
+      },
+      "9AGD": {
+        "rating": 1391,
+        "points": 0,
+        "direct": 22,
+        "top12": 71.1,
+        "qf": 47.5,
+        "sf": 22.5,
+        "final": 9.9,
+        "win": 4.2
+      },
+      "12V": {
+        "rating": 1378.7,
+        "points": 0,
+        "direct": 25.1,
+        "top12": 78.5,
+        "qf": 52,
+        "sf": 21.1,
+        "final": 7,
+        "win": 2.4
+      },
+      "11D": {
+        "rating": 1420.3,
+        "points": 0,
+        "direct": 37.3,
+        "top12": 86.7,
+        "qf": 64.8,
+        "sf": 31,
+        "final": 12.3,
+        "win": 4.7
+      },
+      "12G II": {
+        "rating": 1402,
+        "points": 0,
+        "direct": 25.1,
+        "top12": 76.9,
+        "qf": 52.7,
+        "sf": 25.2,
+        "final": 11.4,
+        "win": 5
+      },
+      "12B": {
+        "rating": 1280.7,
+        "points": 0,
+        "direct": 6.7,
+        "top12": 52.8,
+        "qf": 23.7,
+        "sf": 5.8,
+        "final": 1.3,
+        "win": 0.3
+      },
+      "12DE": {
+        "rating": 1272.6,
+        "points": 0,
+        "direct": 9.4,
+        "top12": 50.3,
+        "qf": 25.3,
+        "sf": 7.9,
+        "final": 2.3,
+        "win": 0.7
+      },
+      "11V": {
+        "rating": 1400,
+        "points": 0,
+        "direct": 19.7,
+        "top12": 70.4,
+        "qf": 46.7,
+        "sf": 22.4,
+        "final": 10.2,
+        "win": 4.6
+      },
+      "8ALL": {
+        "rating": 1272.6,
+        "points": 0,
+        "direct": 4.4,
+        "top12": 34.6,
+        "qf": 16.6,
+        "sf": 5.5,
+        "final": 1.8,
+        "win": 0.6
+      },
+      "9V": {
+        "rating": 1329.3,
+        "points": 0,
+        "direct": 19.5,
+        "top12": 68.7,
+        "qf": 41.2,
+        "sf": 15.5,
+        "final": 5.6,
+        "win": 2
+      },
+      "9D": {
+        "rating": 1329.3,
+        "points": 0,
+        "direct": 12,
+        "top12": 58.9,
+        "qf": 33.2,
+        "sf": 12.6,
+        "final": 4.7,
+        "win": 1.7
+      },
+      "11D II": {
+        "rating": 1322.8,
+        "points": 0,
+        "direct": 9.3,
+        "top12": 51.3,
+        "qf": 28.3,
+        "sf": 10.6,
+        "final": 3.9,
+        "win": 1.5
+      },
+      "10B": {
+        "rating": 1251.1,
+        "points": 0,
+        "direct": 7.5,
+        "top12": 45.6,
+        "qf": 21.6,
+        "sf": 6.1,
+        "final": 1.7,
+        "win": 0.5
+      },
+      "10GE": {
+        "rating": 1251.1,
+        "points": 0,
+        "direct": 6.7,
+        "top12": 41.5,
+        "qf": 19.8,
+        "sf": 5.9,
+        "final": 1.7,
+        "win": 0.5
+      },
+      "10AV": {
+        "rating": 1222.5,
+        "points": 0,
+        "direct": 5.5,
+        "top12": 45.5,
+        "qf": 17.6,
+        "sf": 3.3,
+        "final": 0.5,
+        "win": 0.1
+      }
+    }
+  },
+  {
+    "matchesPlayed": 6,
+    "label": "Round 1 (6/9)",
+    "savedAt": "2026-12-03T20:51:42.761Z",
+    "numSims": 500000,
+    "teams": {
+      "12G": {
+        "rating": 1624.9,
+        "points": 3,
+        "direct": 64.6,
+        "top12": 99.4,
+        "qf": 92.9,
+        "sf": 73.4,
+        "final": 52.7,
+        "win": 33.3
+      },
+      "12A": {
+        "rating": 1609.1,
+        "points": 3,
+        "direct": 60.2,
+        "top12": 99.2,
+        "qf": 91.6,
+        "sf": 70.1,
+        "final": 47.9,
+        "win": 28.8
+      },
+      "11B": {
+        "rating": 1506.2,
+        "points": 3,
+        "direct": 74.2,
+        "top12": 99.3,
+        "qf": 91.3,
+        "sf": 57.7,
+        "final": 28.5,
+        "win": 11.9
+      },
+      "11A": {
+        "rating": 1344,
+        "points": 0,
+        "direct": 1.6,
+        "top12": 47.9,
+        "qf": 21.9,
+        "sf": 6,
+        "final": 1.5,
+        "win": 0.4
+      },
+      "9AGD": {
+        "rating": 1391,
+        "points": 0,
+        "direct": 19.3,
+        "top12": 77.1,
+        "qf": 49.5,
+        "sf": 21.3,
+        "final": 8.3,
+        "win": 3.2
+      },
+      "12V": {
+        "rating": 1378.7,
+        "points": 0,
+        "direct": 17.3,
+        "top12": 80,
+        "qf": 48.9,
+        "sf": 17.5,
+        "final": 5.3,
+        "win": 1.6
+      },
+      "11D": {
+        "rating": 1463.5,
+        "points": 3,
+        "direct": 52.2,
+        "top12": 97.8,
+        "qf": 81,
+        "sf": 43.4,
+        "final": 17.7,
+        "win": 6.5
+      },
+      "12G II": {
+        "rating": 1402,
+        "points": 0,
+        "direct": 19.2,
+        "top12": 80.2,
+        "qf": 52.1,
+        "sf": 22.6,
+        "final": 9.2,
+        "win": 3.7
+      },
+      "12B": {
+        "rating": 1237.5,
+        "points": 0,
+        "direct": 0.3,
+        "top12": 26.8,
+        "qf": 8.4,
+        "sf": 1.2,
+        "final": 0.2,
+        "win": 0
+      },
+      "12DE": {
+        "rating": 1272.6,
+        "points": 0,
+        "direct": 7,
+        "top12": 53.7,
+        "qf": 25.2,
+        "sf": 6.8,
+        "final": 1.8,
+        "win": 0.5
+      },
+      "11V": {
+        "rating": 1457.7,
+        "points": 3,
+        "direct": 35.5,
+        "top12": 94.5,
+        "qf": 71.2,
+        "sf": 35.9,
+        "final": 16.3,
+        "win": 7
+      },
+      "8ALL": {
+        "rating": 1214.9,
+        "points": 0,
+        "direct": 0.1,
+        "top12": 11.6,
+        "qf": 3.9,
+        "sf": 0.8,
+        "final": 0.2,
+        "win": 0
+      },
+      "9V": {
+        "rating": 1279.2,
+        "points": 0,
+        "direct": 2.2,
+        "top12": 58.2,
+        "qf": 23.6,
+        "sf": 5.6,
+        "final": 1.4,
+        "win": 0.4
+      },
+      "9D": {
+        "rating": 1299.5,
+        "points": 0,
+        "direct": 1.4,
+        "top12": 41.7,
+        "qf": 18.3,
+        "sf": 4.9,
+        "final": 1.3,
+        "win": 0.4
+      },
+      "11D II": {
+        "rating": 1296.9,
+        "points": 0,
+        "direct": 1.4,
+        "top12": 40.5,
+        "qf": 17.4,
+        "sf": 4.7,
+        "final": 1.3,
+        "win": 0.4
+      },
+      "10B": {
+        "rating": 1251.1,
+        "points": 0,
+        "direct": 5.7,
+        "top12": 52.9,
+        "qf": 22.5,
+        "sf": 5.5,
+        "final": 1.4,
+        "win": 0.4
+      },
+      "10GE": {
+        "rating": 1251.1,
+        "points": 0,
+        "direct": 4.5,
+        "top12": 45.2,
+        "qf": 19.5,
+        "sf": 4.9,
+        "final": 1.2,
+        "win": 0.3
+      },
+      "10AV": {
+        "rating": 1330,
+        "points": 3,
+        "direct": 33.3,
+        "top12": 94.1,
+        "qf": 60.9,
+        "sf": 17.7,
+        "final": 3.8,
+        "win": 0.9
+      }
+    }
+  }
+]
