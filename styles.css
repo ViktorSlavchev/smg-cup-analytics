@@ -192,6 +192,42 @@ tbody tr:hover {
 	font-weight: 600;
 }
 
+/* Sortable column headers (see sortableTables.js) */
+th[data-sortable] {
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+
+th[data-sortable]:hover,
+th[data-sortable]:focus-visible {
+	background: rgba(255, 255, 255, 0.12);
+	outline: none;
+}
+
+th[data-sortable]::after {
+	content: '↕';
+	margin-left: 0.35em;
+	opacity: 0.35;
+	font-size: 0.85em;
+}
+
+th[aria-sort='ascending']::after {
+	content: '▲';
+	opacity: 1;
+}
+
+th[aria-sort='descending']::after {
+	content: '▼';
+	opacity: 1;
+}
+
+/* Zone separator lines only make sense in the original order */
+table.is-sorted .row-sep-qual td,
+table.is-sorted .row-sep-elim td {
+	border-bottom: 1px solid #243040 !important;
+}
+
 /* Standings separator lines */
 .row-sep-qual td {
 	border-bottom: 1px solid #22c55ea1 !important;
