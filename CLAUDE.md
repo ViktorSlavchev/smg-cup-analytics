@@ -63,7 +63,7 @@ A full run takes about 3½ minutes, mostly in the scenario search (the 500k simu
 - **Rating uncertainty:** each simulated run gives every team a rating of `rating + N(0, sd)`, where sd is 60 (or 100 if `guessedRating`) divided by √(1 + played/4).
 - **Ratings stay fixed within a simulated run**: simulated matches don't update them.
 - **Scenario search:** tries all 5^N result combinations for the current round's open matches. It's skipped when more than `SCENARIO_MAX_OPEN_MATCHES` (5) are open.
-- **Draw rules unconfirmed:** it's still not confirmed whether a league match can end level for 1 point. `DRAW_FACTOR` assumes draws can happen but are rare. Revisit `DRAW_FACTOR` as more results come in.
+- **Draws:** league matches can end level for 1 point (the user confirmed); they're just rare. Revisit `DRAW_FACTOR` as more results come in.
 - **Not backtested yet:** K, pulling ratings back toward the average, and the rating uncertainty. This season so far averages 12.7 goals a match against the model's 8.52 (only 6 matches).
 - **Inconsistency:** the scenario search (`generateScenariosAllTeams`, `evaluateScenario`) updates ratings inside its simulated seasons, unlike `runSimulations`.
 
@@ -89,7 +89,7 @@ A full run takes about 3½ minutes, mostly in the scenario search (the 500k simu
 
 ## Open items / ideas
 
-- Ask whether league draws really exist (1 point?). If they never happen, set `DRAW_FACTOR` to 0 and refit the power.
+- **League draws do exist (1 point)**, the user confirmed. They think draws and close games are rare because the losing team goes all in and concedes more. In the 40 results, margins 0/1/2/3/4/5+ were 1/8/3/9/4/15, against 0.9/10.0/6.5/5.5/4.5/12.6 for the current model. Close games are rarer than modelled, mostly the two-goal ones, but that's not significant yet. The user chose to keep the model as is (December 2026). Recheck this table as results come in, and consider an "all-in" rule (close games pushed to wider margins) if the gap holds.
 - Backtest K, pulling ratings back to the average, and the rating uncertainty. Score spread (negative binomial) and draw rate (`DRAW_FACTOR`) are done.
 - Entering real knockout results isn't supported yet. Once the knockouts start, `data.js` needs a way to record them and the simulation must respect them.
 - Possible small additions: most likely score on each match card; a "what 11B needs" section.
