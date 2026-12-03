@@ -11,6 +11,8 @@ const CONFIG = {
 	SHOW_SIMULATION_RESULTS: true, // Probabilities, pots, position matrix (console)
 	RUN_SCENARIOS: true, // Best-case scenarios for the current week (slow with many open matches)
 	GENERATE_HTML: true, // Write tournament-results.html (requires RUN_SIMULATIONS)
+	RUN_KNOCKOUT: true, // Also simulate playoffs + knockout → chances to reach each round and win the cup
+	SAVE_HISTORY: true, // Save this run's odds to history.json (for the "odds over time" chart)
 
 	// ===== Match Simulation Parameters =====
 	// Average total goals in a match (both teams combined)

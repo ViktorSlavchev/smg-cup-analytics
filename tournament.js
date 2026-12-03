@@ -1,6 +1,6 @@
 // ===================================
 // TOURNAMENT SIMULATION SYSTEM
-// 16 teams, 4 pots, group stage format
+// League phase + playoffs + knockout (settings in config.js)
 // ===================================
 
 const fs = require('fs');
@@ -9,7 +9,9 @@ const { TEAMS, FIXTURES } = require('./data');
 const { Tournament } = require('./simulation');
 const { generateHTMLReport } = require('./exportHTML');
 const { validateOrExit } = require('./validateData');
+const { buildSnapshot, saveSnapshot, loadHistory } = require('./history');
 const {
+	displayCupOdds,
 	displayPlayedMatches,
 	displayCurrentStandings,
 	displayScheduleDifficulty,
@@ -47,6 +49,11 @@ function main() {
 
 	const results = tournament.runSimulations(CONFIG.NUM_SIMULATIONS);
 	if (CONFIG.SHOW_SIMULATION_RESULTS) displaySimulationResults(tournament, results);
+	if (CONFIG.SHOW_SIMULATION_RESULTS) displayCupOdds(tournament, results);
+
+	// Odds history (one entry per number of matches played)
+	const history = CONFIG.SAVE_HISTORY ? saveSnapshot(buildSnapshot(tournament, results)) : loadHistory();
+	if (CONFIG.SAVE_HISTORY) console.log(`\n🗂️  Odds saved to history.json (${history.length} snapshot(s))`);
 
 	// Best scenarios for all teams, computed once (shared by console output and HTML)
 	const allTeamScenarios = CONFIG.RUN_SCENARIOS ? tournament.generateScenariosAllTeams() : {};
@@ -58,7 +65,7 @@ function main() {
 	if (CONFIG.GENERATE_HTML) {
 		console.log('\n' + '='.repeat(100));
 		console.log('📄 Generating HTML report...');
-		const html = generateHTMLReport(tournament, results, allTeamScenarios);
+		const html = generateHTMLReport(tournament, results, allTeamScenarios, history);
 		const outputPath = __dirname + '/tournament-results.html';
 		fs.writeFileSync(outputPath, html);
 		console.log(`✅ HTML report saved to: ${outputPath}`);

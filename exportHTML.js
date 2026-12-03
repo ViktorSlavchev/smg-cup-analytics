@@ -3,6 +3,8 @@
 // Generates beautiful HTML reports
 // ===================================
 
+const fs = require('fs');
+const path = require('path');
 const CONFIG = require('./config');
 
 // Playoff pairings (0-indexed positions): best playoff spot vs worst, and so on.
@@ -15,65 +17,39 @@ function getPlayoffMatchups() {
 	return m;
 }
 
-function generatePlayoffOpponentsHTML(probabilities, positionCounts, numSims) {
-	// Playoff bracket positions and their opponents (0-indexed)
-	const playoffMatchups = getPlayoffMatchups();
+// Exact playoff opponents, counted from the simulated tables.
+// overall: % of all runs in which the two meet; given: % of the team's playoff runs.
+function topPlayoffOpponents(results, teamName, limit = 3) {
+	const counts = (results.playoffOpponentCounts || {})[teamName] || {};
+	const playoffRuns = results.playoffCounts[teamName] || 0;
+	return Object.entries(counts)
+		.map(([name, c]) => ({
+			name,
+			overall: (c / results.numSims) * 100,
+			given: playoffRuns ? (c / playoffRuns) * 100 : 0,
+		}))
+		.sort((a, b) => b.overall - a.overall)
+		.slice(0, limit);
+}
 
-	// Calculate opponent probabilities for each team
-	const teamsWithOpponents = [];
+function generatePlayoffOpponentsHTML(probabilities, results) {
+	const rows = [...probabilities]
+		.filter((t) => t.playoffProb >= 1)
+		.sort((a, b) => b.playoffProb - a.playoffProb)
+		.map((t) => ({ team: t.name, playoffProb: t.playoffProb, opponents: topPlayoffOpponents(results, t.name, 2) }))
+		.filter((r) => r.opponents.length > 0);
+	if (rows.length === 0) return '';
 
-	probabilities.forEach((team) => {
-		// Only show teams with meaningful playoff chances (>1%)
-		if (team.playoffProb < 1.0) return;
+	const pairs = Object.entries(getPlayoffMatchups())
+		.filter(([a, b]) => +a < b)
+		.map(([a, b]) => `<strong>${+a + 1} vs ${b + 1}</strong>`)
+		.join(', ');
+	const opp = (o) => (o ? `<strong>${o.name}</strong> <span style="color:var(--gray-600);">${o.given.toFixed(1)}%</span>` : '-');
 
-		const opponentProbs = {};
-
-		for (let myPos = DIRECT_CUTOFF; myPos < PLAYOFF_CUTOFF; myPos++) {
-			// positions 5-12 (0-indexed: 4-11)
-			const myPosProb = positionCounts[team.name][myPos];
-			if (myPosProb === 0) continue;
-
-			const opponentPos = playoffMatchups[myPos];
-
-			// For this team finishing in myPos, calculate probability of each opponent finishing in opponentPos
-			probabilities.forEach((opponent) => {
-				if (opponent.name === team.name) return;
-
-				const opponentPosProb = positionCounts[opponent.name][opponentPos];
-				if (opponentPosProb === 0) return;
-
-				// Joint probability (simplified - assumes independence)
-				const jointProb = myPosProb * opponentPosProb;
-
-				if (!opponentProbs[opponent.name]) {
-					opponentProbs[opponent.name] = 0;
-				}
-				opponentProbs[opponent.name] += jointProb;
-			});
-		}
-
-		// Sort opponents by probability
-		const sortedOpponents = Object.entries(opponentProbs)
-			.map(([name, count]) => ({ name, prob: (count / numSims / numSims) * 100 }))
-			.sort((a, b) => b.prob - a.prob);
-
-		if (sortedOpponents.length > 0) {
-			teamsWithOpponents.push({
-				team: team.name,
-				playoffProb: team.playoffProb,
-				opponents: sortedOpponents.slice(0, 2), // Top 2 most likely opponents
-			});
-		}
-	});
-
-	if (teamsWithOpponents.length === 0) {
-		return '';
-	}
-
-	let html = `
+	return `
 		<div class="section">
 			<h2>🤝 Most Likely Playoff Opponents</h2>
-			<p style="margin-bottom: 1rem; color: var(--gray-600);">Playoff matchups: <strong>5th vs 12th</strong>, <strong>6th vs 11th</strong>, <strong>7th vs 10th</strong>, <strong>8th vs 9th</strong></p>
+			<p style="margin-bottom: 1rem; color: var(--gray-600);">Playoff matchups: ${pairs}. Percentages are the chance of facing that opponent <em>if</em> the team ends up in the playoffs, counted from the simulated tables.</p>
 			<div class="table-container">
 				<table>
 					<thead>
@@ -81,35 +57,75 @@ function generatePlayoffOpponentsHTML(probabilities, positionCounts, numSims) {
 							<th>Team</th>
 							<th class="text-center">Playoff %</th>
 							<th class="text-center">Most Likely Opponent</th>
-							<th class="text-center">Probability</th>
-							<th class="text-center">Alt Opponent</th>
-							<th class="text-center">Probability</th>
+							<th class="text-center">2nd Most Likely</th>
 						</tr>
 					</thead>
-					<tbody>`;
-
-	teamsWithOpponents.forEach((item) => {
-		const opponent1 = item.opponents[0];
-		const opponent2 = item.opponents[1];
-
-		html += `
+					<tbody>
+						${rows
+							.map(
+								(r) => `
 						<tr>
-							<td><strong>${item.team}</strong></td>
-							<td class="text-center" style="font-weight:600;color:var(--gray-700);">${item.playoffProb.toFixed(2)}%</td>
-							<td class="text-center"><strong>${opponent1.name}</strong></td>
-							<td class="text-center" style="color:var(--primary);font-weight:600;">${opponent1.prob.toFixed(2)}%</td>
-							<td class="text-center">${opponent2 ? '<strong>' + opponent2.name + '</strong>' : '-'}</td>
-							<td class="text-center" style="color:var(--gray-600);font-weight:600;">${opponent2 ? opponent2.prob.toFixed(2) + '%' : '-'}</td>
-						</tr>`;
-	});
-
-	html += `
+							<td><strong>${r.team}</strong></td>
+							<td class="text-center">${r.playoffProb.toFixed(1)}%</td>
+							<td class="text-center">${opp(r.opponents[0])}</td>
+							<td class="text-center">${opp(r.opponents[1])}</td>
+						</tr>`,
+							)
+							.join('')}
 					</tbody>
 				</table>
 			</div>
 		</div>`;
+}
 
-	return html;
+function generateCupOddsHTML(tournament, results) {
+	if (!results.knockoutCounts) return '';
+	const { knockoutCounts, numSims } = results;
+	const rows = tournament.teams
+		.map((t) => ({ name: t.name, ...knockoutCounts[t.name] }))
+		.sort((a, b) => b.win - a.win || b.final - a.final || b.qf - a.qf);
+	const maxWin = Math.max(...rows.map((r) => r.win), 1);
+	const pct = (c) => ((c / numSims) * 100).toFixed(1) + '%';
+
+	return `
+		<div class="section">
+			<h2>🏆 Cup Odds</h2>
+			<p style="margin-bottom: 1rem; color: var(--gray-600);">Every simulated season continues into the knockout phase: one-match playoffs (5v12, 6v11, 7v10, 8v9), two-legged quarter-finals (1st v 8/9 winner, 2nd v 7/10, 3rd v 6/11, 4th v 5/12) and semi-finals, then the final. Level results go to penalties, treated as a coin flip.</p>
+			<div class="table-container">
+				<table>
+					<thead>
+						<tr>
+							<th>Team</th>
+							<th class="text-center">Reach QF</th>
+							<th class="text-center">Reach SF</th>
+							<th class="text-center">Reach Final</th>
+							<th style="min-width: 220px;">Win Cup</th>
+						</tr>
+					</thead>
+					<tbody>
+						${rows
+							.map(
+								(r) => `
+						<tr>
+							<td><strong>${r.name}</strong></td>
+							<td class="text-center">${pct(r.qf)}</td>
+							<td class="text-center">${pct(r.sf)}</td>
+							<td class="text-center">${pct(r.final)}</td>
+							<td>
+								<div style="display:flex;align-items:center;gap:8px;">
+									<div style="flex:1;height:10px;background:var(--gray-100);border-radius:4px;overflow:hidden;">
+										<div style="width:${((r.win / maxWin) * 100).toFixed(1)}%;height:100%;background:#338ced;border-radius:0 4px 4px 0;"></div>
+									</div>
+									<strong style="min-width:48px;text-align:right;">${pct(r.win)}</strong>
+								</div>
+							</td>
+						</tr>`,
+							)
+							.join('')}
+					</tbody>
+				</table>
+			</div>
+		</div>`;
 }
 
 function generateScheduleDifficultyHTML(tournament) {
@@ -162,7 +178,62 @@ function generateScheduleDifficultyHTML(tournament) {
 		</div>`;
 }
 
-function generateHTMLReport(tournament, results, allTeamScenarios = null) {
+// Line chart of how the odds changed over the season (data from history.json).
+// The drawing code lives in historyChart.js and is inlined here.
+function generateHistoryHTML(history, tournament, results) {
+	if (!history || history.length === 0) return '';
+	const ko = results.knockoutCounts;
+	const contenders = [...tournament.teams]
+		.sort((a, b) => (ko ? ko[b.name].win - ko[a.name].win : results.qualificationCounts[b.name] - results.qualificationCounts[a.name]))
+		.map((t) => t.name);
+	const defaults = [CONFIG.FAVORITE_TEAM, ...contenders].filter((n, i, arr) => n && tournament.teamMap[n] && arr.indexOf(n) === i).slice(0, 3);
+	const json = JSON.stringify({ history, defaults }).replace(/</g, '\\u003c');
+	const script = fs.readFileSync(path.join(__dirname, 'historyChart.js'), 'utf8');
+
+	return `
+		<div class="section viz-root" id="odds-history">
+			<style>
+				.viz-root { --hist-context: #3a4d63; }
+				.hist-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 0.75rem; color: var(--gray-700); }
+				.hist-controls select { background: var(--gray-100); color: var(--gray-900); border: 1px solid var(--gray-300); border-radius: 6px; padding: 6px 10px; font: inherit; }
+				.hist-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.75rem; }
+				.hist-chip { background: var(--gray-100); color: var(--gray-700); border: 2px solid var(--gray-300); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 0.8125rem; cursor: pointer; }
+				.hist-chip[aria-pressed='true'] { color: var(--gray-900); font-weight: 600; background: var(--gray-200); }
+				.hist-chip:focus-visible { outline: 2px solid var(--gray-800); outline-offset: 2px; }
+				.hist-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 0.5rem; font-size: 0.8125rem; color: var(--gray-700); }
+				.hist-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+				.hist-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+				#hist-chart { position: relative; width: 100%; }
+				#hist-svg { display: block; }
+				.hist-grid { stroke: var(--gray-200); stroke-width: 1; }
+				.hist-axis { fill: var(--gray-600); font-size: 11px; }
+				.hist-context-line { fill: none; stroke: var(--hist-context); stroke-width: 1.5; }
+				.hist-context-dot { fill: var(--hist-context); }
+				.hist-marker { stroke: var(--gray-50); stroke-width: 2; }
+				.hist-end-label { fill: var(--gray-800); font-size: 12px; font-weight: 600; }
+				.hist-cross { stroke: var(--gray-500); stroke-width: 1; }
+				#hist-tip { display: none; position: absolute; pointer-events: none; background: var(--gray-100); border: 1px solid var(--gray-300); border-radius: 8px; padding: 8px 10px; font-size: 0.8125rem; color: var(--gray-800); min-width: 150px; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
+				.hist-tip-head { font-weight: 700; margin-bottom: 4px; color: var(--gray-900); }
+				.hist-tip-row { display: flex; align-items: center; gap: 6px; }
+				.hist-tip-note { margin-top: 4px; color: var(--gray-600); font-size: 0.75rem; }
+				#odds-history details { margin-top: 1rem; }
+				#odds-history summary { cursor: pointer; color: var(--gray-700); }
+			</style>
+			<h2>📉 How the Odds Changed</h2>
+			<p style="margin-bottom: 1rem; color: var(--gray-600);">One point per run of the simulator, labelled by how many matches had been played. Click teams to highlight up to three; hover the chart for exact values.</p>
+			<div class="hist-controls">
+				<label>Show <select id="hist-metric"></select></label>
+			</div>
+			<div class="hist-chips" id="hist-teams" aria-label="Highlight teams"></div>
+			<div class="hist-legend" id="hist-legend"></div>
+			<div id="hist-chart"><svg id="hist-svg" role="img" aria-label="Line chart of each team's odds over the season"></svg><div id="hist-tip" role="tooltip"></div></div>
+			<details><summary>Table view</summary><div class="table-container" id="hist-table"></div></details>
+			<script type="application/json" id="hist-data">${json}</script>
+			<script>${script}</script>
+		</div>`;
+}
+
+function generateHTMLReport(tournament, results, allTeamScenarios = null, history = []) {
 	const { qualificationCounts, playoffCounts, eliminationCounts, positionCounts, pointsToOutcome, pointsCounts, numSims } = results;
 
 	// Calculate probabilities
@@ -550,8 +621,12 @@ function generateHTMLReport(tournament, results, allTeamScenarios = null) {
 		<p style="margin-top:1rem;color:var(--gray-600);font-size:0.875rem;"><strong style="color:var(--gray-700);">Avg Pts</strong> and <strong style="color:var(--gray-700);">Avg Pos</strong> are the mean points total and finishing position averaged across all simulations. <strong style="color:var(--gray-700);">Mode Pts</strong> and <strong style="color:var(--gray-700);">Mode Pos</strong> are the single most frequently occurring final points total and position observed across all simulations.</p>
 		</div>
 
+		${generateCupOddsHTML(tournament, results)}
+
+		${generateHistoryHTML(history, tournament, results)}
+
 		<!-- Playoff Opponents -->
-		${'' /* generatePlayoffOpponentsHTML(probabilities, positionCounts, numSims) */}
+		${generatePlayoffOpponentsHTML(probabilities, results)}
 
 		<!-- Position Probability Matrix -->
 		<div class="section">
