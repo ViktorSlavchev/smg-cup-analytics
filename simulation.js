@@ -4,6 +4,7 @@
 // ===================================
 
 const CONFIG = require('./config');
+const { rankTeams } = require('./standings');
 
 // =========================
 // UTILITY FUNCTIONS
@@ -13,12 +14,19 @@ function clamp(x, lo, hi) {
 	return Math.max(lo, Math.min(hi, x));
 }
 
-function poissonProbs(lambda, maxGoals = CONFIG.MAX_GOALS_FOR_SIMULATION) {
+// Probability of scoring 0..maxGoals goals when `lambda` are expected (the last entry
+// holds the rest of the tail). Negative binomial with size r = CONFIG.GOAL_DISPERSION:
+// mean lambda, variance lambda + lambda²/r, so scores spread more than Poisson.
+// r = Infinity gives plain Poisson.
+function goalProbs(lambda, maxGoals = CONFIG.MAX_GOALS_FOR_SIMULATION) {
+	const r = CONFIG.GOAL_DISPERSION;
 	const probs = new Array(maxGoals + 1).fill(0);
-	probs[0] = Math.exp(-lambda);
+	const poisson = !Number.isFinite(r);
+	const q = poisson ? 0 : lambda / (r + lambda);
+	probs[0] = poisson ? Math.exp(-lambda) : Math.pow(r / (r + lambda), r);
 	let sum = probs[0];
 	for (let k = 1; k < maxGoals; k++) {
-		probs[k] = probs[k - 1] * (lambda / k);
+		probs[k] = poisson ? probs[k - 1] * (lambda / k) : probs[k - 1] * ((k - 1 + r) / k) * q;
 		sum += probs[k];
 	}
 	probs[maxGoals] = Math.max(0, 1 - sum);
@@ -127,8 +135,8 @@ class RatingSystem {
 	// "Big" wins are wins by 3 or more goals.
 	outcomeProbabilities(ratingA, ratingB) {
 		const { lambdaA, lambdaB } = this.expectedGoals(ratingA, ratingB);
-		const probsA = poissonProbs(lambdaA, CONFIG.MAX_GOALS_FOR_SIMULATION);
-		const probsB = poissonProbs(lambdaB, CONFIG.MAX_GOALS_FOR_SIMULATION);
+		const probsA = goalProbs(lambdaA);
+		const probsB = goalProbs(lambdaB);
 		const out = { home_big: 0, home: 0, draw: 0, away: 0, away_big: 0 };
 		for (let i = 0; i < probsA.length; i++) {
 			for (let j = 0; j < probsB.length; j++) {
@@ -141,17 +149,31 @@ class RatingSystem {
 				else out.away_big += p;
 			}
 		}
+		// Draws that DRAW_FACTOR removes become one-goal wins (see simulateMatch)
+		const broken = out.draw * (1 - CONFIG.DRAW_FACTOR);
+		const shareA = lambdaA / (lambdaA + lambdaB);
+		out.draw -= broken;
+		out.home += broken * shareA;
+		out.away += broken * (1 - shareA);
 		return out;
 	}
 
 	simulateMatch(teamA, teamB) {
 		const { lambdaA, lambdaB } = this.expectedGoals(teamA.rating, teamB.rating);
 
-		const probsA = poissonProbs(lambdaA, CONFIG.MAX_GOALS_FOR_SIMULATION);
-		const probsB = poissonProbs(lambdaB, CONFIG.MAX_GOALS_FOR_SIMULATION);
+		const probsA = goalProbs(lambdaA);
+		const probsB = goalProbs(lambdaB);
 
-		const goalsA = sampleFromProbs(probsA);
-		const goalsB = sampleFromProbs(probsB);
+		let goalsA = sampleFromProbs(probsA);
+		let goalsB = sampleFromProbs(probsB);
+
+		// Real draws are rare, so only DRAW_FACTOR of simulated draws stand. The rest get one
+		// more goal, like a golden goal: each side's chance of scoring it is its share of the
+		// expected goals.
+		if (goalsA === goalsB && Math.random() >= CONFIG.DRAW_FACTOR) {
+			if (Math.random() < lambdaA / (lambdaA + lambdaB)) goalsA++;
+			else goalsB++;
+		}
 
 		return { goalsA, goalsB };
 	}
@@ -199,6 +221,8 @@ class Tournament {
 
 	processPlayedMatches() {
 		this.matchHistory = [];
+		// Played fixtures only, [home, away, hg, ag]: the head-to-head record for tiebreaks
+		this.playedFixtures = this.fixtures.filter((f) => f[2] !== null && f[3] !== null);
 		this.fixtures.forEach((fixture) => {
 			const [homeTeamName, awayTeamName, homeGoals, awayGoals] = fixture;
 
@@ -304,12 +328,19 @@ class Tournament {
 		return this.fixtures.slice(currentWeekStart, currentWeekEnd).filter((fixture) => fixture[2] === null || fixture[3] === null);
 	}
 
+	// Current league table
+	getStandings() {
+		return rankTeams(this.teams, this.playedFixtures);
+	}
+
+	// Plays out the open fixtures once and returns the final table (sorted)
 	simulateRemainingMatches() {
 		const simTeams = this.makeSimTeams();
 		const simTeamMap = {};
 		simTeams.forEach((t) => {
 			simTeamMap[t.name] = t;
 		});
+		const matches = [...this.playedFixtures];
 
 		this.fixtures.forEach((fixture) => {
 			const [homeTeamName, awayTeamName, homeGoals, awayGoals] = fixture;
@@ -322,10 +353,11 @@ class Tournament {
 
 				this.updateTeamStats(homeTeam, result.goalsA, result.goalsB);
 				this.updateTeamStats(awayTeam, result.goalsB, result.goalsA);
+				matches.push([homeTeamName, awayTeamName, result.goalsA, result.goalsB]);
 			}
 		});
 
-		return simTeams;
+		return rankTeams(simTeams, matches);
 	}
 
 	// ----- Knockout phase -----
@@ -408,15 +440,6 @@ class Tournament {
 		for (let i = 0; i < numSims; i++) {
 			const finalStandings = this.simulateRemainingMatches();
 
-			finalStandings.sort((a, b) => {
-				if (b.points !== a.points) return b.points - a.points;
-				const gdA = a.goalsFor - a.goalsAgainst;
-				const gdB = b.goalsFor - b.goalsAgainst;
-				if (gdB !== gdA) return gdB - gdA;
-				if (b.goalsFor !== a.goalsFor) return b.goalsFor - a.goalsFor;
-				return b.rating - a.rating;
-			});
-
 			finalStandings.forEach((team, position) => {
 				positionCounts[team.name][position]++;
 				pointsCounts[team.name][team.points]++;
@@ -469,16 +492,7 @@ class Tournament {
 	}
 
 	getCurrentPosition(teamName) {
-		const standings = [...this.teams].sort((a, b) => {
-			if (b.points !== a.points) return b.points - a.points;
-			const gdA = a.goalsFor - a.goalsAgainst;
-			const gdB = b.goalsFor - b.goalsAgainst;
-			if (gdB !== gdA) return gdB - gdA;
-			if (b.goalsFor !== a.goalsFor) return b.goalsFor - a.goalsFor;
-			return b.rating - a.rating;
-		});
-
-		return standings.findIndex((t) => t.name === teamName) + 1;
+		return this.getStandings().findIndex((t) => t.name === teamName) + 1;
 	}
 
 	calculateMatchProbability(homeTeam, awayTeam, outcome) {
@@ -692,6 +706,7 @@ class Tournament {
 				simTeams.forEach((t) => {
 					simTeamMap[t.name] = t;
 				});
+				const matches = [...this.playedFixtures];
 
 				// Apply all scenario outcomes
 				comboResults.forEach((result) => {
@@ -703,6 +718,7 @@ class Tournament {
 					awayTeam.rating = update.newRatingB;
 					this.updateTeamStats(homeTeam, scores.home, scores.away);
 					this.updateTeamStats(awayTeam, scores.away, scores.home);
+					matches.push([result.home, result.away, scores.home, scores.away]);
 				});
 
 				// Randomly simulate remaining beyond-current-week fixtures
@@ -715,19 +731,11 @@ class Tournament {
 					awayTeam.rating = update.newRatingB;
 					this.updateTeamStats(homeTeam, simResult.goalsA, simResult.goalsB);
 					this.updateTeamStats(awayTeam, simResult.goalsB, simResult.goalsA);
+					matches.push([fixture[0], fixture[1], simResult.goalsA, simResult.goalsB]);
 				});
 
-				// Sort final standings and record stats — only for teams where this combo is valid
-				simTeams.sort((a, b) => {
-					if (b.points !== a.points) return b.points - a.points;
-					const gdA = a.goalsFor - a.goalsAgainst;
-					const gdB = b.goalsFor - b.goalsAgainst;
-					if (gdB !== gdA) return gdB - gdA;
-					if (b.goalsFor !== a.goalsFor) return b.goalsFor - a.goalsFor;
-					return b.rating - a.rating;
-				});
-
-				simTeams.forEach((team, pos) => {
+				// Final standings; record stats only for teams where this combo is valid
+				rankTeams(simTeams, matches).forEach((team, pos) => {
 					if (!teamValidForCombo[team.name]) return;
 					const stats = teamScenarioMaps[team.name][teamKeys[team.name]];
 					stats.totalPos += pos + 1;
@@ -797,6 +805,7 @@ class Tournament {
 			simTeams.forEach((t) => {
 				simTeamMap[t.name] = t;
 			});
+			const matches = [...this.playedFixtures];
 
 			results.forEach((result) => {
 				const homeTeam = simTeamMap[result.home];
@@ -809,6 +818,7 @@ class Tournament {
 
 				this.updateTeamStats(homeTeam, scores.home, scores.away);
 				this.updateTeamStats(awayTeam, scores.away, scores.home);
+				matches.push([result.home, result.away, scores.home, scores.away]);
 			});
 
 			const remainingFixtures = this.getRemainingFixtures();
@@ -831,19 +841,11 @@ class Tournament {
 
 					this.updateTeamStats(homeTeam, result.goalsA, result.goalsB);
 					this.updateTeamStats(awayTeam, result.goalsB, result.goalsA);
+					matches.push([fixture[0], fixture[1], result.goalsA, result.goalsB]);
 				}
 			});
 
-			simTeams.sort((a, b) => {
-				if (b.points !== a.points) return b.points - a.points;
-				const gdA = a.goalsFor - a.goalsAgainst;
-				const gdB = b.goalsFor - b.goalsAgainst;
-				if (gdB !== gdA) return gdB - gdA;
-				if (b.goalsFor !== a.goalsFor) return b.goalsFor - a.goalsFor;
-				return b.rating - a.rating;
-			});
-
-			const position = simTeams.findIndex((t) => t.name === favoriteTeam) + 1;
+			const position = rankTeams(simTeams, matches).findIndex((t) => t.name === favoriteTeam) + 1;
 			const favTeam = simTeams.find((t) => t.name === favoriteTeam);
 
 			totalPosition += position;
