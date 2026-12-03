@@ -123,6 +123,27 @@ class RatingSystem {
 		};
 	}
 
+	// Exact result probabilities from the same goal model the simulation uses.
+	// "Big" wins are wins by 3 or more goals.
+	outcomeProbabilities(ratingA, ratingB) {
+		const { lambdaA, lambdaB } = this.expectedGoals(ratingA, ratingB);
+		const probsA = poissonProbs(lambdaA, CONFIG.MAX_GOALS_FOR_SIMULATION);
+		const probsB = poissonProbs(lambdaB, CONFIG.MAX_GOALS_FOR_SIMULATION);
+		const out = { home_big: 0, home: 0, draw: 0, away: 0, away_big: 0 };
+		for (let i = 0; i < probsA.length; i++) {
+			for (let j = 0; j < probsB.length; j++) {
+				const p = probsA[i] * probsB[j];
+				const margin = i - j;
+				if (margin >= 3) out.home_big += p;
+				else if (margin > 0) out.home += p;
+				else if (margin === 0) out.draw += p;
+				else if (margin > -3) out.away += p;
+				else out.away_big += p;
+			}
+		}
+		return out;
+	}
+
 	simulateMatch(teamA, teamB) {
 		const { lambdaA, lambdaB } = this.expectedGoals(teamA.rating, teamB.rating);
 
@@ -387,19 +408,9 @@ class Tournament {
 	}
 
 	calculateMatchProbability(homeTeam, awayTeam, outcome) {
-		const expectedHome = this.ratingSystem.expectedScore(homeTeam.rating, awayTeam.rating);
-		const expectedAway = 1 - expectedHome;
-
-		const drawProb = 0.03;
-		const homeWinProb = expectedHome * (1 - drawProb);
-		const awayWinProb = expectedAway * (1 - drawProb);
-
-		if (outcome === 'home_big') return homeWinProb * 0.3;
-		else if (outcome === 'home') return homeWinProb * 0.7;
-		else if (outcome === 'draw') return drawProb;
-		else if (outcome === 'away') return awayWinProb * 0.7;
-		else if (outcome === 'away_big') return awayWinProb * 0.3;
-		return 0;
+		// Same goal model as the simulation, so match odds and season odds agree
+		const probs = this.ratingSystem.outcomeProbabilities(homeTeam.rating, awayTeam.rating);
+		return probs[outcome] || 0;
 	}
 
 	outcomeToScore(homeTeam, awayTeam, outcome) {

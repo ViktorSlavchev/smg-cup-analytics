@@ -56,7 +56,10 @@ const CONFIG = {
 
 	// Power factor for converting rating difference to goal expectancy
 	// Higher = rating differences have bigger impact on expected goals
-	RATING_TO_GOALS_POWER: 1.5,
+	// 1.275 is fitted so the simulated win chances (counting a draw as half a win) match
+	// the Elo formula used for rating updates, to within about 1% for any rating gap.
+	// Refit it if you change AVERAGE_GOALS_PER_MATCH or RATING_TO_GOALS_SCALE.
+	RATING_TO_GOALS_POWER: 1.275, // was 1.5
 
 	// Scale for converting rating difference to goal expectancy
 	// Larger values = rating differences have smaller impact
