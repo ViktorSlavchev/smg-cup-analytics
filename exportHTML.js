@@ -682,6 +682,7 @@ function generateHTMLReport(tournament, results, allTeamScenarios = null, histor
 			<p style="font-weight: 600;">Generated on ${new Date().toLocaleString()}</p>
 		</div>
 	</div>
+	<script>${fs.readFileSync(path.join(__dirname, 'sortableTables.js'), 'utf8')}</script>
 </body>
 </html>`;
 

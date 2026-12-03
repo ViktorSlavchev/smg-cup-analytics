@@ -60,6 +60,7 @@ exportRatings.js         # Writes current ratings to CSV/JSON (no simulations)
 validateData.js          # Checks data.js for typos and mistakes before each run
 history.js               # Saves each run's odds to history.json
 historyChart.js          # Browser code for the odds-over-time chart (inlined into the report)
+sortableTables.js        # Browser code that makes every report table sortable (inlined into the report)
 backfillHistory.js       # Rebuilds earlier history entries (pre-season, end of each round)
 history.json             # Saved odds, one entry per number of matches played
 tournament-results.html  # Generated report
@@ -160,6 +161,8 @@ The source of each rating is noted next to the team in `data.js`.
 - Best/realistic scenarios for `FAVORITE_TEAM`
 
 ### HTML report (`tournament-results.html`)
+
+Every table can be sorted by any column: click a header once (largest first for numbers, A→Z for text), again to reverse, and a third time to return to the original order.
 
 - Summary cards
 - 🔮 Match predictions (1 / X / 2) grouped by round
