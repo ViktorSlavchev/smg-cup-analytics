@@ -22,16 +22,16 @@ node exportRatings.js     # current ratings → current-ratings.csv/.json (no si
 node backfillHistory.js   # add missing history.json entries (pre-season, end of each round); --force recomputes
 ```
 
-A full run takes about 20 seconds (500k simulations). Before telling the user something works, check that a run exits cleanly and that `res.txt` contains no `NaN` or `undefined`.
+A full run takes about 3½ minutes, mostly in the scenario search (the 500k simulations themselves are quick). Before telling the user something works, check that a run exits cleanly and that `res.txt` contains no `NaN` or `undefined`.
 
 ## Season 2026/27 format
 
 - **18 teams** in **3 pots of 6**. 4 rounds of 9 matches; each team plays 4.
-- **League phase:** one table, ordered by points → goal difference → goals scored → rating. The real tiebreak rules are still unconfirmed with the user (head-to-head?).
+- **League phase:** one table, ordered by the official rules: points → goal difference → head-to-head → goals scored → yellow cards. There's no card data, so rating stands in for yellow cards. Head-to-head is a mini-table of the matches between the tied teams (points, then goal difference); it only applies if they met. All ranking goes through `rankTeams` in `standings.js`, so every simulated run keeps its match scores.
 - **Places 1–4:** straight to the quarter-finals.
 - **Places 5–12:** one-match playoffs (5v12, 6v11, 7v10, 8v9).
 - **Places 13–18:** eliminated.
-- **Knockout:** two-legged quarter-finals (1st v 8/9 winner, 2nd v 7/10, 3rd v 6/11, 4th v 5/12) and semi-finals (QF1 v QF4, QF2 v QF3), then a one-match final and third-place match. The user gave the format; **the bracket pairing was assumed**. Level results go to penalties, modelled as a coin flip.
+- **Knockout:** two-legged quarter-finals (1st v 8/9 winner, 2nd v 7/10, 3rd v 6/11, 4th v 5/12) and semi-finals (QF1 v QF4, QF2 v QF3), then a one-match final and third-place match. The user confirmed this bracket. Level results go to penalties, modelled as a coin flip.
 - **Pots** were worked out from the draw structure (the only assignment that fits): R1 is pot 1 v 3 and pot 2 v 2, R2 is 1 v 2 and 3 v 3, R3 is 1 v 1 and 2 v 3, R4 is mixed.
 - **Last season** (16 teams, 4 pots) is archived in `archive/2025-26/`. Its `data.js` uses literal ratings and doesn't load `config.js`.
 
@@ -42,6 +42,7 @@ A full run takes about 20 seconds (500k simulations). Before telling the user so
 | `tournament.js` | Entry point. Each step is switched on/off by flags at the top of `config.js`. |
 | `config.js` | All settings. Switches first (`SHOW_*`, `RUN_SIMULATIONS`, `RUN_SCENARIOS`, `RUN_KNOCKOUT`, `SAVE_HISTORY`, `GENERATE_HTML`), then model parameters. |
 | `data.js` | `TEAMS` (`name`, `pot`, `initialRating`, optional `guessedRating: true`) and `FIXTURES` (`[home, away, homeGoals, awayGoals]`, `null, null` = unplayed). **Fixtures must stay in round order, 9 per round**: rounds and "current week" are worked out from the order. Comments explain each starting rating. |
+| `standings.js` | `rankTeams(teams, matches)`: the league-table order, including the head-to-head tiebreak. |
 | `simulation.js` | `RatingSystem` (Elo, expected goals, Poisson match simulation, exact outcome probabilities) and `Tournament` (replays results, `runSimulations`, `simulateKnockout`, scenario search, `getScheduleDifficulty`, `makeSimTeams` for rating uncertainty). |
 | `exportText.js` | Console output, including cup odds, exact playoff opponents and schedule difficulty. |
 | `exportHTML.js` + `styles.css` | HTML report (dark theme). Inlines `historyChart.js` and `sortableTables.js` by reading them with `fs`. |
@@ -55,12 +56,15 @@ A full run takes about 20 seconds (500k simulations). Before telling the user so
 ## The model
 
 - **Rating update:** `expected = 1/(1+10^((Rb−Ra)/400))`, `change = K × (actual − expected)`, `K = 60 × (1 + 0.4·ln(goal difference+1)) × (1 + 0.2·ln(total goals+1))`. Zero-sum.
-- **Goal model:** each side's expected goals = (`AVERAGE_GOALS_PER_MATCH` 8.52 / 2) × `RATING_TO_GOALS_POWER`^(±gap/200), clamped to 0.5–10; scores are drawn from a Poisson distribution. `RATING_TO_GOALS_POWER = 1.275` was **fitted so the simulated win chance, counting a draw as half, matches the Elo formula** (within about 1%). Refit it if `AVERAGE_GOALS_PER_MATCH` or `RATING_TO_GOALS_SCALE` changes.
+- **Goal model:** each side's expected goals = (`AVERAGE_GOALS_PER_MATCH` 8.52 / 2) × `RATING_TO_GOALS_POWER`^(±gap/200), clamped to 0.5–10. Scores are drawn from a **negative binomial** (`goalProbs` in `simulation.js`) with size `GOAL_DISPERSION` = 6: variance = mean + mean²/6, about twice Poisson's. That value is the best fit to the 40 real results of 2025/26 and 2026/27 (log-likelihood of exact scores −191 against −202 for Poisson); `Infinity` gives Poisson back. `MAX_GOALS_FOR_SIMULATION` is 40 so the longer tail isn't cut off.
+- `RATING_TO_GOALS_POWER = 1.38` was **fitted so the simulated win chance, counting a draw as half, matches the Elo formula** (within 0.5% for gaps of 0–400). The real results prefer 1.35–1.45 too. Refit it if `AVERAGE_GOALS_PER_MATCH`, `RATING_TO_GOALS_SCALE` or `GOAL_DISPERSION` changes. It was 1.275 under Poisson.
 - **Match odds:** the 1/X/2 odds and the scenario weights come from the same goal model (`outcomeProbabilities`). A "big" win means a margin of 3 or more.
 - **Rating uncertainty:** each simulated run gives every team a rating of `rating + N(0, sd)`, where sd is 60 (or 100 if `guessedRating`) divided by √(1 + played/4).
 - **Ratings stay fixed within a simulated run**: simulated matches don't update them.
 - **Scenario search:** tries all 5^N result combinations for the current round's open matches. It's skipped when more than `SCENARIO_MAX_OPEN_MATCHES` (5) are open.
-- **Known weakness:** the model gives about 12–14% draws between evenly matched teams, but real draws are rare (1 in 34 last season, 0 so far this season). Also unproven: Poisson underestimates lopsided scores (17–0, 14–7). The idea is to backtest on real results and tune K, pulling ratings back to the average, the uncertainty and the draw rate, perhaps switching to a negative binomial distribution. **Not done yet.**
+- **Known weakness, draws:** the model gives about 11% draws between evenly matched teams (13.9% under the old Poisson), but real draws are rare: 1 in 40 matches against about 4.5 expected. It's still unconfirmed with the user whether a league match can really end level for 1 point. If it can, the fix is a draw-deflation parameter: turn a share of simulated draws into one-goal wins, favouring the stronger side. 40 matches is too few to set its value with confidence.
+- **Not backtested yet:** K, pulling ratings back toward the average, and the rating uncertainty. This season so far averages 12.7 goals a match against the model's 8.52 (only 6 matches).
+- **Inconsistency:** the scenario search (`generateScenariosAllTeams`, `evaluateScenario`) updates ratings inside its simulated seasons, unlike `runSimulations`.
 
 ## How the 2026/27 starting ratings were set (user approved)
 
@@ -84,7 +88,7 @@ A full run takes about 20 seconds (500k simulations). Before telling the user so
 
 ## Open items / ideas
 
-- Confirm the real tiebreak rules and the knockout bracket pairing with the user.
-- Backtesting and calibration, plus the draw rate and score spread (see "Known weakness").
+- Ask whether league draws really exist (1 point?), then deal with the draw rate (see "Known weakness").
+- Backtest K, pulling ratings back to the average, and the rating uncertainty. The score spread is done (negative binomial).
 - Entering real knockout results isn't supported yet. Once the knockouts start, `data.js` needs a way to record them and the simulation must respect them.
 - Possible small additions: most likely score on each match card; a "what 11B needs" section.

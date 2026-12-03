@@ -22,7 +22,12 @@ const CONFIG = {
 	// Maximum goals to consider in probability distribution
 	// Higher values are more accurate but slower to compute
 	// Should be at least 2x the average to capture rare high-scoring games
-	MAX_GOALS_FOR_SIMULATION: 25,
+	MAX_GOALS_FOR_SIMULATION: 40,
+	// Goal counts follow a negative binomial: same average as Poisson, but more spread
+	// (variance = mean + mean²/GOAL_DISPERSION), so lopsided scores like 17–0 are plausible.
+	// 6 fits the 40 real results of 2025/26 and 2026/27 best (Poisson fit them much worse).
+	// Infinity = plain Poisson. Refit RATING_TO_GOALS_POWER if you change this.
+	GOAL_DISPERSION: 6,
 
 	// ===== Initial Ratings =====
 	// Each team's starting rating is set in data.js (carried over from last season).
@@ -58,10 +63,10 @@ const CONFIG = {
 
 	// Power factor for converting rating difference to goal expectancy
 	// Higher = rating differences have bigger impact on expected goals
-	// 1.275 is fitted so the simulated win chances (counting a draw as half a win) match
-	// the Elo formula used for rating updates, to within about 1% for any rating gap.
-	// Refit it if you change AVERAGE_GOALS_PER_MATCH or RATING_TO_GOALS_SCALE.
-	RATING_TO_GOALS_POWER: 1.275, // was 1.5
+	// 1.38 is fitted so the simulated win chances (counting a draw as half a win) match
+	// the Elo formula used for rating updates, to within about 0.5% for any rating gap.
+	// Refit it if you change AVERAGE_GOALS_PER_MATCH, RATING_TO_GOALS_SCALE or GOAL_DISPERSION.
+	RATING_TO_GOALS_POWER: 1.38, // 1.275 under Poisson goals
 
 	// Scale for converting rating difference to goal expectancy
 	// Larger values = rating differences have smaller impact

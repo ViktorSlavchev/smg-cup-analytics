@@ -68,14 +68,7 @@ function displayPlayedMatches(tournament) {
 }
 
 function displayCurrentStandings(tournament) {
-	const standings = [...tournament.teams].sort((a, b) => {
-		if (b.points !== a.points) return b.points - a.points;
-		const gdA = a.goalsFor - a.goalsAgainst;
-		const gdB = b.goalsFor - b.goalsAgainst;
-		if (gdB !== gdA) return gdB - gdA;
-		if (b.goalsFor !== a.goalsFor) return b.goalsFor - a.goalsFor;
-		return b.rating - a.rating;
-	});
+	const standings = tournament.getStandings();
 
 	console.log('\n' + '='.repeat(100));
 	console.log('CURRENT STANDINGS (After Played Matches)');

@@ -275,14 +275,7 @@ function generateHTMLReport(tournament, results, allTeamScenarios = null, histor
 	const sortedByAvgPos = [...probabilities].sort((a, b) => a.avgPosition - b.avgPosition);
 
 	// Current standings
-	const standings = [...tournament.teams].sort((a, b) => {
-		if (b.points !== a.points) return b.points - a.points;
-		const gdA = a.goalsFor - a.goalsAgainst;
-		const gdB = b.goalsFor - b.goalsAgainst;
-		if (gdB !== gdA) return gdB - gdA;
-		if (b.goalsFor !== a.goalsFor) return b.goalsFor - a.goalsFor;
-		return b.rating - a.rating;
-	});
+	const standings = tournament.getStandings();
 
 	// Get upcoming matches grouped by round
 	// Round number comes from the fixture's position in data.js (NUM_TEAMS / 2 matches per round)
