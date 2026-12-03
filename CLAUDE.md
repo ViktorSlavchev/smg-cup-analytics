@@ -57,12 +57,13 @@ A full run takes about 3½ minutes, mostly in the scenario search (the 500k simu
 
 - **Rating update:** `expected = 1/(1+10^((Rb−Ra)/400))`, `change = K × (actual − expected)`, `K = 60 × (1 + 0.4·ln(goal difference+1)) × (1 + 0.2·ln(total goals+1))`. Zero-sum.
 - **Goal model:** each side's expected goals = (`AVERAGE_GOALS_PER_MATCH` 8.52 / 2) × `RATING_TO_GOALS_POWER`^(±gap/200), clamped to 0.5–10. Scores are drawn from a **negative binomial** (`goalProbs` in `simulation.js`) with size `GOAL_DISPERSION` = 6: variance = mean + mean²/6, about twice Poisson's. That value is the best fit to the 40 real results of 2025/26 and 2026/27 (log-likelihood of exact scores −191 against −202 for Poisson); `Infinity` gives Poisson back. `MAX_GOALS_FOR_SIMULATION` is 40 so the longer tail isn't cut off.
-- `RATING_TO_GOALS_POWER = 1.38` was **fitted so the simulated win chance, counting a draw as half, matches the Elo formula** (within 0.5% for gaps of 0–400). The real results prefer 1.35–1.45 too. Refit it if `AVERAGE_GOALS_PER_MATCH`, `RATING_TO_GOALS_SCALE` or `GOAL_DISPERSION` changes. It was 1.275 under Poisson.
+- **Draws:** only `DRAW_FACTOR` (0.25) of simulated draws stand. The rest become one-goal wins, like a golden goal: each side gets the extra goal in proportion to its expected goals. The same rule is applied exactly in `outcomeProbabilities`, so match odds and simulations agree. Real draws: 1 in 40 matches against about 3.7 expected without the factor. 0.25 is the best fit (about 2.8% draws between even teams), but with a single real draw the 95% range is very wide (0.02–1.0). It also applies to each knockout leg.
+- `RATING_TO_GOALS_POWER = 1.36` was **fitted so the simulated win chance, counting a draw as half, matches the Elo formula** (within 0.5% for gaps of 0–400). The real results prefer 1.35–1.45 too. Refit it if `AVERAGE_GOALS_PER_MATCH`, `RATING_TO_GOALS_SCALE`, `GOAL_DISPERSION` or `DRAW_FACTOR` changes. It was 1.275 under Poisson, and 1.38 with the negative binomial but no draw factor.
 - **Match odds:** the 1/X/2 odds and the scenario weights come from the same goal model (`outcomeProbabilities`). A "big" win means a margin of 3 or more.
 - **Rating uncertainty:** each simulated run gives every team a rating of `rating + N(0, sd)`, where sd is 60 (or 100 if `guessedRating`) divided by √(1 + played/4).
 - **Ratings stay fixed within a simulated run**: simulated matches don't update them.
 - **Scenario search:** tries all 5^N result combinations for the current round's open matches. It's skipped when more than `SCENARIO_MAX_OPEN_MATCHES` (5) are open.
-- **Known weakness, draws:** the model gives about 11% draws between evenly matched teams (13.9% under the old Poisson), but real draws are rare: 1 in 40 matches against about 4.5 expected. It's still unconfirmed with the user whether a league match can really end level for 1 point. If it can, the fix is a draw-deflation parameter: turn a share of simulated draws into one-goal wins, favouring the stronger side. 40 matches is too few to set its value with confidence.
+- **Draw rules unconfirmed:** it's still not confirmed whether a league match can end level for 1 point. `DRAW_FACTOR` assumes draws can happen but are rare. Revisit `DRAW_FACTOR` as more results come in.
 - **Not backtested yet:** K, pulling ratings back toward the average, and the rating uncertainty. This season so far averages 12.7 goals a match against the model's 8.52 (only 6 matches).
 - **Inconsistency:** the scenario search (`generateScenariosAllTeams`, `evaluateScenario`) updates ratings inside its simulated seasons, unlike `runSimulations`.
 
@@ -88,7 +89,7 @@ A full run takes about 3½ minutes, mostly in the scenario search (the 500k simu
 
 ## Open items / ideas
 
-- Ask whether league draws really exist (1 point?), then deal with the draw rate (see "Known weakness").
-- Backtest K, pulling ratings back to the average, and the rating uncertainty. The score spread is done (negative binomial).
+- Ask whether league draws really exist (1 point?). If they never happen, set `DRAW_FACTOR` to 0 and refit the power.
+- Backtest K, pulling ratings back to the average, and the rating uncertainty. Score spread (negative binomial) and draw rate (`DRAW_FACTOR`) are done.
 - Entering real knockout results isn't supported yet. Once the knockouts start, `data.js` needs a way to record them and the simulation must respect them.
 - Possible small additions: most likely score on each match card; a "what 11B needs" section.

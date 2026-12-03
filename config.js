@@ -28,6 +28,12 @@ const CONFIG = {
 	// 6 fits the 40 real results of 2025/26 and 2026/27 best (Poisson fit them much worse).
 	// Infinity = plain Poisson. Refit RATING_TO_GOALS_POWER if you change this.
 	GOAL_DISPERSION: 6,
+	// Share of simulated draws that stand; the rest become one-goal wins (the extra goal goes
+	// to each side in proportion to its expected goals). Real draws are rare: 1 in 40 matches,
+	// where the goal model alone expects about 3.7. 0.25 is the best fit to those 40 results
+	// (about 2.8% draws between even teams). 1 = no adjustment.
+	// Refit RATING_TO_GOALS_POWER if you change this.
+	DRAW_FACTOR: 0.25,
 
 	// ===== Initial Ratings =====
 	// Each team's starting rating is set in data.js (carried over from last season).
@@ -63,10 +69,11 @@ const CONFIG = {
 
 	// Power factor for converting rating difference to goal expectancy
 	// Higher = rating differences have bigger impact on expected goals
-	// 1.38 is fitted so the simulated win chances (counting a draw as half a win) match
+	// 1.36 is fitted so the simulated win chances (counting a draw as half a win) match
 	// the Elo formula used for rating updates, to within about 0.5% for any rating gap.
-	// Refit it if you change AVERAGE_GOALS_PER_MATCH, RATING_TO_GOALS_SCALE or GOAL_DISPERSION.
-	RATING_TO_GOALS_POWER: 1.38, // 1.275 under Poisson goals
+	// Refit it if you change AVERAGE_GOALS_PER_MATCH, RATING_TO_GOALS_SCALE, GOAL_DISPERSION
+	// or DRAW_FACTOR.
+	RATING_TO_GOALS_POWER: 1.36, // 1.275 under Poisson goals, 1.38 without DRAW_FACTOR
 
 	// Scale for converting rating difference to goal expectancy
 	// Larger values = rating differences have smaller impact

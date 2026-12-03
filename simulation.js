@@ -149,6 +149,12 @@ class RatingSystem {
 				else out.away_big += p;
 			}
 		}
+		// Draws that DRAW_FACTOR removes become one-goal wins (see simulateMatch)
+		const broken = out.draw * (1 - CONFIG.DRAW_FACTOR);
+		const shareA = lambdaA / (lambdaA + lambdaB);
+		out.draw -= broken;
+		out.home += broken * shareA;
+		out.away += broken * (1 - shareA);
 		return out;
 	}
 
@@ -158,8 +164,16 @@ class RatingSystem {
 		const probsA = goalProbs(lambdaA);
 		const probsB = goalProbs(lambdaB);
 
-		const goalsA = sampleFromProbs(probsA);
-		const goalsB = sampleFromProbs(probsB);
+		let goalsA = sampleFromProbs(probsA);
+		let goalsB = sampleFromProbs(probsB);
+
+		// Real draws are rare, so only DRAW_FACTOR of simulated draws stand. The rest get one
+		// more goal, like a golden goal: each side's chance of scoring it is its share of the
+		// expected goals.
+		if (goalsA === goalsB && Math.random() >= CONFIG.DRAW_FACTOR) {
+			if (Math.random() < lambdaA / (lambdaA + lambdaB)) goalsA++;
+			else goalsB++;
+		}
 
 		return { goalsA, goalsB };
 	}
