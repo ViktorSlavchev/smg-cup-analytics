@@ -45,7 +45,7 @@ A full run takes about 3½ minutes, mostly in the scenario search (the 500k simu
 | `standings.js` | `rankTeams(teams, matches)`: the league-table order, including the head-to-head tiebreak. |
 | `simulation.js` | `RatingSystem` (Elo, expected goals, Poisson match simulation, exact outcome probabilities) and `Tournament` (replays results, `runSimulations`, `simulateKnockout`, scenario search, `getScheduleDifficulty`, `makeSimTeams` for rating uncertainty). |
 | `exportText.js` | Console output, including cup odds, exact playoff opponents and schedule difficulty. |
-| `exportHTML.js` + `styles.css` | HTML report (dark theme). Inlines `historyChart.js` and `sortableTables.js` by reading them with `fs`. |
+| `exportHTML.js` + `styles.css` | HTML report (dark theme). Inlines `historyChart.js` and `sortableTables.js` by reading them with `fs`. Includes "How Many Points Do You Need?" (`generatePointsNeededHTML`): for each final points total, the share of simulated team-seasons that went direct / to the playoffs / out, plus the fewest points for 50% and 95% chances. Colours are an ordinal blue ramp `#9dc8f7` / `#338ced` / `#1757ac`, validated on the `#111928` section surface. |
 | `historyChart.js` | Browser code for the "How the Odds Changed" line chart (pick a measure, up to 3 highlighted teams, colours `#338ced` / `#e76624` / `#00a888` checked for colour-blindness on the dark surface). |
 | `sortableTables.js` | Browser code that makes every report table sortable, including tables created later. |
 | `history.js` / `history.json` | One odds snapshot per number of matches played. Rerunning with the same results replaces that entry. Committed. |
@@ -92,4 +92,4 @@ A full run takes about 3½ minutes, mostly in the scenario search (the 500k simu
 - **League draws do exist (1 point)**, the user confirmed. They think draws and close games are rare because the losing team goes all in and concedes more. In the 40 results, margins 0/1/2/3/4/5+ were 1/8/3/9/4/15, against 0.9/10.0/6.5/5.5/4.5/12.6 for the current model. Close games are rarer than modelled, mostly the two-goal ones, but that's not significant yet. The user chose to keep the model as is (December 2026). Recheck this table as results come in, and consider an "all-in" rule (close games pushed to wider margins) if the gap holds.
 - Backtest K, pulling ratings back to the average, and the rating uncertainty. Score spread (negative binomial) and draw rate (`DRAW_FACTOR`) are done.
 - Entering real knockout results isn't supported yet. Once the knockouts start, `data.js` needs a way to record them and the simulation must respect them.
-- Possible small additions: most likely score on each match card; a "what 11B needs" section.
+- Possible small additions: most likely score on each match card; a "what 11B needs" section (the points-needed chart is pooled over all teams; a per-team version would account for goal difference and remaining opponents).

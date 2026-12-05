@@ -60,7 +60,7 @@ const FIXTURES = [
 	["11D", "12B", 7, 4],
 	["12V", "10GE", null, null],
 	["12DE", "12G II", null, null],
-	["9AGD", "10B", null, null],
+	["9AGD", "10B", 13, 1],
 	["11V", "8ALL", 14, 7],
 	["12A", "11D II", 6, 2],
 	["11B", "9V", 8, 3],
