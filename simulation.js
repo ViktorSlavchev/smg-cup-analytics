@@ -341,6 +341,8 @@ class Tournament {
 			simTeamMap[t.name] = t;
 		});
 		const matches = [...this.playedFixtures];
+		// Goal difference of each open fixture in this run, in fixture order (read by runSimulations)
+		this.lastOpenMargins = [];
 
 		this.fixtures.forEach((fixture) => {
 			const [homeTeamName, awayTeamName, homeGoals, awayGoals] = fixture;
@@ -354,6 +356,7 @@ class Tournament {
 				this.updateTeamStats(homeTeam, result.goalsA, result.goalsB);
 				this.updateTeamStats(awayTeam, result.goalsB, result.goalsA);
 				matches.push([homeTeamName, awayTeamName, result.goalsA, result.goalsB]);
+				this.lastOpenMargins.push(result.goalsA - result.goalsB);
 			}
 		});
 
@@ -402,6 +405,7 @@ class Tournament {
 
 		return {
 			playoffPairs,
+			quarterFinals,
 			quarterFinalists: quarterFinals.flat(),
 			semiFinalists: semiFinals.flat(),
 			finalists: [champion, runnerUp],
@@ -420,6 +424,8 @@ class Tournament {
 		const positionCounts = {};
 		const pointsToOutcome = {};
 		const pointsCounts = {};
+		// team → points → { direct, playoff, total }: outcome by the team's own final points
+		const teamPointsOutcome = {};
 
 		this.teams.forEach((team) => {
 			qualificationCounts[team.name] = 0;
@@ -427,6 +433,7 @@ class Tournament {
 			eliminationCounts[team.name] = 0;
 			positionCounts[team.name] = Array(this.teams.length).fill(0);
 			pointsCounts[team.name] = Array(this.maxPoints + 1).fill(0);
+			teamPointsOutcome[team.name] = Array.from({ length: this.maxPoints + 1 }, () => ({ direct: 0, playoff: 0, total: 0 }));
 			knockoutCounts[team.name] = { qf: 0, sf: 0, final: 0, third: 0, win: 0 };
 			playoffOpponentCounts[team.name] = {};
 		});
@@ -435,10 +442,41 @@ class Tournament {
 			pointsToOutcome[pts] = { qualified: 0, playoff: 0, eliminated: 0, total: 0 };
 		}
 
+		// Odds given a result: for each open match of the current round and each result
+		// (0 home win, 1 draw, 2 away win), how often every team ended top 4 / top 12.
+		const teamNames = this.teams.map((t) => t.name);
+		const teamIndex = {};
+		teamNames.forEach((name, i) => (teamIndex[name] = i));
+		const T = teamNames.length;
+		const openKeys = this.getRemainingFixtures().map(([h, a]) => `${h}|${a}`);
+		const roundFixtures = this.getCurrentWeekFixtures().map(([h, a]) => [h, a]);
+		const roundOpenIdx = roundFixtures.map(([h, a]) => openKeys.indexOf(`${h}|${a}`));
+		const F = roundFixtures.length;
+		const condRuns = new Int32Array(F * 3);
+		const condDirect = new Int32Array(F * 3 * T);
+		const condTop12 = new Int32Array(F * 3 * T);
+		const outcomes = new Int8Array(F);
+		const qfOpponentCounts = {}; // team → { opponent → runs where they meet in the quarter-final }
+		teamNames.forEach((name) => (qfOpponentCounts[name] = {}));
+
 		console.log(`\n🔄 Running ${numSims} simulations...\n`);
 
 		for (let i = 0; i < numSims; i++) {
 			const finalStandings = this.simulateRemainingMatches();
+
+			for (let f = 0; f < F; f++) {
+				const m = this.lastOpenMargins[roundOpenIdx[f]];
+				outcomes[f] = m > 0 ? 0 : m === 0 ? 1 : 2;
+				condRuns[f * 3 + outcomes[f]]++;
+			}
+			for (let position = 0; position < PLAYOFF_CUTOFF; position++) {
+				const ti = teamIndex[finalStandings[position].name];
+				for (let f = 0; f < F; f++) {
+					const idx = (f * 3 + outcomes[f]) * T + ti;
+					condTop12[idx]++;
+					if (position < DIRECT_CUTOFF) condDirect[idx]++;
+				}
+			}
 
 			finalStandings.forEach((team, position) => {
 				positionCounts[team.name][position]++;
@@ -446,13 +484,17 @@ class Tournament {
 
 				const pts = team.points;
 				pointsToOutcome[pts].total++;
+				const own = teamPointsOutcome[team.name][pts];
+				own.total++;
 
 				if (position < DIRECT_CUTOFF) {
 					qualificationCounts[team.name]++;
 					pointsToOutcome[pts].qualified++;
+					own.direct++;
 				} else if (position < PLAYOFF_CUTOFF) {
 					playoffCounts[team.name]++;
 					pointsToOutcome[pts].playoff++;
+					own.playoff++;
 				} else {
 					eliminationCounts[team.name]++;
 					pointsToOutcome[pts].eliminated++;
@@ -470,6 +512,10 @@ class Tournament {
 			if (runKnockout) {
 				const ko = this.simulateKnockout(finalStandings);
 				ko.quarterFinalists.forEach((t) => knockoutCounts[t.name].qf++);
+				ko.quarterFinals.forEach(([a, b]) => {
+					qfOpponentCounts[a.name][b.name] = (qfOpponentCounts[a.name][b.name] || 0) + 1;
+					qfOpponentCounts[b.name][a.name] = (qfOpponentCounts[b.name][a.name] || 0) + 1;
+				});
 				ko.semiFinalists.forEach((t) => knockoutCounts[t.name].sf++);
 				ko.finalists.forEach((t) => knockoutCounts[t.name].final++);
 				knockoutCounts[ko.third.name].third++;
@@ -484,10 +530,21 @@ class Tournament {
 			positionCounts,
 			pointsToOutcome,
 			pointsCounts,
+			teamPointsOutcome,
 			numSims,
 			maxPoints: this.maxPoints,
 			knockoutCounts: runKnockout ? knockoutCounts : null,
 			playoffOpponentCounts,
+			qfOpponentCounts: runKnockout ? qfOpponentCounts : null,
+			// Read with roundConditional.get(fixtureIndex, result, team) → { runs, direct, top12 }
+			roundConditional: {
+				fixtures: roundFixtures,
+				get(f, o, teamName) {
+					const ti = teamIndex[teamName];
+					const idx = (f * 3 + o) * T + ti;
+					return { runs: condRuns[f * 3 + o], direct: condDirect[idx], top12: condTop12[idx] };
+				},
+			},
 		};
 	}
 
@@ -866,4 +923,4 @@ class Tournament {
 	}
 }
 
-module.exports = { Tournament, RatingSystem };
+module.exports = { Tournament, RatingSystem, goalProbs };

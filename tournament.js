@@ -8,6 +8,7 @@ const CONFIG = require('./config');
 const { TEAMS, FIXTURES } = require('./data');
 const { Tournament } = require('./simulation');
 const { generateHTMLReport } = require('./exportHTML');
+const { generateCards } = require('./exportCards');
 const { validateOrExit } = require('./validateData');
 const { buildSnapshot, saveSnapshot, loadHistory } = require('./history');
 const {
@@ -24,7 +25,7 @@ const {
 // =========================
 // What runs is controlled by the toggles at the top of config.js
 
-function main() {
+async function main() {
 	console.log('\n' + '█'.repeat(100));
 	console.log('█' + ' '.repeat(98) + '█');
 	console.log('█' + ' '.repeat(30) + 'TOURNAMENT SIMULATION SYSTEM' + ' '.repeat(40) + '█');
@@ -71,6 +72,8 @@ function main() {
 		console.log(`✅ HTML report saved to: ${outputPath}`);
 		console.log('='.repeat(100));
 	}
+
+	if (CONFIG.GENERATE_CARDS) await generateCards(tournament, results);
 
 	console.log('\n✅ Simulation complete!\n');
 }
