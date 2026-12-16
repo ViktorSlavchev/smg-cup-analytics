@@ -58,9 +58,9 @@ const TEAMS = [
 const FIXTURES = [
 	// Round 1
 	["11D", "12B", 7, 4],
-	["12V", "10GE", null, null],
-	["12DE", "12G II", null, null],
-	["9AGD", "10B", null, null],
+	["12V", "10GE", 2, 3],
+	["12DE", "12G II", 5, 0],
+	["9AGD", "10B", 13, 1],
 	["11V", "8ALL", 14, 7],
 	["12A", "11D II", 6, 2],
 	["11B", "9V", 8, 3],
@@ -70,13 +70,13 @@ const FIXTURES = [
 	// Round 2
 	["12A", "12G II", null, null],
 	["11B", "8ALL", null, null],
-	["12G", "12B", null, null],
+	["12G", "12B", 3, 2],
 	["11A", "12DE", null, null],
-	["10AV", "9D", null, null],
+	["10AV", "9D", 8, 1],
 	["9V", "10B", null, null],
 	["12V", "11V", null, null],
-	["10GE", "11D II", null, null],
-	["9AGD", "11D", null, null],
+	["10GE", "11D II", 1, 1],
+	["9AGD", "11D", 4, 6],
 
 	// Round 3
 	["12DE", "10AV", null, null],

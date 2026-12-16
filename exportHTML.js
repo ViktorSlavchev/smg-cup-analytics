@@ -178,6 +178,148 @@ function generateScheduleDifficultyHTML(tournament) {
 		</div>`;
 }
 
+// "How many points do you need?": for each final points total, the share of simulated
+// team-seasons that finished in the top 4, in the playoffs or out. Pooled over all teams,
+// so goal difference and the other teams' results are averaged in.
+function generatePointsNeededHTML(pointsToOutcome, numSims, numTeams) {
+	const teamSeasons = numSims * numTeams;
+	const MIN_SHARE = 0.001; // hide totals reached in under 0.1% of team-seasons
+	const rows = Object.keys(pointsToOutcome)
+		.map(Number)
+		.map((pts) => {
+			const d = pointsToOutcome[pts];
+			if (!d.total) return null;
+			return {
+				pts,
+				share: d.total / teamSeasons,
+				direct: (d.qualified / d.total) * 100,
+				playoff: (d.playoff / d.total) * 100,
+				out: (d.eliminated / d.total) * 100,
+			};
+		})
+		.filter((r) => r && r.share >= MIN_SHARE)
+		.sort((a, b) => b.pts - a.pts);
+	if (rows.length === 0) return '';
+
+	// Fewest points that make a result at least 95% / 50% likely (only over shown totals)
+	const ascending = [...rows].reverse();
+	const firstAt = (fn, pct) => {
+		const r = ascending.find((x) => fn(x) >= pct);
+		return r ? `${r.pts} pts` : 'never';
+	};
+	const top4 = (r) => r.direct;
+	const top12 = (r) => r.direct + r.playoff;
+	const ptsLabel = (p) => `${p} pt${p === 1 ? '' : 's'}`;
+	const pct = (v) => (v >= 99.95 ? '100' : v > 0 && v < 0.05 ? '<0.1' : v.toFixed(1)) + '%';
+	const seg = (cls, v, label) =>
+		v > 0 ? `<div class="pn-seg ${cls}" style="flex-basis:${v.toFixed(2)}%">${v >= 12 ? `<span>${label}${Math.round(v)}%</span>` : ''}</div>` : '';
+
+	return `
+		<div class="section viz-root" id="points-needed">
+			<style>
+				#points-needed { --pn-direct: #9dc8f7; --pn-playoff: #338ced; --pn-out: #1757ac; }
+				.pn-keys { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 1.25rem; }
+				.pn-key { background: var(--gray-100); border-radius: 10px; padding: 10px 14px; min-width: 170px; }
+				.pn-key-label { color: var(--gray-600); font-size: 0.8125rem; }
+				.pn-key-value { color: var(--gray-900); font-size: 1.375rem; font-weight: 700; }
+				.pn-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 0.75rem; font-size: 0.8125rem; color: var(--gray-700); }
+				.pn-legend span { display: inline-flex; align-items: center; gap: 6px; }
+				.pn-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+				.pn-chart { position: relative; }
+				.pn-row { display: grid; grid-template-columns: 56px 1fr 92px; align-items: center; gap: 12px; padding: 3px 0; border-radius: 6px; }
+				.pn-row:hover, .pn-row:focus-visible { background: var(--gray-100); outline: none; }
+				.pn-pts { color: var(--gray-900); font-weight: 700; text-align: right; }
+				.pn-bar { display: flex; gap: 2px; height: 26px; }
+				.pn-seg { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+				.pn-seg:first-child { border-radius: 4px 0 0 4px; }
+				.pn-seg:last-child { border-radius: 0 4px 4px 0; }
+				.pn-seg:only-child { border-radius: 4px; }
+				.pn-direct { background: var(--pn-direct); color: #0b1220; }
+				.pn-playoff { background: var(--pn-playoff); color: #0b1220; }
+				.pn-out { background: var(--pn-out); color: #f9fbfa; }
+				.pn-top12 { color: var(--gray-700); font-size: 0.8125rem; }
+				.pn-top12 strong { color: var(--gray-900); }
+				.pn-rare .pn-pts, .pn-rare .pn-top12 { opacity: 0.6; }
+				#pn-tip { display: none; position: absolute; pointer-events: none; z-index: 5; background: var(--gray-100); border: 1px solid var(--gray-300); border-radius: 8px; padding: 8px 10px; font-size: 0.8125rem; color: var(--gray-800); min-width: 190px; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
+				#pn-tip .pn-tip-head { font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+				#pn-tip .pn-tip-row { display: flex; align-items: center; gap: 6px; }
+				#pn-tip .pn-tip-row b { margin-left: auto; padding-left: 12px; }
+				#pn-tip .pn-tip-note { margin-top: 4px; color: var(--gray-600); font-size: 0.75rem; }
+				#points-needed details { margin-top: 1rem; }
+				#points-needed summary { cursor: pointer; color: var(--gray-700); }
+			</style>
+			<h2>🔢 How Many Points Do You Need?</h2>
+			<p style="margin-bottom: 1rem; color: var(--gray-600);">For each final points total: how often a team finishing on it went straight to the quarter-finals (top ${DIRECT_CUTOFF}), made the playoffs (${DIRECT_CUTOFF + 1}–${PLAYOFF_CUTOFF}) or went out. Counted over every team in every simulated season, so goal difference and the other results are averaged in. Totals reached in under 0.1% of seasons are left out; faded rows are rare (under 1%).</p>
+			<div class="pn-keys">
+				<div class="pn-key"><div class="pn-key-label">Playoffs at least 50/50</div><div class="pn-key-value">${firstAt(top12, 50)}</div></div>
+				<div class="pn-key"><div class="pn-key-label">Playoffs safe (95%+)</div><div class="pn-key-value">${firstAt(top12, 95)}</div></div>
+				<div class="pn-key"><div class="pn-key-label">Top ${DIRECT_CUTOFF} at least 50/50</div><div class="pn-key-value">${firstAt(top4, 50)}</div></div>
+				<div class="pn-key"><div class="pn-key-label">Top ${DIRECT_CUTOFF} safe (95%+)</div><div class="pn-key-value">${firstAt(top4, 95)}</div></div>
+			</div>
+			<div class="pn-legend">
+				<span><i class="pn-swatch" style="background:var(--pn-direct)"></i>Direct to QF (top ${DIRECT_CUTOFF})</span>
+				<span><i class="pn-swatch" style="background:var(--pn-playoff)"></i>Playoffs (${DIRECT_CUTOFF + 1}–${PLAYOFF_CUTOFF})</span>
+				<span><i class="pn-swatch" style="background:var(--pn-out)"></i>Out (${PLAYOFF_CUTOFF + 1}+)</span>
+			</div>
+			<div class="pn-chart" role="img" aria-label="Chance of each outcome for each final points total">
+				${rows
+					.map(
+						(r) => `
+				<div class="pn-row${r.share < 0.01 ? ' pn-rare' : ''}" tabindex="0" data-pts="${ptsLabel(r.pts)}" data-direct="${pct(r.direct)}" data-playoff="${pct(r.playoff)}" data-out="${pct(r.out)}" data-top12="${pct(r.direct + r.playoff)}" data-share="${pct(r.share * 100)}">
+					<div class="pn-pts">${ptsLabel(r.pts)}</div>
+					<div class="pn-bar">${seg('pn-direct', r.direct, '')}${seg('pn-playoff', r.playoff, '')}${seg('pn-out', r.out, '')}</div>
+					<div class="pn-top12">Top ${PLAYOFF_CUTOFF} <strong>${pct(r.direct + r.playoff)}</strong></div>
+				</div>`,
+					)
+					.join('')}
+				<div id="pn-tip" role="tooltip"></div>
+			</div>
+			<details><summary>Table view</summary>
+				<div class="table-container">
+					<table>
+						<thead><tr><th class="text-center">Points</th><th class="text-center">Direct (top ${DIRECT_CUTOFF})</th><th class="text-center">Playoffs</th><th class="text-center">Out</th><th class="text-center">Top ${PLAYOFF_CUTOFF} total</th><th class="text-center">Teams finishing on it</th></tr></thead>
+						<tbody>${rows
+							.map(
+								(r) =>
+									`<tr><td class="text-center"><strong>${r.pts}</strong></td><td class="text-center">${pct(r.direct)}</td><td class="text-center">${pct(r.playoff)}</td><td class="text-center">${pct(r.out)}</td><td class="text-center">${pct(r.direct + r.playoff)}</td><td class="text-center">${pct(r.share * 100)}</td></tr>`,
+							)
+							.join('')}</tbody>
+					</table>
+				</div>
+			</details>
+			<script>
+			(function () {
+				var chart = document.querySelector('#points-needed .pn-chart');
+				var tip = document.getElementById('pn-tip');
+				function row(color, label, value) {
+					return '<div class="pn-tip-row"><i class="pn-swatch" style="background:' + color + '"></i>' + label + '<b>' + value + '</b></div>';
+				}
+				function show(el) {
+					var d = el.dataset;
+					tip.innerHTML = '<div class="pn-tip-head">Finishing on ' + d.pts + '</div>' +
+						row('var(--pn-direct)', 'Direct to QF', d.direct) +
+						row('var(--pn-playoff)', 'Playoffs', d.playoff) +
+						row('var(--pn-out)', 'Out', d.out) +
+						'<div class="pn-tip-note">Top ${PLAYOFF_CUTOFF} in total: ' + d.top12 + '<br>' + d.share + ' of teams finish on ' + d.pts + '</div>';
+					tip.style.display = 'block';
+					var c = chart.getBoundingClientRect(), r = el.getBoundingClientRect();
+					var top = r.bottom - c.top + 6;
+					if (top + tip.offsetHeight > c.height) top = r.top - c.top - tip.offsetHeight - 6;
+					tip.style.top = top + 'px';
+					tip.style.left = Math.max(0, Math.min(c.width - tip.offsetWidth, r.left - c.left + 68)) + 'px';
+				}
+				function hide() { tip.style.display = 'none'; }
+				chart.querySelectorAll('.pn-row').forEach(function (el) {
+					el.addEventListener('mouseenter', function () { show(el); });
+					el.addEventListener('focus', function () { show(el); });
+					el.addEventListener('mouseleave', hide);
+					el.addEventListener('blur', hide);
+				});
+			})();
+			</script>
+		</div>`;
+}
+
 // Line chart of how the odds changed over the season (data from history.json).
 // The drawing code lives in historyChart.js and is inlined here.
 function generateHistoryHTML(history, tournament, results) {
@@ -613,6 +755,8 @@ function generateHTMLReport(tournament, results, allTeamScenarios = null, histor
 		</div>
 		<p style="margin-top:1rem;color:var(--gray-600);font-size:0.875rem;"><strong style="color:var(--gray-700);">Avg Pts</strong> and <strong style="color:var(--gray-700);">Avg Pos</strong> are the mean points total and finishing position averaged across all simulations. <strong style="color:var(--gray-700);">Mode Pts</strong> and <strong style="color:var(--gray-700);">Mode Pos</strong> are the single most frequently occurring final points total and position observed across all simulations.</p>
 		</div>
+
+		${generatePointsNeededHTML(pointsToOutcome, numSims, tournament.teams.length)}
 
 		${generateCupOddsHTML(tournament, results)}
 

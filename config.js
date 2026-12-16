@@ -13,6 +13,15 @@ const CONFIG = {
 	GENERATE_HTML: true, // Write tournament-results.html (requires RUN_SIMULATIONS)
 	RUN_KNOCKOUT: true, // Also simulate playoffs + knockout → chances to reach each round and win the cup
 	SAVE_HISTORY: true, // Save this run's odds to history.json (for the "odds over time" chart)
+	GENERATE_CARDS: true, // Instagram cards (1080×1350) in cards/<theme>/, see exportCards.js
+
+	// ===== Social cards =====
+	CARD_THEMES: ['paper'], // Variants to make: paper (chosen) | night | clean
+	CARD_RENDER_PNG: true, // Save PNGs with headless Edge/Chrome (false = HTML only)
+	CARD_SIMULATIONS: 500000, // Used by `node exportCards.js` on its own
+	CARD_BRAND: 'SMG Cup', // Top-right wordmark
+	CARD_TAGLINE: 'Odds & projections', // Small line under the wordmark
+	CARD_HANDLE: '@smgfootball.meets.data', // Footer: the Instagram handle
 
 	// ===== Match Simulation Parameters =====
 	// Average total goals in a match (both teams combined)
